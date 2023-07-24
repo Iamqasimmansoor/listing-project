@@ -9,3 +9,5 @@
 <script src="{{ asset('assets/js/pages/dashboard.init.js') }}"></script>
 <!-- App js -->
 <script src="{{ asset('assets/js/app.js') }}"></script>
+<script src="{{ asset('js/validate.min.js') }}"></script>
+<script src="{{ asset('js/theme.js') }}"></script>

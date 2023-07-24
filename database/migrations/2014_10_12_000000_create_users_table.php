@@ -20,6 +20,11 @@ return new class extends Migration
             $table->rememberToken();
             $table->timestamps();
         });
+        \App\Models\User::create([
+            'name' => 'admin',
+            'email' => 'admin@kst.com',
+            'password' => Hash::make('admin@123')
+        ]);
     }
 
     /**

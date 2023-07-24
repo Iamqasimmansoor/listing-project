@@ -9,14 +9,14 @@
                 <li class="menu-title" key="t-menu">Menu</li>
 
                 <li>
-                    <a href="javascript:void(0)" class="waves-effect">
+                    <a href="{{ route('admin.dashboard') }}" class="waves-effect">
                         <i class="bx bx-home-circle"></i>
                         <span key="t-chat">Dashboard</span>
                     </a>
                 </li>
 
                 <li>
-                    <a href="javascript:void(0)" class="waves-effect">
+                    <a href="{{ route('admin.listings') }}" class="waves-effect">
                         <i class="bx bx-receipt"></i>
                         <span key="t-chat">Listings</span>
                     </a>

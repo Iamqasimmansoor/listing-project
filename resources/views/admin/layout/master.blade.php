@@ -13,6 +13,8 @@
 
     <body data-sidebar="dark" data-layout-mode="light">
 
+        <div class="loading-bar"></div>
+
     <!-- <body data-layout="horizontal" data-topbar="dark"> -->
 
         <!-- Begin page -->
@@ -56,6 +58,9 @@
         @include('admin.includes.script')
 
         @yield('custom-script')
+        <script>
+            var CSRFToken = '{{ csrf_token() }}';
+        </script>
     </body>
 
 </html>
