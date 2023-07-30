@@ -10,4 +10,9 @@ class City extends Model
     use HasFactory;
 
     protected $guarded = false;
+    
+    public function state()
+    {
+        return $this->belongsTo(State::class);
+    }
 }

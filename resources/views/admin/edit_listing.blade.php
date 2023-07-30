@@ -35,9 +35,26 @@
                                     class="mdi mdi-chevron-left me-1"></i> Back to Listings</a>
                     </div>
                 </div>
+                @if(!empty($request_data))
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="p-4 bg-light rounded-1">
+                            <h5>Edit Request Description</h5>
+                            @if(!empty($request_data))
+                            <p class="mb-0">{{ $request_data->description }}</p>
+                            @else
+                            <p class="mb-0">No Description Added</p>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+                @endif
 
                 <form id="editListingForm">
                     @csrf
+                    @if(!empty($request_data))
+                    <input type="hidden" name="request_id" value="{{ $request_data->id }}">
+                    @endif
                     <input type="hidden" name="id" value="{{ $listing->id }}">
                     <div class="row">
                         <div class="col-12">

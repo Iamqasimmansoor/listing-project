@@ -111,10 +111,11 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form id="importListingForm">
+                @csrf
                 <div class="modal-body">
                     <div class="prompt"></div>
                     <div class="mt-0">
-                        <input class="form-control" type="file" id="formFile" name="file" required>
+                        <input class="form-control" type="file" id="formFile" name="file" accept=".csv" required>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -289,10 +290,17 @@
         });
 
         $('#deleteListingForm').validate({
-        submitHandler: function () {
-            'use strict';
-            ajaxCall($('#deleteListingForm'), "{{ route('admin.delete_listing_action') }}", $('#delListingBtn'), "{{ route('admin.listings') }}", onRequestSuccess);
-        }
-    });
+            submitHandler: function () {
+                'use strict';
+                ajaxCall($('#deleteListingForm'), "{{ route('admin.delete_listing_action') }}", $('#delListingBtn'), "{{ route('admin.listings') }}", onRequestSuccess);
+            }
+        });
+
+        $('#importListingForm').validate({
+            submitHandler: function () {
+                'use strict';
+                ajaxCall($('#importListingForm'), "{{ route('admin.import_listing') }}", $('#importListingBtn'), "{{ route('admin.listings') }}", onRequestSuccess);
+            }
+        });
     </script>
 @endsection

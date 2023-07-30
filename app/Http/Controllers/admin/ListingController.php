@@ -10,7 +10,9 @@ use App\Models\City;
 use App\Models\Listing;
 use Illuminate\Support\Facades\DB;
 use App\Service\FileHandler;
+use App\Models\Edit_listing_request;
 use Illuminate\Support\Facades\Storage;
+use League\Csv\Reader;
 
 class ListingController extends Controller
 {
@@ -100,10 +102,14 @@ class ListingController extends Controller
         ]);
     }
 
-    public function edit_listing_view($id){
+    public function edit_listing_view($id, $request_id = null){
+        $request_data = null;
+        if(!empty($request_id)){
+            $request_data = Edit_listing_request::where('id', $request_id)->first();
+        }
         $listing = Listing::where('id',$id)->with(['get_state','get_city'])->first();
         $countries = Country::get();
-        return view('admin.edit_listing', compact('listing','countries'));
+        return view('admin.edit_listing', compact('listing','countries','request_data'));
     }
 
     public function edit_listing_action(Request $request){
@@ -143,6 +149,11 @@ class ListingController extends Controller
                 $request->photo = 'storage/listings/'.$uploaded_photo;
             }else{
                 $request->photo = $listing->photo;
+            }
+            if(isset($request->request_id) && !empty($request->request_id) && ($request->request_id !== "")){
+                $status_update = Edit_listing_request::where('id', $request->request_id)->update([
+                    'status' => 1
+                ]);
             }
             $save_listing = Listing::where('id', $request->id)->update([
                 'fullname' => $request->full_name,
@@ -200,6 +211,94 @@ class ListingController extends Controller
             return json_encode([
                 'success' => false,
                 'message' => 'Error: please try again'
+            ]);
+        }
+    }
+
+    public function import_listing(Request $request){
+        $validate = \Validator::make($request->all(), [
+            'file' => 'required|mimes:csv'
+        ]);
+        if ($validate->fails()) {
+            return response()->json(["success" => false, 'message' => $validate->errors()->first()]);
+        }
+        try {
+            $path = $request->file('file')->getRealPath();
+            $csv = Reader::createFromPath($path, 'r');
+            $csv->setHeaderOffset(0);
+            foreach ($csv as $row){
+                $validator = \Validator::make($row, [
+                    'fullname' => 'required|min:5',
+                    'qualification' => 'required',
+                    'total_experience' => 'required',
+                    'email' => 'required|email',
+                    'phone' => 'required|numeric',
+                    'address' => 'required',
+                    'bio' => 'required',
+                    'type' => 'required',
+                    'country' => 'required',
+                    'state' => 'required',
+                    'city' => 'required',
+                    'description' => 'required',
+                    'website' => 'required|url',
+                    'photo' => 'required'
+                ]);
+                if ($validator->fails()) {
+                    continue;
+                }
+                $fullname = $row['fullname'];
+                $email =  $row['email'];
+                $phone =  $row['phone'];
+                $qualification =  $row['qualification'];
+                $bio =  $row['bio'];
+                $description =  $row['description'];
+                $total_experience =  $row['total_experience'];
+                $address =  $row['address'];
+                $website =  $row['website'];
+                $type =  $row['type'];
+                $countryName =  $row['country'];
+                $stateName =  $row['state'];
+                $cityName =  $row['city'];
+                $photo =  $row['photo'];
+                
+                // Searching values and assigning to variables
+                $country = Country::where('name', $countryName)->first();
+                $state = null;
+                $city = null;
+                if ($country) {
+                    $state = $country->states()->where('name', $stateName)->first();
+                    if ($state) {
+                        $city = $state->cities()->where('name', $cityName)->first();
+                    }
+                }
+                if (!$country || !$state || !$city) {
+                    continue;
+                }
+                Listing::create([
+                    'fullname' => $fullname,
+                    'email' => $email,
+                    'phone' => $phone,
+                    'qualification' => $qualification,
+                    'bio' => $bio,
+                    'description' => $description,
+                    'total_experience' => $total_experience,
+                    'address' => $address,
+                    'website' => $website,
+                    'type' => $type,
+                    'country_id' => $country->id,
+                    'state_id' => $state->id,
+                    'city_id' => $city->id,
+                    'photo' => $photo
+                ]);
+            }
+            return json_encode([
+                'success' => true,
+                'message' => 'File imported successfully'
+            ]);
+        } catch (\Throwable $th) {
+            return json_encode([
+                'success' => false,
+                'message' => $th->getMessage()
             ]);
         }
     }

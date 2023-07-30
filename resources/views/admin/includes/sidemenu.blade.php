@@ -28,16 +28,23 @@
                         <span key="t-dashboards">Requests</span>
                     </a>
                     <ul class="sub-menu" aria-expanded="false">
-                        <li><a href="javascript:void(0)" key="t-default">Approve Listing</a></li>
-                        <li><a href="javascript:void(0)" key="t-saas">Edit Listing</a></li>
-                        <li><a href="javascript:void(0)" key="t-saas">Delete Listing</a></li>
+                        <li><a href="{{ route('admin.approve_requests') }}" key="t-default">Approve Listing</a></li>
+                        <li><a href="{{ route('admin.edit_requests') }}" key="t-saas">Edit Listing</a></li>
+                        <li><a href="{{ route('admin.delete_requests') }}" key="t-saas">Delete Listing</a></li>
                     </ul>
                 </li>
 
                 <li>
-                    <a href="javascript:void(0)" class="waves-effect">
+                    <a href="{{ route('admin.blogs') }}" class="waves-effect">
                         <i class="bx bx-edit"></i>
                         <span key="t-chat">Blogs</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ route('admin.upload_images') }}" class="waves-effect">
+                        <i class="bx bx-upload"></i>
+                        <span key="t-chat">Upload Images</span>
                     </a>
                 </li>
 

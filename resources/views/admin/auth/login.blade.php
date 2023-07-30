@@ -91,7 +91,7 @@
             $('#loginForm').validate({
                 submitHandler: function () {
                     'use strict';
-                    ajaxCall($('#loginForm'), "{{ route('admin.login_action') }}", $('#login_btn'), "{{ route('admin.dashboard') }}", onRequestSuccess);
+                    ajaxCall($('#loginForm'), "{{ route('admin.login_action') }}", $('#loginBtn'), "{{ route('admin.dashboard') }}", onRequestSuccess);
                 }
             });
         </script>

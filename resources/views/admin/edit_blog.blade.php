@@ -87,7 +87,7 @@
                     </div>
 
                     <div class="d-flex flex-wrap gap-2 mt-3">
-                        <button type="submit" id="editBlogBtn" class="btn btn-primary">Edit Lisiting</button>
+                        <button type="submit" id="editBlogBtn" class="btn btn-primary">Edit Blog</button>
                         <a href="{{ route('admin.blogs') }}" class="btn btn-secondary waves-effect waves-light">Cancel</a>
                     </div>
                 </form>
