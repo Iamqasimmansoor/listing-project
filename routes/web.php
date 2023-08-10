@@ -5,8 +5,12 @@ use App\Http\Controllers\admin\AuthenticationController;
 use App\Http\Controllers\admin\ListingController as AdminListingController;
 use App\Http\Controllers\admin\BlogController as AdminBlogController;
 use App\Http\Controllers\admin\RequestController as AdminRequestController;
+use App\Http\Controllers\web\RequestController as WebRequestController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\Admin\ImagesUploadController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Web\BusinessController;
+use App\Http\Controllers\web\BlogController as WebBlogController;
 
 /*
 |--------------------------------------------------------------------------
@@ -36,7 +40,7 @@ Route::prefix('admin')->group(function(){
         Route::get('/logout',[AuthenticationController::class,'logout'])->name('admin.logout');
 
         // Admin Dashboard
-        Route::view('/dashboard','admin.dashboard')->name('admin.dashboard');
+        Route::get('/dashboard',[DashboardController::class, 'dashboard'])->name('admin.dashboard');
 
         // Admin lisiting routes
         Route::get('/listings',[AdminListingController::class, 'listings'])->name('admin.listings');
@@ -98,6 +102,39 @@ Route::prefix('admin')->group(function(){
 // Location Routes
 Route::post('get-states',[LocationController::class,'get_states'])->name('get_states');
 Route::post('get-cities',[LocationController::class,'get_cities'])->name('get_cities');
+
+// Web Routes
+
+
+// Blogs Routes
+Route::get('/blogs',[WebBlogController::class, 'blogs'])->name('web.blogs');
+Route::get('/blog-info/{slug}',[WebBlogController::class, 'blog_info'])->name('web.blog_info');
+
+// Listing Routes
+Route::get('/',[BusinessController::class, 'list_business'])->name('web.list_business');
+Route::get('/{type}/{slug}',[BusinessController::class, 'business_detail'])->name('web.business_detail');
+Route::post('/list-business-search',[BusinessController::class, 'list_business_search'])->name('web.list_business_search');
+
+// Requests Routes
+Route::get('/add-business',[WebRequestController::class, 'add_business_view'])->name('web.add_business_request');
+Route::post('/add-business-action',[WebRequestController::class, 'add_business_action'])->name('web.add_business_action');
+
+Route::get('/delete-business',[WebRequestController::class, 'del_business_view'])->name('web.del_business_request');
+Route::post('/delete-business-action',[WebRequestController::class, 'del_business_action'])->name('web.del_business_action');
+
+Route::get('/edit-business',[WebRequestController::class, 'edit_business_view'])->name('web.edit_business_request');
+Route::post('/edit-business-action',[WebRequestController::class, 'edit_business_action'])->name('web.edit_business_action');
+
+// Faq
+Route::view('/faq','web.faq')->name('web.faq');
+
+// About
+Route::view('/about','web.about')->name('web.about');
+
+// Contact
+Route::view('/contact','web.contact')->name('web.contact');
+Route::post('/send-message',[WebRequestController::class, 'send_message'])->name('web.send_message');
+
 
 Auth::routes();
 

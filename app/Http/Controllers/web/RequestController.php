@@ -1,0 +1,271 @@
+<?php
+
+namespace App\Http\Controllers\web;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Models\Country;
+use App\Models\State;
+use App\Models\City;
+use App\Models\Listing;
+use Illuminate\Support\Facades\DB;
+use App\Service\FileHandler;
+use App\Models\Approve_listing_request;
+use App\Models\Delete_listing_request;
+use App\Models\Edit_listing_request;
+use App\Models\Message;
+
+class RequestController extends Controller
+{
+    public function add_business_view(){
+        $countries = Country::get();
+        return view('web.add_business', compact('countries'));
+    }
+
+    public function add_business_action(Request $request){
+        $validate = \Validator::make($request->all(), [
+            'full_name' => 'required|min:5',
+            'qualification' => 'required',
+            'experience' => 'required',
+            'email' => 'required|email',
+            'phone' => 'required|numeric',
+            'address' => 'required',
+            'bio' => 'required',
+            'type' => 'required',
+            'country_id' => 'required',
+            'state_id' => 'required',
+            'city_id' => 'required',
+            'description' => 'required',
+            'website' => 'required|url',
+            'photo' => 'required|image|mimes:jpeg,png,jpg,webp',
+        ],[
+            'country_id.required' => 'Please select the country',
+            'state_id.required' => 'Please select the state',
+            'city_id.required' => 'Please select the city',
+            'photo.mimes' => 'Only "jpeg / png / jpg / webp" photo is supported',
+            'photo.image' => 'Only "jpeg / png / jpg / webp" photo is supported'
+        ]);
+        if ($validate->fails()) {
+            return response()->json(["success" => false, 'message' => $validate->errors()->first()]);
+        }
+        try {
+            DB::beginTransaction();
+            $checkCountry = Country::where('id',$request->country_id)->first();
+            if(!$checkCountry){
+                return json_encode([
+                    'success' => false,
+                    'message' => 'Invalid country selected'
+                ]);
+            }
+            $checkState = State::where('id',$request->state_id)->first();
+            if(!$checkState){
+                return json_encode([
+                    'success' => false,
+                    'message' => 'Invalid state selected'
+                ]);
+            }
+            $checkCity = City::where('id',$request->city_id)->first();
+            if(!$checkCity){
+                return json_encode([
+                    'success' => false,
+                    'message' => 'Invalid city selected'
+                ]);
+            }
+            if($request->type !== 'doctor' && $request->type !== 'clinic' && $request->type !== 'hospital'){
+                return json_encode([
+                    'success' => false,
+                    'message' => 'Invalid type selected'
+                ]);
+            }
+            if($request->hasFile('photo')){
+                $photo = FileHandler::upload_files($request->photo, 'public/listings');
+                $photo_path = 'storage/listings/'.$photo;
+            }
+            $save_approve_listing = Approve_listing_request::create([
+                'fullname' => $request->full_name,
+                'qualification' => $request->qualification,
+                'total_experience' => $request->experience,
+                'email' => $request->email,
+                'phone' => $request->phone,
+                'address' => $request->address,
+                'bio' => $request->bio,
+                'type' => $request->type,
+                'country_id' => $request->country_id,
+                'state_id' => $request->state_id,
+                'city_id' => $request->city_id,
+                'description' => $request->description,
+                'photo' => $photo_path,
+                'website' => $request->website
+            ]);
+            DB::commit();
+            return json_encode([
+                'success' => true,
+                'message' => 'Request submitted successfully'
+            ]);
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            return json_encode([
+                'success' => false,
+                'message' => 'Error: please try again'
+            ]);
+        }
+    }
+
+    public function del_business_view(){
+        return view('web.del_business');
+    }
+
+    public function del_business_action(Request $request){
+        $validate = \Validator::make($request->all(), [
+            'name' => 'required|min:3',
+            'email' => 'required|email',
+            'phone' => 'required|numeric',
+            'role' => 'required|in:self,assistant',
+            'reason' => 'required',
+            'url' => 'required|url'
+        ]);
+        if ($validate->fails()) {
+            return response()->json(["success" => false, 'message' => $validate->errors()->first()]);
+        }
+        try {
+            DB::beginTransaction();
+            $desiredBaseUrl = url('');
+            $enteredUrl = $request->url;
+            $parsedUrl = parse_url($enteredUrl);
+            if (!isset($parsedUrl['host']) || $parsedUrl['host'] !== parse_url($desiredBaseUrl, PHP_URL_HOST) || !isset($parsedUrl['path']) || !preg_match('/^\/(doctor|clinic|hospital)\/[a-z0-9\-]+$/i', $parsedUrl['path'])){
+                return json_encode([
+                    'success' => false,
+                    'message' => 'Please enter a valid url'
+                ]);
+            }
+            $parameters = explode('/',$parsedUrl['path']);
+            $type = $parameters[1];
+            $slug = $parameters[2];
+            $checkListing = Listing::where('type',$type)->where('slug',$slug)->first();
+            if(!$checkListing){
+                return json_encode([
+                    'success' => false,
+                    'message' => 'Please enter a valid url'
+                ]);
+            }
+            $saveRequest = Delete_listing_request::create([
+                'name' => $request->name,
+                'email' => $request->email,
+                'phone' => $request->phone,
+                'role' => $request->role,
+                'reason' => $request->reason,
+                'url' => $request->url,
+                'listing_slug' => $slug
+            ]);
+            DB::commit();
+            return json_encode([
+                'success' => true,
+                'message' => 'Request submitted successfully'
+            ]);
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            return json_encode([
+                'success' => false,
+                'message' => 'Error: please try again'
+            ]);
+        }
+    }
+
+    public function edit_business_view(){
+        return view('web.edit_business');
+    }
+
+    public function edit_business_action(Request $request){
+        $validate = \Validator::make($request->all(), [
+            'name' => 'required|min:3',
+            'email' => 'required|email',
+            'phone' => 'required|numeric',
+            'role' => 'required|in:self,assistant',
+            'url' => 'required|url',
+            'fields.*' => 'required',
+            'values.*' => 'required'
+        ],[
+            'fields.*.required' => 'Please make sure fields are selected',
+            'values.*.required' => 'Please make sure all values are given'
+        ]);
+        if ($validate->fails()) {
+            return response()->json(["success" => false, 'message' => $validate->errors()->first()]);
+        }
+        try {
+            DB::beginTransaction();
+            $desiredBaseUrl = url('');
+            $enteredUrl = $request->url;
+            $parsedUrl = parse_url($enteredUrl);
+            if (!isset($parsedUrl['host']) || $parsedUrl['host'] !== parse_url($desiredBaseUrl, PHP_URL_HOST) || !isset($parsedUrl['path']) || !preg_match('/^\/(doctor|clinic|hospital)\/[a-z0-9\-]+$/i', $parsedUrl['path'])){
+                return json_encode([
+                    'success' => false,
+                    'message' => 'Please enter a valid url'
+                ]);
+            }
+            $parameters = explode('/',$parsedUrl['path']);
+            $type = $parameters[1];
+            $slug = $parameters[2];
+            $checkListing = Listing::where('type',$type)->where('slug',$slug)->first();
+            if(!$checkListing){
+                return json_encode([
+                    'success' => false,
+                    'message' => 'Please enter a valid url'
+                ]);
+            }
+            $description = 'I want to edit fields : ';
+            for ($i=0; $i < count($request->fields); $i++) { 
+                $description .= $request->fields[$i].' -> '.$request->values[$i].' . ';
+            }
+            $saveRequest = Edit_listing_request::create([
+                'name' => $request->name,
+                'phone' => $request->phone,
+                'email' => $request->email,
+                'url' => $request->url,
+                'description' => $description,
+                'role' => $request->role,
+                'listing_slug' => $slug
+            ]);
+            DB::commit();
+            return json_encode([
+                'success' => true,
+                'message' => 'Request submitted successfully'
+            ]);
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            return json_encode([
+                'success' => false,
+                'message' => "Error: please try again"
+            ]);
+        }
+    }
+
+    public function send_message(Request $request){
+        $validate = \Validator::make($request->all(), [
+            'name' => 'required|min:3',
+            'email' => 'required|email',
+            'message' => 'required'
+        ]);
+        if ($validate->fails()) {
+            return response()->json(["success" => false, 'message' => $validate->errors()->first()]);
+        }
+        try {
+            DB::beginTransaction();
+            $sendMessage = Message::create([
+                'name' => $request->name,
+                'email' => $request->email,
+                'message' => $request->message
+            ]);
+            DB::commit();
+            return json_encode([
+                'success' => true,
+                'message' => "Your message is sent succesfully, our team member will reply you soon!"
+            ]);
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            return json_encode([
+                'success' => false,
+                'message' => "Error: please try again"
+            ]);
+        }
+    }
+}

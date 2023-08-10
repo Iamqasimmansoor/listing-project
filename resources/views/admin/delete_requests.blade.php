@@ -44,7 +44,7 @@
                         <thead>
                             <tr>
                                 <th>#</th>
-                                <th>Email</th>
+                                <th>Name</th>
                                 <th>Phone</th>
                                 <th>Url</th>
                                 <th>Status</th>
@@ -56,7 +56,7 @@
                                 <tr>
                                     <td><span class="text-body fw-bold">{{ $loop->index + 1 }}</span></td>
                                     <td>
-                                        {{ $request->email }}
+                                        {{ $request->name }}
                                     </td>
                                     <td>
                                         {{ $request->phone }}

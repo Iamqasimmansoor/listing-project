@@ -27,7 +27,7 @@
                     <div class="d-flex">
                         <div class="flex-grow-1">
                             <p class="text-muted fw-medium">Listings</p>
-                            <h4 class="mb-0">0</h4>
+                            <h4 class="mb-0">{{ $listing_count }}</h4>
                         </div>
 
                         <div class="flex-shrink-0 align-self-center">
@@ -47,7 +47,7 @@
                     <div class="d-flex">
                         <div class="flex-grow-1">
                             <p class="text-muted fw-medium">Blogs</p>
-                            <h4 class="mb-0">0</h4>
+                            <h4 class="mb-0">{{ $blogs_count }}</h4>
                         </div>
 
                         <div class="flex-shrink-0 align-self-center ">
@@ -67,7 +67,7 @@
                     <div class="d-flex">
                         <div class="flex-grow-1">
                             <p class="text-muted fw-medium">Requests</p>
-                            <h4 class="mb-0">0</h4>
+                            <h4 class="mb-0">{{ $requests_count }}</h4>
                         </div>
 
                         <div class="flex-shrink-0 align-self-center">
@@ -98,120 +98,27 @@
                                     <th class="align-middle">Phone</th>
                                     <th class="align-middle">Qualification</th>
                                     <th class="align-middle">Experience</th>
-                                    <th class="align-middle">View Details</th>
                                 </tr>
                             </thead>
                             <tbody>
+                                @foreach ($latest_listings as $listing)
                                 <tr>
-                                    <td><span class="text-body fw-bold">1</span></td>
-                                    <td>Neal Matthews</td>
+                                    <td><span class="text-body fw-bold">{{ $loop->index + 1 }}</span></td>
+                                    <td>{{ $listing->fullname }}</td>
                                     <td>
-                                        nealmatthews@gmail.com
+                                        {{ $listing->email }}
                                     </td>
                                     <td>
-                                        023-423-5353
+                                        {{ $listing->phone }}
                                     </td>
                                     <td>
-                                        <span class="badge badge-pill badge-soft-success font-size-11">FCPS</span>
+                                        <span class="badge badge-pill badge-soft-success font-size-11">{{ $listing->qualification }}</span>
                                     </td>
                                     <td>
-                                        4 Years
-                                    </td>
-                                    <td>
-                                        <!-- Button trigger modal -->
-                                        <button type="button" class="btn btn-primary btn-sm btn-rounded waves-effect waves-light" data-bs-toggle="modal" data-bs-target=".transaction-detailModal">
-                                            View Details
-                                        </button>
+                                        {{ $listing->total_experience }}
                                     </td>
                                 </tr>
-                                <tr>
-                                    <td><span class="text-body fw-bold">2</span></td>
-                                    <td>Neal Matthews</td>
-                                    <td>
-                                        nealmatthews@gmail.com
-                                    </td>
-                                    <td>
-                                        023-423-5353
-                                    </td>
-                                    <td>
-                                        <span class="badge badge-pill badge-soft-success font-size-11">FCPS</span>
-                                    </td>
-                                    <td>
-                                        4 Years
-                                    </td>
-                                    <td>
-                                        <!-- Button trigger modal -->
-                                        <button type="button" class="btn btn-primary btn-sm btn-rounded waves-effect waves-light" data-bs-toggle="modal" data-bs-target=".transaction-detailModal">
-                                            View Details
-                                        </button>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td><span class="text-body fw-bold">3</span></td>
-                                    <td>Neal Matthews</td>
-                                    <td>
-                                        nealmatthews@gmail.com
-                                    </td>
-                                    <td>
-                                        023-423-5353
-                                    </td>
-                                    <td>
-                                        <span class="badge badge-pill badge-soft-success font-size-11">FCPS</span>
-                                    </td>
-                                    <td>
-                                        4 Years
-                                    </td>
-                                    <td>
-                                        <!-- Button trigger modal -->
-                                        <button type="button" class="btn btn-primary btn-sm btn-rounded waves-effect waves-light" data-bs-toggle="modal" data-bs-target=".transaction-detailModal">
-                                            View Details
-                                        </button>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td><span class="text-body fw-bold">4</span></td>
-                                    <td>Neal Matthews</td>
-                                    <td>
-                                        nealmatthews@gmail.com
-                                    </td>
-                                    <td>
-                                        023-423-5353
-                                    </td>
-                                    <td>
-                                        <span class="badge badge-pill badge-soft-success font-size-11">FCPS</span>
-                                    </td>
-                                    <td>
-                                        4 Years
-                                    </td>
-                                    <td>
-                                        <!-- Button trigger modal -->
-                                        <button type="button" class="btn btn-primary btn-sm btn-rounded waves-effect waves-light" data-bs-toggle="modal" data-bs-target=".transaction-detailModal">
-                                            View Details
-                                        </button>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td><span class="text-body fw-bold">5</span></td>
-                                    <td>Neal Matthews</td>
-                                    <td>
-                                        nealmatthews@gmail.com
-                                    </td>
-                                    <td>
-                                        023-423-5353
-                                    </td>
-                                    <td>
-                                        <span class="badge badge-pill badge-soft-success font-size-11">FCPS</span>
-                                    </td>
-                                    <td>
-                                        4 Years
-                                    </td>
-                                    <td>
-                                        <!-- Button trigger modal -->
-                                        <button type="button" class="btn btn-primary btn-sm btn-rounded waves-effect waves-light" data-bs-toggle="modal" data-bs-target=".transaction-detailModal">
-                                            View Details
-                                        </button>
-                                    </td>
-                                </tr>
+                                @endforeach
                             </tbody>
                         </table>
                     </div>
