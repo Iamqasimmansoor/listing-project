@@ -48,6 +48,13 @@
                     </a>
                 </li>
 
+                <li>
+                    <a href="{{ route('admin.messages') }}" class="waves-effect">
+                        <i class="bx bx-message"></i>
+                        <span key="t-chat">Messages</span>
+                    </a>
+                </li>
+
             </ul>
         </div>
         <!-- Sidebar -->

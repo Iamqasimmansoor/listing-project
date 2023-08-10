@@ -95,6 +95,12 @@ Route::prefix('admin')->group(function(){
 
         // Import Listings
         Route::post('/import-listing',[AdminListingController::class, 'import_listing'])->name('admin.import_listing');
+
+        // Messages
+        Route::get('/messages', [AdminRequestController::class, 'messages'])->name('admin.messages');
+        Route::post('/delete-message', [AdminRequestController::class, 'delete_message'])->name('admin.delete_message');
+        Route::post('/single-message-view', [AdminRequestController::class, 'single_message_view'])->name('admin.single_message_view');
+
     });
 
 });

@@ -13,6 +13,7 @@ use App\Models\Edit_listing_request;
 use App\Models\Delete_listing_request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\DB;
+use App\Models\Message;
 
 class RequestController extends Controller
 {
@@ -232,5 +233,41 @@ class RequestController extends Controller
                 'message' => 'Error: please try again'
             ]);
         }
+    }
+
+    public function messages(){
+        $messages = Message::orderBy('id','DESC')->get();
+        return view('admin.messages',compact('messages'));
+    }
+
+    public function delete_message(Request $request){
+        try {
+            $delMessage = Message::where('id',$request->message_id)->delete();
+            if($delMessage){
+                return json_encode([
+                    'success' => true,
+                    'message' => 'Message deleted successfully'
+                ]);
+            }else{
+                return json_encode([
+                    'success' => false,
+                    'message' => 'Error: please try again'
+                ]);
+            }
+        } catch (\Throwable $th) {
+            return json_encode([
+                'success' => false,
+                'message' => 'Error: please try again'
+            ]);
+        }
+    }
+
+    public function single_message_view(Request $request){
+        $data = Message::where('id',$request->id)->first();
+        $data['message_created_at'] = \Carbon\Carbon::parse($data->created_at)->format('j F Y - g:ia');
+        return json_encode([
+            'success' => true,
+            'data' => $data
+        ]);
     }
 }
