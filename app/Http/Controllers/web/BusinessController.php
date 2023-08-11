@@ -112,7 +112,36 @@ class BusinessController extends Controller
                 'slug' => $slug
             ]);
         } catch (\Throwable $th) {
-            return response()->json(["success" => false, 'message' => $th->getMessage()]);
+            return response()->json(["success" => false, 'message' => 'Error: please try again later']);
+        }
+    }
+
+    public function list_business_search_query(Request $request){
+        $validate = \Validator::make($request->all(), [
+            'search_query' => 'required',
+        ]);
+        if ($validate->fails()) {
+            return response()->json(["success" => false, 'message' => $validate->errors()->first()]);
+        }
+        try {
+            $query = $request->search_query;
+            // Search by fullname , qualification , bio , description , total_experience , address , type
+            $listings = Listing::where('fullname', 'like', '%'.$query.'%')
+                   ->orWhere('qualification', 'like', '%'.$query.'%')
+                   ->orWhere('bio', 'like', '%'.$query.'%')
+                   ->orWhere('description', 'like', '%'.$query.'%')
+                   ->orWhere('total_experience', 'like', '%'.$query.'%')
+                   ->orWhere('address', 'like', '%'.$query.'%')
+                   ->orWhere('type', 'like', '%'.$query.'%')
+                   ->get();
+            $html = View::make('web.business_listing', compact('listings'))->render();
+            return json_encode([
+                'success' => true,
+                'message' => 'Search performed successfully',
+                'html' => $html
+            ]);
+        } catch (\Throwable $th) {
+            return response()->json(["success" => false, 'message' => 'Error: please try again later']);
         }
     }
 }

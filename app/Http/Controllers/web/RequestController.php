@@ -212,10 +212,11 @@ class RequestController extends Controller
                     'message' => 'Please enter a valid url'
                 ]);
             }
-            $description = 'I want to edit fields : ';
+            $description = [];
             for ($i=0; $i < count($request->fields); $i++) { 
-                $description .= $request->fields[$i].' -> '.$request->values[$i].' . ';
+                $description[$request->fields[$i]] = $request->values[$i];
             }
+            $description = json_encode($description);
             $saveRequest = Edit_listing_request::create([
                 'name' => $request->name,
                 'phone' => $request->phone,

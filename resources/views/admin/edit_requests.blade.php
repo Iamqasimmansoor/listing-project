@@ -150,11 +150,7 @@
                                     <td id="url" colspan="3"></td>
                                 </tr>
                                 <tr>
-                                    <th>Reason</th>
-                                    <td id="reason" colspan="3"></td>
-                                </tr>
-                                <tr>
-                                    <th>Description</th>
+                                    <th>Data to edit</th>
                                     <td colspan="3" id="description"></td>
                                 </tr>
                             </tbody>
@@ -196,7 +192,6 @@
                         $('#email').text(res.data.email);
                         $('#phone').text(res.data.phone);
                         $('#url').html(`<a href="${res.data.url}" class="text-decoration-underline">${res.data.url}</a>`);
-                        $('#reason').text(res.data.reason);
                         $('#description').text(res.data.description);
                         setTimeout(() => {
                             $('.loading-bar').css('transition', 'none');

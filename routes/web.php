@@ -120,6 +120,7 @@ Route::get('/blog-info/{slug}',[WebBlogController::class, 'blog_info'])->name('w
 Route::get('/',[BusinessController::class, 'list_business'])->name('web.list_business');
 Route::get('/{type}/{slug}',[BusinessController::class, 'business_detail'])->name('web.business_detail');
 Route::post('/list-business-search',[BusinessController::class, 'list_business_search'])->name('web.list_business_search');
+Route::post('/list-business-search-query',[BusinessController::class, 'list_business_search_query'])->name('web.list_business_search_query');
 
 // Requests Routes
 Route::get('/add-business',[WebRequestController::class, 'add_business_view'])->name('web.add_business_request');

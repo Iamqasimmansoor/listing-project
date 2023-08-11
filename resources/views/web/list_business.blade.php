@@ -6,12 +6,18 @@
     <!-- Listings All Lists -->
     <section class="pt30 pb90">
         <div class="container">
-            <div class="section-heading text-center py-5 wow fadeInRight" data-wow-delay="500ms">
+            <div class="section-heading text-center pt-5 wow fadeInRight" data-wow-delay="500ms">
                 <span class="badge bg-soft-success text-white">Kidney Stone Treatment</span>
                 <h2>Business Listing</h2>
                 <p class="text mb30">Following are the business listings for Kidney Stone Treatment.</p>
             </div>
             <div class="row align-items-center mb20 justify-content-center wow fadeInLeft" data-wow-delay="500ms">
+                <div class="col-lg-5 col-12 col-md-12 mb-3">
+                    <div class="searchbox">
+                        <input type="text" class="form-control" id="searchQuery" name="search_query" placeholder="Search">
+                        <button id="searchBoxBtn" type="button" class="btn btn-success text-white btn-padding-custom search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
                 <div class="col-12 col-sm-6 col-lg-9 pe-0">
                     <div class="text-center text-sm-start">
                         <div class="dropdown-lists">
@@ -46,8 +52,7 @@
                                 </li>
                                 <li class="list-inline-item position-relative d-xl-inline-block">
                                     <button type="button" id="searchBtn"
-                                        class="btn btn-success text-white btn-padding-custom" title="Search"><i
-                                            class="fas fa-search"></i></a>
+                                        class="btn btn-success text-white btn-padding-custom" title="Search">Filter</a>
                                 </li>
                             </ul>
                         </div>
@@ -105,7 +110,7 @@
             if ($('#city').val() !== '') {
                 city = $('#city').val();
             }
-            if ((type == null) && (country == null) && (state == null) && (city == null)) {
+            if ((type == '') && (country == '') && (state == '') && (city == '')) {
                 alert('Please select any of filter');
                 return false;
             }
@@ -159,6 +164,40 @@
                         console.log(res.slug.country_slug);
                         btn.prop('disabled', false);
                         btn.html(btnHtml);
+                    }
+                },
+                error: function(e) {},
+            });
+        });
+
+        $('#searchBoxBtn').on('click',function(){
+            if($('#searchQuery').val() == ''){
+                alert('Please enter any text to search');
+                return false;
+            }
+            var button = $(this);
+            var buttonHtml = button.html();
+            $.ajax({
+                type: "POST",
+                url: "{{ route('web.list_business_search_query') }}",
+                dataType: 'json',
+                data: {
+                    '_token': CSRFToken,
+                    'search_query': $('#searchQuery').val()
+                },
+                beforeSend: function() {
+                    button.prop('disabled', true);
+                    button.html(`<i class="fa-solid fa-spinner fa-spin"></i>`);
+                },
+                success: function(res) {
+                    if (res.success == true) {
+                        $('.business-listing-container').html(res.html);
+                        $('.pagination-container').hide();
+                        button.prop('disabled', false);
+                        button.html(buttonHtml);
+                    } else {
+                        button.prop('disabled', false);
+                        button.html(buttonHtml);
                     }
                 },
                 error: function(e) {},

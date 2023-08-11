@@ -38,12 +38,34 @@
                 @if(!empty($request_data))
                 <div class="row mb-4">
                     <div class="col-12">
-                        <div class="p-4 bg-light rounded-1">
-                            <h5>Edit Request Description</h5>
+                        <div class="p-4 shadow-sm rounded-1">
+                            <h5>Edit Request Data</h5>
                             @if(!empty($request_data))
-                            <p class="mb-0">{{ $request_data->description }}</p>
+                                @if (!empty($request_data->description))
+                                    @php
+                                        $edit_data = json_decode($request_data->description);
+                                    @endphp
+                                    <table class="table table-bordered mt-3">
+                                        <tbody>
+                                            @foreach ($edit_data as $key => $value)
+                                            <tr>
+                                                <th>{{ ucwords($key) }}</th>
+                                                <td>
+                                                    @if($key == 'photo')
+                                                    <a href="{{ $value }}">{{ $value }}</a>
+                                                    @else
+                                                    {{ $value }}
+                                                    @endif
+                                                </td>
+                                            </tr>
+                                            @endforeach  
+                                        </tbody>
+                                    </table>
+                                @else
+                                    <p class="mb-0">No Data Found</p>
+                                @endif
                             @else
-                            <p class="mb-0">No Description Added</p>
+                            <p class="mb-0">No Data Found</p>
                             @endif
                         </div>
                     </div>

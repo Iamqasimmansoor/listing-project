@@ -62,7 +62,8 @@
                     <div class="col-12">
                         <div class="mb25">
                             <div class="fieldEditBox">
-                                <label class="form-label fw500 dark-color">What needs to be edited? <span class="text-danger">*</span></label>
+                                <label class="form-label fw500 dark-color mb-0">What needs to be edited? <span class="text-danger">*</span></label>
+                                <p class="mb-3 small">(Note: If you want to edit photo please enter a valid url)</p>
                                 <div class="row align-items-center">
                                     <div class="col-5 mb25">
                                         <select name="fields[]" class="form-control" required>
