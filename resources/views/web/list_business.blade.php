@@ -40,13 +40,13 @@
                                     </select>
                                 </li>
                                 <li class="list-inline-item position-relative d-xl-inline-block">
-                                    <select name="state_id" id="state" class="form-control"
+                                    <select name="state_id" id="state" class="form-control filter-select"
                                         onchange="getCities($(this).val())">
                                         <option value="">Select State</option>
                                     </select>
                                 </li>
                                 <li class="list-inline-item position-relative d-xl-inline-block">
-                                    <select name="city_id" id="city" class="form-control">
+                                    <select name="city_id" id="city" class="form-control filter-select">
                                         <option value="">Select City</option>
                                     </select>
                                 </li>
@@ -58,18 +58,6 @@
                         </div>
                     </div>
                 </div>
-                {{-- <div class="col-12 col-sm-6 col-lg-3 px-0">
-                    <div
-                        class="page_control_shorting mb10 d-flex align-items-center justify-content-center justify-content-sm-end">
-                        <div class="pcs_dropdown dark-color pr10 pr0-xs"><span>Sort by</span>
-                            <select class="selectpicker show-tick">
-                                <option>Best Seller</option>
-                                <option>Recommended</option>
-                                <option>New Arrivals</option>
-                            </select>
-                        </div>
-                    </div>
-                </div> --}}
             </div>
             <div class="business-listing-container">
 

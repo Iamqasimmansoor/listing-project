@@ -42,13 +42,13 @@
                         <li class="mb15">
                           <i class="far fa-star text-thm3 fs-18 mt-1"></i>
                           <div class="detail-list-info-text">
-                            <span class="fw-bold">Experience : </span> <span>{{ $listing->total_experience }}</span>
+                            <span class="fw-bold">Experience : </span> <span>{{ $listing->total_experience }} Years</span>
                           </div>
                         </li>
                         <li class="mb15">
                           <i class="far fa-map-marker text-thm3 fs-18 mt-1"></i>
                           <div class="detail-list-info-text">
-                            <span class="fw-bold">Location : </span> <span>{{ $listing->get_country->name.', '.$listing->get_country->name.', '.$listing->get_city->name }}</span>
+                            <span class="fw-bold">Location : </span> <span>{{ $listing->get_country->name.', '.$listing->get_state->name.', '.$listing->get_city->name }}</span>
                           </div>
                         </li>
                         <li class="mb15">

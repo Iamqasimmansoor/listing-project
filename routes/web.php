@@ -23,6 +23,10 @@ use App\Http\Controllers\web\BlogController as WebBlogController;
 |
 */
 
+Route::get('/storage-link',function(){
+    \Artisan::call('storage:link');
+});
+
 // Admin Routes
 Route::prefix('admin')->group(function(){
 

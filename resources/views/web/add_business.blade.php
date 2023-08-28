@@ -65,6 +65,7 @@
                         <div class="mb25">
                             <label class="form-label fw500 dark-color">Website <span class="text-danger">*</span></label>
                             <input type="text" class="form-control" name="website" placeholder="Enter website url" required>
+                            <span class="small d-block">Please enter full url e.g (https://kidneystonestretment.com)</span>
                         </div>
                     </div>
                     <div class="col-lg-6 col-12">
