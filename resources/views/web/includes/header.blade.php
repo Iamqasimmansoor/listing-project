@@ -256,7 +256,7 @@
       <div class="header bdrb1">
         <div class="menu_and_widgets">
           <div class="mobile_menu_bar d-flex justify-content-between align-items-center">
-            <a class="mobile_logo" href="{{ route('web.list_business') }}"><img src="images/app-logo.png" height="60" alt="logo"></a>
+            <a class="mobile_logo" href="{{ route('web.list_business') }}"><img src="{{ asset('images/app-logo.png') }}" height="60" alt="logo"></a>
             <div class="right-side text-end">
               <a class="menubar ml30" href="#menu"><img src="{{ asset('images/mobile-dark-nav-icon.svg') }}" alt="icon"></a>
             </div>
