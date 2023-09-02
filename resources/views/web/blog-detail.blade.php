@@ -32,7 +32,7 @@
           <h1 class="blog-title">{{ $blog->title }}</h1>
           <div class="blog-single-meta">
             <div class="post-author d-sm-flex align-items-center">
-                <a class="body-light-color" href="{{ route('web.blogs').'?category='.\Str::slug($blog->category) }}">{{ ucwords($blog->category) }} - </a><a class="ml15 body-light-color" href="javascript:void(0)">{{ $blog->created_at->format('F j, Y') }} | {{ $blog->created_at->format('h:i a') }}</a>
+                <a class="body-light-color" href="{{ route('web.blogs').'?category='.\Str::slug($blog->category) }}">{{ ucwords($blog->category) }}</a> <span class="mx-2">-</span> <a class="body-light-color" href="javascript:void(0)">{{ $blog->created_at->format('F j, Y') }} | {{ $blog->created_at->format('h:i a') }}</a><span class="mx-2">-</span> <a class="body-light-color" href="{{ route('web.blogs').'?author='.\Str::slug($blog->author) }}">Added by {{ $blog->author }}</a>
             </div>
           </div>
         </div>
@@ -58,19 +58,39 @@
       <div class="container">
         <div class="row pt-5">
           <h3 class="mb-4">Recent Blogs</h3>
-          @foreach ($recentBlogs as $blog)
-          <div class="col-sm-6 col-xl-3">
-            <div class="blog-style1">
-              <div class="blog-img"><img class="w-100 blog-img" src="{{ asset($blog->image) }}" alt=""></div>
-              <div class="blog-content">
-                  <a class="date" href="javascript:void(0)">{{ $blog->created_at->format('F j, Y') }} | {{ $blog->created_at->format('h:i a') }}</a>
-                  <h5 class="title mb-0 mt-1" title="{{ $blog->title }}"><a href="{{ route('web.blog_info',$blog->slug) }}">{{ \Str::limit($blog->title ,50) }}</a></h5>
-                  <small class="mb-2 d-block">Added by {{ $blog->author }}</small>
-                  <p class="text mb-0">{{ \Str::limit($blog->content ,80) }}</p>
+            @if($recentBlogs->count() > 4)
+            <div class="col-12">
+              <div class="slider-outer-dib vam_nav_style dots_none slider-4-grid2 owl-carousel owl-theme wow fadeInUp" data-wow-delay="300ms">
+              @foreach ($recentBlogs as $blog)
+              <div class="item">
+                <div class="blog-style1">
+                  <div class="blog-img"><img class="w-100 blog-img" src="{{ asset($blog->image) }}" alt=""></div>
+                  <div class="blog-content">
+                      <a class="date" href="javascript:void(0)">{{ $blog->created_at->format('F j, Y') }} | {{ $blog->created_at->format('h:i a') }}</a>
+                      <h5 class="title mb-0 mt-1" title="{{ $blog->title }}"><a href="{{ route('web.blog_info',$blog->slug) }}">{{ \Str::limit($blog->title ,50) }}</a></h5>
+                      <small class="mb-2 d-block">Added by {{ $blog->author }}</small>
+                      <p class="text mb-0">{{ \Str::limit($blog->content ,80) }}</p>
+                  </div>
+                </div>
+              </div> 
+              @endforeach
               </div>
             </div>
-          </div> 
-          @endforeach
+            @else
+              @foreach ($recentBlogs as $blog)
+              <div class="col-lg-3 col-md-6 col-12">
+                <div class="blog-style1">
+                  <div class="blog-img"><img class="w-100 blog-img" src="{{ asset($blog->image) }}" alt=""></div>
+                  <div class="blog-content">
+                      <a class="date" href="javascript:void(0)">{{ $blog->created_at->format('F j, Y') }} | {{ $blog->created_at->format('h:i a') }}</a>
+                      <h5 class="title mb-0 mt-1" title="{{ $blog->title }}"><a href="{{ route('web.blog_info',$blog->slug) }}">{{ \Str::limit($blog->title ,50) }}</a></h5>
+                      <small class="mb-2 d-block">Added by {{ $blog->author }}</small>
+                      <p class="text mb-0">{!! \Str::limit($blog->content ,80) !!}</p>
+                  </div>
+                </div>
+              </div> 
+              @endforeach
+            @endif
       </div>
       </div>
       @endif

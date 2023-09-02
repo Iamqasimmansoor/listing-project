@@ -27,7 +27,7 @@
                     <a class="date" href="javascript:void(0)">{{ $blog->created_at->format('F j, Y') }} | {{ $blog->created_at->format('h:i a') }}</a>
                     <h5 class="title mb-0 mt-1" title="{{ $blog->title }}"><a href="{{ route('web.blog_info',$blog->slug) }}">{{ \Str::limit($blog->title ,50) }}</a></h5>
                     <a href="{{ route('web.blogs').'?author='.\Str::slug($blog->author) }}" class="mb-2 d-block"><small>Added by {{ $blog->author }}</small></a>
-                    <p class="text mb-0">{{ \Str::limit($blog->content ,80) }}</p>
+                    <p class="text mb-0">{!! \Str::limit($blog->content ,80) !!}</p>
                 </div>
                 </div>
             </div> 

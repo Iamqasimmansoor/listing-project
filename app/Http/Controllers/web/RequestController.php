@@ -51,9 +51,9 @@ class RequestController extends Controller
             return response()->json(["success" => false, 'message' => $validate->errors()->first()]);
         }
         try {
-            $checkRequestIfExist = Approve_listing_request::where('firstname', $request->firstname)
-            ->where('middlename', $request->middlename)
-            ->where('lastname', $request->lastname)
+            $checkRequestIfExist = Approve_listing_request::where('firstname', 'LIKE', '%'.$request->firstname.'%')
+            ->where('middlename', 'LIKE', '%'.$request->middlename.'%')
+            ->where('lastname', 'LIKE', '%'.$request->lastname.'%')
             ->where('phone',$request->phone)
             ->where('website',$request->website)
             ->count();

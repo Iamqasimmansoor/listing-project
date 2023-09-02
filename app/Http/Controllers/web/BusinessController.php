@@ -68,7 +68,36 @@ class BusinessController extends Controller
 
     public function business_detail($type, $slug){
         $listing = Listing::where('status',1)->where('type',$type)->where('slug',$slug)->with(['get_country','get_state','get_city'])->first();
-        $recomended_listings = Listing::where('status',1)->where('id','!=',$listing->id)->where('type',$type)->orderBy('id','DESC')->take(4)->get();
+        $type = $listing->type;
+        $countryId = $listing->country_id;
+        $stateId = $listing->state_id;
+        $cityId = $listing->city_id;
+        $recomended_listings = Listing::query()
+            ->select('*')
+            ->where('status',1)
+            ->where(function ($query) use ($type, $countryId, $stateId, $cityId) {
+                $query->where('type', $type)
+                    ->where(function ($subQuery) use ($countryId, $stateId, $cityId) {
+                        $subQuery->where('country_id', $countryId)
+                            ->orWhere('state_id', $stateId)
+                            ->orWhere('city_id', $cityId);
+                    });
+            })
+            ->orWhere(function ($query) use ($countryId, $stateId, $cityId) {
+                $query->where(function ($subQuery) use ($countryId, $stateId, $cityId) {
+                    $subQuery->where('country_id', $countryId)
+                        ->orWhere('state_id', $stateId)
+                        ->orWhere('city_id', $cityId);
+                });
+            })
+            ->orderByRaw('
+                CASE
+                    WHEN type = ? THEN 1  -- First condition: Type matches
+                    ELSE 2               -- Second condition: Type does not match
+                END
+            ', [$type])
+            ->take(12)
+            ->get(); 
         if(!$listing){
             abort(404);
         }

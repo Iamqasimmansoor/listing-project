@@ -32,7 +32,7 @@ class BlogController extends Controller
 
     public function blog_info($slug){
         $blog = Blog::where('slug', $slug)->where('status',1)->first();
-        $recentBlogs = Blog::where('status',1)->where('id','!=',$blog->id)->orderBy('id','DESC')->take(4)->get();
+        $recentBlogs = Blog::where('status',1)->where('id','!=',$blog->id)->orderBy('id','DESC')->take(12)->get();
         if(!$blog){
             abort(404);
         }
