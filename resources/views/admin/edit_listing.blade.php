@@ -84,8 +84,20 @@
                         </div>
                         <div class="col-lg-6 col-md-6 col-12">
                             <div class="form-group mb-3">
-                                <label for="full_name">Fullname <span class="text-danger">*</span></label>
-                                <input type="text" id="full_name" class="form-control" name="full_name" placeholder="Enter full name" value="{{ $listing->fullname }}" required>
+                                <label for="firstname">Firstname <span class="text-danger">*</span></label>
+                                <input type="text" id="firstname" class="form-control" name="firstname" placeholder="Enter firstname" value="{{ $listing->firstname }}" required>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-12">
+                            <div class="form-group mb-3">
+                                <label for="middlename">Middlename <span class="text-danger">*</span></label>
+                                <input type="text" id="middlename" class="form-control" name="middlename" placeholder="Enter middlename" value="{{ $listing->middlename }}" required>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-12">
+                            <div class="form-group mb-3">
+                                <label for="lastname">Lastname <span class="text-danger">*</span></label>
+                                <input type="text" id="lastname" class="form-control" name="lastname" placeholder="Enter lastname" value="{{ $listing->lastname }}" required>
                             </div>
                         </div>
                         <div class="col-lg-6 col-md-6 col-12">

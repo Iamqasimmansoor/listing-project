@@ -95,3 +95,32 @@
     padding-left: 9px;
     font-weight: 500;
 }
+.searchbox{
+    position: relative;
+}
+.search-suggestion-list{
+    padding-left: 0;
+    margin-bottom: 0;
+    position: absolute;
+    top: 55px;
+    left: 0;
+    z-index: 99999;
+    background-color: #eeeeee;
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.search-suggestion-list li{
+    list-style: none;
+    border-bottom: 1px solid #d1d1d1;
+    padding: 14px 24px;
+    cursor: pointer;
+}
+.profile-name{
+    font-size: 24px;
+    font-weight: 700;
+}
+.blog-title{
+    font-size: 32px;
+    font-weight: 700;
+}

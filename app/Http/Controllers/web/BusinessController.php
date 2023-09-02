@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\View;
 class BusinessController extends Controller
 {
     public function list_business(Request $request){
+        $pagination = false;
         $countries = Country::get();
         $type = $request->query('type');
         $country = $request->query('country');
@@ -25,48 +26,53 @@ class BusinessController extends Controller
             }
 
             if ($country) {
-                $getCountry = Country::where('name', 'like', '%' . $country . '%')->first();
+                $country_name = str_replace('-',' ',$country);
+                $getCountry = Country::where('name', 'like', '%' . $country_name . '%')->first();
                 if(!$getCountry){
                     $listings = [];
-                    return view('web.list_business',compact('listings','countries'));
+                    return view('web.list_business',compact('listings','countries','pagination'));
                 }
                 $query->where('country_id', $getCountry->id);
 
                 
                 if ($state) {
-                    $getState = State::where('name', 'like', '%' . $state . '%')->where('country_id',$getCountry->id)->first();
+                    $state_name = str_replace('-',' ',$state);
+                    $getState = State::where('name', 'like', '%' . $state_name . '%')->where('country_id',$getCountry->id)->first();
                     if(!$getState){
                         $listings = [];
-                        return view('web.list_business',compact('listings','countries'));
+                        return view('web.list_business',compact('listings','countries','pagination'));
                     }
                     $query->where('state_id', $getState->id);
 
                     if ($city) {
-                        $getCity = City::where('name', 'like', '%' . $city . '%')->where('state_id',$getState->id)->first();
+                        $city_name = str_replace('-',' ',$city);
+                        $getCity = City::where('name', 'like', '%' . $city_name . '%')->where('state_id',$getState->id)->first();
                         if(!$getCity){
                             $listings = [];
-                            return view('web.list_business',compact('listings','countries'));
+                            return view('web.list_business',compact('listings','countries','pagination'));
                         }
                         $query->where('city_id', $getCity->id);
                     }
 
                 }
             }
-    
+            
             $listings = $query->where('status', 1)->get();
         }else{
-            $listings = Listing::where('status', 1)->paginate(9);
+            $listings = Listing::where('status', 1)->paginate(8);
+            $pagination = true;
         }
     
-        return view('web.list_business',compact('listings','countries'));
+        return view('web.list_business',compact('listings','countries','pagination'));
     }
 
     public function business_detail($type, $slug){
         $listing = Listing::where('status',1)->where('type',$type)->where('slug',$slug)->with(['get_country','get_state','get_city'])->first();
+        $recomended_listings = Listing::where('status',1)->where('id','!=',$listing->id)->where('type',$type)->orderBy('id','DESC')->take(4)->get();
         if(!$listing){
             abort(404);
         }
-        return view('web.business_detail', compact('listing'));
+        return view('web.business_detail', compact('listing','recomended_listings'));
     }
 
     public function list_business_search(Request $request){
@@ -127,13 +133,16 @@ class BusinessController extends Controller
             $query = $request->search_query;
             // Search by fullname , qualification , bio , description , total_experience , address , type
             $listings = Listing::where('fullname', 'like', '%'.$query.'%')
-                   ->orWhere('qualification', 'like', '%'.$query.'%')
-                   ->orWhere('bio', 'like', '%'.$query.'%')
-                   ->orWhere('description', 'like', '%'.$query.'%')
-                   ->orWhere('total_experience', 'like', '%'.$query.'%')
-                   ->orWhere('address', 'like', '%'.$query.'%')
-                   ->orWhere('type', 'like', '%'.$query.'%')
-                   ->get();
+                    ->orWhere('firstname', 'like', '%'.$query.'%')
+                    ->orWhere('middlename', 'like', '%'.$query.'%')
+                    ->orWhere('lastname', 'like', '%'.$query.'%')
+                    ->orWhere('qualification', 'like', '%'.$query.'%')
+                    ->orWhere('bio', 'like', '%'.$query.'%')
+                    ->orWhere('description', 'like', '%'.$query.'%')
+                    ->orWhere('total_experience', 'like', '%'.$query.'%')
+                    ->orWhere('address', 'like', '%'.$query.'%')
+                    ->orWhere('type', 'like', '%'.$query.'%')
+                    ->get();
             $html = View::make('web.business_listing', compact('listings'))->render();
             return json_encode([
                 'success' => true,
@@ -143,5 +152,23 @@ class BusinessController extends Controller
         } catch (\Throwable $th) {
             return response()->json(["success" => false, 'message' => 'Error: please try again later']);
         }
+    }
+
+    public function get_search_suggestions(Request $request){
+        $query = $request->input('query');
+        $suggestions = Listing::where('fullname', 'like', '%'.$query.'%')
+            ->orWhere('firstname', 'like', '%'.$query.'%')
+            ->orWhere('middlename', 'like', '%'.$query.'%')
+            ->orWhere('lastname', 'like', '%'.$query.'%')
+            ->orWhere('qualification', 'like', '%'.$query.'%')
+            ->orWhere('bio', 'like', '%'.$query.'%')
+            ->orWhere('description', 'like', '%'.$query.'%')
+            ->orWhere('total_experience', 'like', '%'.$query.'%')
+            ->orWhere('address', 'like', '%'.$query.'%')
+            ->orWhere('type', 'like', '%'.$query.'%')
+            ->take(10)
+            ->get(['id', 'fullname']);
+        
+        return response()->json($suggestions);
     }
 }

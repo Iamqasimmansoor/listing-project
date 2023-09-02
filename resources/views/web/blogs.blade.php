@@ -24,8 +24,9 @@
                 <div class="blog-style1">
                 <div class="blog-img"><img class="w-100 blog-img" src="{{ asset($blog->image) }}" alt=""></div>
                 <div class="blog-content">
-                    <a class="date" href="javascript:void(0)">{{ $blog->created_at->format('F j, Y') }}</a>
-                    <h4 class="title mt-1" title="{{ $blog->title }}"><a href="{{ route('web.blog_info',$blog->slug) }}">{{ \Str::limit($blog->title ,50) }}</a></h4>
+                    <a class="date" href="javascript:void(0)">{{ $blog->created_at->format('F j, Y') }} | {{ $blog->created_at->format('h:i a') }}</a>
+                    <h5 class="title mb-0 mt-1" title="{{ $blog->title }}"><a href="{{ route('web.blog_info',$blog->slug) }}">{{ \Str::limit($blog->title ,50) }}</a></h5>
+                    <a href="{{ route('web.blogs').'?author='.\Str::slug($blog->author) }}" class="mb-2 d-block"><small>Added by {{ $blog->author }}</small></a>
                     <p class="text mb-0">{{ \Str::limit($blog->content ,80) }}</p>
                 </div>
                 </div>
@@ -37,11 +38,13 @@
             </div>
         @endif
       </div>
-      <div class="row">
-        <div class="col-12">
-            {{ $blogs->links('vendor.pagination.bootstrap-5') }}
+      @if($pagination)
+        <div class="row">
+          <div class="col-12">
+              {{ $blogs->links('vendor.pagination.bootstrap-5') }}
+          </div>
         </div>
-      </div>
+      @endif
     </div>
   </section>
 @endsection

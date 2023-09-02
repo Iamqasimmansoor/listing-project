@@ -81,7 +81,25 @@
                         <div class="col-lg-12 col-md-6 col-12">
                             <div class="form-group mb-3">
                                 <label for="content">Content <span class="text-danger">*</span></label>
-                                <textarea name="content" id="content" name="content" rows="5" placeholder="Enter blog content" class="form-control">{{ $blog->content }}</textarea>
+                                <textarea name="content" id="content" name="content" rows="10" placeholder="Enter blog content" class="form-control">{{ $blog->content }}</textarea>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-group mb-3">
+                                <label for="meta_title">Meta Title <span class="text-danger">*</span></label>
+                                <input type="text" id="meta_title" class="form-control" name="meta_title" placeholder="Enter meta title" value="{{ $blog->meta_title }}" required>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-group mb-3">
+                                <label for="meta_description">Meta Description <span class="text-danger">*</span></label>
+                                <textarea id="meta_description" name="meta_description" rows="5" placeholder="Enter meta description" class="form-control">{{ $blog->meta_description }}</textarea>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-group mb-3">
+                                <label for="meta_keywords">Meta Keywords <span class="text-danger">*</span></label>
+                                <textarea id="meta_keywords" name="meta_keywords" rows="5" placeholder="Enter meta keywords" class="form-control">{{ $blog->meta_keywords }}</textarea>
                             </div>
                         </div>
                     </div>
@@ -100,12 +118,20 @@
 @endsection
 
 @section('custom-script')
+<script src="https://cdn.tiny.cloud/1/YOUR_API_KEY/tinymce/5/tinymce.min.js"></script>
 <script>
     $('#editBlogForm').validate({
         submitHandler: function () {
             'use strict';
             ajaxCall($('#editBlogForm'), "{{ route('admin.edit_blog_action') }}", $('#editBlogBtn'), "{{ route('admin.blogs') }}", onRequestSuccess);
         }
+    });
+    tinymce.init({
+        selector: 'textarea#content', // Replace with your textarea's ID or class
+        plugins: 'link image code lists', // Add more plugins as needed
+        toolbar: 'undo redo | bold italic | forecolor backcolor | alignleft aligncenter alignright | bullist numlist outdent indent',
+        fontsize_formats: '8pt 10pt 12pt 14pt 18pt 24pt 36pt', // Customize font size options
+        // Customize other options as desired
     });
 </script>
 @endsection

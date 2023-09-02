@@ -18,7 +18,7 @@
                     </div>
                     <hr class="my-2">
                     <div class="list-meta d-flex justify-content-center align-items-center mt15">
-                        <a href="mailto:{{ $listing->email }}" class="d-flex align-items-center gap-2 text-theme"> <i class="fas fa-envelope mt-1"></i> <span>{{ $listing->email }}</span></a>
+                        <a href="{{ route('web.business_detail',[$listing->type, $listing->slug]) }}" class="btn btn-success btn-theme w-100">View Profile</a>
                     </div>
                 </div>
             </div>

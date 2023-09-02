@@ -45,7 +45,10 @@ class BlogController extends Controller
                 'category' => $request->category,
                 'author' => $request->author,
                 'content' => $request->content,
-                'image' => $photo_path
+                'image' => $photo_path,
+                'meta_title' => $request->meta_title,
+                'meta_description' => $request->meta_description,
+                'meta_keywords' => $request->meta_keywords
             ]);
             DB::commit();
             return json_encode([
@@ -108,7 +111,10 @@ class BlogController extends Controller
                 'author' => $request->author,
                 'content' => $request->content,
                 'image' => $request->image,
-                'status' => $request->status
+                'status' => $request->status,
+                'meta_title' => $request->meta_title,
+                'meta_description' => $request->meta_description,
+                'meta_keywords' => $request->meta_keywords
             ]);
             DB::commit();
             return json_encode([

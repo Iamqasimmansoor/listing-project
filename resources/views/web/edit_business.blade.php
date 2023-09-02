@@ -68,7 +68,9 @@
                                     <div class="col-5 mb25">
                                         <select name="fields[]" class="form-control" required>
                                             <option value="">Select Field</option>
-                                            <option value="fullname">Fullname</option>
+                                            <option value="firstname">Firstname</option>
+                                            <option value="middlename">Middlename</option>
+                                            <option value="lastname">Lastname</option>
                                             <option value="qualification">Qualification</option>
                                             <option value="photo">Photo</option>
                                             <option value="total_experience">Total Experience</option>
@@ -111,7 +113,9 @@
                                 <div class="col-5 mb25">
                                     <select name="fields[]" class="form-control" required>
                                         <option value="">Select Field</option>
-                                        <option value="fullname">Fullname</option>
+                                        <option value="firstname">Firstname</option>
+                                        <option value="middlename">Middlename</option>
+                                        <option value="lastname">Lastname</option>
                                         <option value="qualification">Qualification</option>
                                         <option value="photo">Photo</option>
                                         <option value="total_experience">Total Experience</option>

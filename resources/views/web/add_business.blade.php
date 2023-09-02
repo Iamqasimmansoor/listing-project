@@ -27,8 +27,20 @@
                     </div>
                     <div class="col-lg-6 col-12">
                         <div class="mb25">
-                            <label class="form-label fw500 dark-color">Fullname <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" name="full_name" placeholder="Enter fullname" required>
+                            <label class="form-label fw500 dark-color">Firstname <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="firstname" placeholder="Enter firstname" required>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-12">
+                        <div class="mb25">
+                            <label class="form-label fw500 dark-color">Middlename <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="middlename" placeholder="Enter middlename" required>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-12">
+                        <div class="mb25">
+                            <label class="form-label fw500 dark-color">Lastname <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="lastname" placeholder="Enter lastname" required>
                         </div>
                     </div>
                     <div class="col-lg-6 col-12">

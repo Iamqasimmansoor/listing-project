@@ -2,15 +2,37 @@
 
 @section('title','Blog Detail')
 
+@section('meta-tags')
+    @if(!empty($blog->meta_title))
+      <meta name="title" content="{{ $blog->meta_title }}">
+    @endif
+
+    @if(!empty($blog->meta_description))
+      <meta name="description" content="{{ $blog->meta_description }}">
+    @endif
+
+    @if(!empty($blog->meta_keywords))
+      <meta name="keywords" content="{{ $blog->meta_keywords }}">
+    @endif
+@endsection
+
+@section('custom-style')
+<style>
+  li{
+    list-style-type: circle !important;
+  }
+</style>
+@endsection
+
 @section('content')
 <section class="our-blog pt40">
     <div class="container">
       <div class="row wow fadeInUp" data-wow-delay="100ms">
         <div class="col-lg-12">
-          <h2 class="blog-title">{{ $blog->title }}</h2>
+          <h1 class="blog-title">{{ $blog->title }}</h1>
           <div class="blog-single-meta">
             <div class="post-author d-sm-flex align-items-center">
-                <a class="body-light-color" href="javascript:void(0)">{{ ucwords($blog->category) }} - </a><a class="ml15 body-light-color" href="javascript:void(0)">{{ $blog->created_at->format('F j, Y') }}</a>
+                <a class="body-light-color" href="{{ route('web.blogs').'?category='.\Str::slug($blog->category) }}">{{ ucwords($blog->category) }} - </a><a class="ml15 body-light-color" href="javascript:void(0)">{{ $blog->created_at->format('F j, Y') }} | {{ $blog->created_at->format('h:i a') }}</a>
             </div>
           </div>
         </div>
@@ -27,11 +49,30 @@
         <div class="roww wow fadeInUp" data-wow-delay="500ms">
           <div class="col-xl-8 offset-xl-2">
             <div class="ui-content mt45 mb60">
-              <h5 class="mb20">Description</h5>
-              <p class="mb25 ff-heading text">{{ $blog->content }}</p>
+              <p class="mb25 ff-heading text">{!! $blog->content !!}</p>
             </div>
           </div>
         </div>
       </div>
+      @if($recentBlogs->count() > 0)
+      <div class="container">
+        <div class="row pt-5">
+          <h3 class="mb-4">Recent Blogs</h3>
+          @foreach ($recentBlogs as $blog)
+          <div class="col-sm-6 col-xl-3">
+            <div class="blog-style1">
+              <div class="blog-img"><img class="w-100 blog-img" src="{{ asset($blog->image) }}" alt=""></div>
+              <div class="blog-content">
+                  <a class="date" href="javascript:void(0)">{{ $blog->created_at->format('F j, Y') }} | {{ $blog->created_at->format('h:i a') }}</a>
+                  <h5 class="title mb-0 mt-1" title="{{ $blog->title }}"><a href="{{ route('web.blog_info',$blog->slug) }}">{{ \Str::limit($blog->title ,50) }}</a></h5>
+                  <small class="mb-2 d-block">Added by {{ $blog->author }}</small>
+                  <p class="text mb-0">{{ \Str::limit($blog->content ,80) }}</p>
+              </div>
+            </div>
+          </div> 
+          @endforeach
+      </div>
+      </div>
+      @endif
 </section>
 @endsection

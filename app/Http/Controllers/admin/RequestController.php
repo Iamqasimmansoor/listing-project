@@ -78,6 +78,9 @@ class RequestController extends Controller
         try {
             DB::beginTransaction();
             $save_listing = Listing::create([
+                'firstname' => $approve_listing->firstname,
+                'middlename' => $approve_listing->middlename,
+                'lastname' => $approve_listing->lastname,
                 'fullname' => $approve_listing->fullname,
                 'qualification' => $approve_listing->qualification,
                 'total_experience' => $approve_listing->total_experience,

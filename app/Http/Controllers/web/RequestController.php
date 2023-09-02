@@ -24,7 +24,9 @@ class RequestController extends Controller
 
     public function add_business_action(Request $request){
         $validate = \Validator::make($request->all(), [
-            'full_name' => 'required|min:5',
+            'firstname' => 'required|min:3',
+            'middlename' => 'required|min:3',
+            'lastname' => 'required|min:3',
             'qualification' => 'required',
             'experience' => 'required',
             'email' => 'required|email',
@@ -49,6 +51,26 @@ class RequestController extends Controller
             return response()->json(["success" => false, 'message' => $validate->errors()->first()]);
         }
         try {
+            $checkRequestIfExist = Approve_listing_request::where('firstname', $request->firstname)
+            ->where('middlename', $request->middlename)
+            ->where('lastname', $request->lastname)
+            ->where('phone',$request->phone)
+            ->where('website',$request->website)
+            ->count();
+            if($checkRequestIfExist > 0){
+                return response()->json(["success" => false, 'message' => 'You have already submitted a request']);
+            }
+
+            $checkListingIfExist = Listing::where('firstname', $request->firstname)
+            ->where('middlename', $request->middlename)
+            ->where('lastname', $request->lastname)
+            ->where('phone',$request->phone)
+            ->where('website',$request->website)
+            ->count();
+            if($checkListingIfExist > 0){
+                return response()->json(["success" => false, 'message' => 'Listing is already present on website']);
+            }
+
             DB::beginTransaction();
             $checkCountry = Country::where('id',$request->country_id)->first();
             if(!$checkCountry){
@@ -81,8 +103,12 @@ class RequestController extends Controller
                 $photo = FileHandler::upload_files($request->photo, 'public/listings');
                 $photo_path = 'storage/listings/'.$photo;
             }
+            $fullname =  $request->firstname.$request->middlename.$request->lastname;
             $save_approve_listing = Approve_listing_request::create([
-                'fullname' => $request->full_name,
+                'firstname' => $request->firstname,
+                'middlename' => $request->middlename,
+                'lastname' => $request->lastname,
+                'fullname' => $fullname,
                 'qualification' => $request->qualification,
                 'total_experience' => $request->experience,
                 'email' => $request->email,

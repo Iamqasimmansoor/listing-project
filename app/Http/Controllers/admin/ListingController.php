@@ -23,7 +23,9 @@ class ListingController extends Controller
 
     public function create_listing_action(Request $request){
         $validate = \Validator::make($request->all(), [
-            'full_name' => 'required|min:5',
+            'firstname' => 'required|min:3',
+            'middlename' => 'required|min:3',
+            'lastname' => 'required|min:3',
             'qualification' => 'required',
             'experience' => 'required',
             'email' => 'required|email',
@@ -53,8 +55,12 @@ class ListingController extends Controller
                 $photo = FileHandler::upload_files($request->photo, 'public/listings');
                 $photo_path = 'storage/listings/'.$photo;
             }
+            $fullname = $request->firstname.$request->middlename.$request->lastname;
             $save_listing = Listing::create([
-                'fullname' => $request->full_name,
+                'firstname' => $request->firstname,
+                'middlename' => $request->middlename,
+                'lastname' => $request->lastname,
+                'fullname' => $fullname,
                 'qualification' => $request->qualification,
                 'total_experience' => $request->experience,
                 'email' => $request->email,
@@ -114,7 +120,9 @@ class ListingController extends Controller
 
     public function edit_listing_action(Request $request){
         $validate = \Validator::make($request->all(), [
-            'full_name' => 'required|min:5',
+            'firstname' => 'required|min:3',
+            'middlename' => 'required|min:3',
+            'lastname' => 'required|min:3',
             'qualification' => 'required',
             'experience' => 'required',
             'email' => 'required|email',
@@ -155,8 +163,12 @@ class ListingController extends Controller
                     'status' => 1
                 ]);
             }
+            $fullname = $request->firstname.$request->middlename.$request->lastname;
             $save_listing = Listing::where('id', $request->id)->update([
-                'fullname' => $request->full_name,
+                'firstname' => $request->firstname,
+                'middlename' => $request->middlename,
+                'lastname' => $request->lastname,
+                'fullname' => $fullname,
                 'qualification' => $request->qualification,
                 'total_experience' => $request->experience,
                 'email' => $request->email,
@@ -228,7 +240,9 @@ class ListingController extends Controller
             $csv->setHeaderOffset(0);
             foreach ($csv as $row){
                 $validator = \Validator::make($row, [
-                    'fullname' => 'required|min:5',
+                    'firstname' => 'required|min:3',
+                    'middlename' => 'required|min:3',
+                    'lastname' => 'required|min:3',
                     'qualification' => 'required',
                     'total_experience' => 'required',
                     'email' => 'required|email',
@@ -246,7 +260,10 @@ class ListingController extends Controller
                 if ($validator->fails()) {
                     continue;
                 }
-                $fullname = $row['fullname'];
+                $fullname = $row['firstname'].$row['middlename'].$row['lastname'];
+                $firstname = $row['firstname'];
+                $middlename = $row['middlename'];
+                $lastname = $row['lastname'];
                 $email =  $row['email'];
                 $phone =  $row['phone'];
                 $qualification =  $row['qualification'];
