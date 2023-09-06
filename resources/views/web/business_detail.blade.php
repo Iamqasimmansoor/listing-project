@@ -1,19 +1,27 @@
 @extends('web.layout.master')
 
-@section('title','Business Detail')
+@section('title')
+@if($listing->type == 'doctor')
+Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.', '.$listing->get_state->name.', '.$listing->get_country->name }}
+@elseif($listing->type == 'clinic')
+{{$listing->fullname}} -  Urology and Kidney Clinic in {{ $listing->get_city->name.', '.$listing->get_state->name.', '.$listing->get_country->name }}
+@elseif($listing->type == 'hospital')
+{{$listing->fullname}} -  Urology and Kidney Hospital in {{ $listing->get_city->name.', '.$listing->get_state->name.', '.$listing->get_country->name }}
+@endif
+@endsection
 
 @section('meta-tags')
   @if($listing->type == 'doctor')
     <meta name="title" content="Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.', '.$listing->get_state->name.', '.$listing->get_country->name }}">
-    <meta name="description" content="{{ $listing->fullname }} renowned Urologist from {{ $listing->get_city->name.', '.$listing->get_state->name.', '.$listing->get_country->name }} with an experience of {{ $listing->total_experience }} years.{{ $listing->bio }}">
+    <meta name="description" content="Dr {{ $listing->fullname }} renowned Urologist from {{ $listing->get_city->name.', '.$listing->get_state->name.', '.$listing->get_country->name }} with an experience of {{ $listing->total_experience }} years.{{ $listing->bio }}">
     <meta name="keywords" content="{{ $listing->fullname }} , kidney specialist, kidney doctor, nephrologist, urologist specialist, kidney stone specialist, urology specialist, nephrology specialist">
   @elseif($listing->type == 'clinic')
-    <meta name="title" content="{{$listing->fullname}} -  kidney stone treatment clinic, kidney stone clinic, urology clinic, nephrology clinic, kidney treatment clinic in {{ $listing->get_city->name.', '.$listing->get_state->name.', '.$listing->get_country->name }}">
-    <meta name="description" content="{{ $listing->bio }}">
-    <meta name="keywords" content=" kidney stone treatment clinic, kidney stone clinic, urology clinic, nephrology clinic, kidney treatment clinic">
+    <meta name="title" content="{{$listing->fullname}} -  Urology and Kidney Clinic in {{ $listing->get_city->name.', '.$listing->get_state->name.', '.$listing->get_country->name }}">
+    <meta name="description" content="Get the best in class kidney stone treatment under the expert guidance of {{$listing->fullname}}. {{ $listing->bio }}">
+    <meta name="keywords" content="kidney stone treatment clinic, kidney stone clinic, urology clinic, nephrology clinic, kidney treatment clinic">
   @elseif($listing->type == 'hospital')
-    <meta name="title" content="{{$listing->fullname}} - kidney stone treatment hospital, kidney stone hospital, urology hospital, nephrology hospital, kidney treatment hospital in {{ $listing->get_city->name.', '.$listing->get_state->name.', '.$listing->get_country->name }}">
-    <meta name="description" content="{{ $listing->bio }}">
+    <meta name="title" content="{{$listing->fullname}} -  Urology and Kidney Hospital in {{ $listing->get_city->name.', '.$listing->get_state->name.', '.$listing->get_country->name }}">
+    <meta name="description" content="{{$listing->fullname}} is one the best kidney treatment hospitals in {{ $listing->get_city->name.', '.$listing->get_state->name.', '.$listing->get_country->name }}. {{ $listing->total_experience }} years of experience in nephrology, world class staff and amenities.">
     <meta name="keywords" content="kidney stone treatment hospital, kidney stone hospital, urology hospital, nephrology hospital, kidney treatment hospital">
   @endif
 @endsection
@@ -21,8 +29,8 @@
 @section('content')
   <section class="pt10 pb90 pb30-md">
     <div class="container">
-      <div class="row wrap">
-        <div class="col-lg-8">
+      <div class="row wrap justify-content-center">
+        {{-- <div class="col-lg-8">
           <div class="column">
             <div class="mb-4">
                 <img src="{{ asset($listing->photo) }}" alt="img" class="img-fluid">
@@ -32,12 +40,15 @@
               <p>{{ $listing->description }}</p>
             </div>
           </div>
-        </div>
-        <div class="col-lg-4">
+        </div> --}}
+        <div class="col-lg-4 col-12">
           <div class="column">
-            <div class="blog-sidebar ms-lg-auto">
+            <div class="ms-lg-auto">
               <div class="price-widget">
                 <div class="price-content">
+                  <div class="mb-4">
+                      <img src="{{ asset($listing->photo) }}" alt="img" class="img-fluid">
+                  </div>
                     <h1 class="profile-name">{{ $listing->fullname }}</h1>
                     <p class="text fz14">{{ $listing->bio }}</p>
                     <hr class="opacity-100 mb20">
@@ -49,6 +60,36 @@
                             <span class="fw-bold">Type : </span> <a href="{{ route('web.list_business').'?type='.$listing->type }}"><span>{{ ucwords($listing->type) }}</span></a>
                           </div>
                         </li>
+                        <li class="mb15">
+                          <i class="far fa-link text-thm3 fs-18 mt-1"></i>
+                          <div class="detail-list-info-text">
+                            <span class="fw-bold">Website : </span> <a href="{{ $listing->website }}">{{ $listing->website }}</a>
+                          </div>
+                        </li>
+                        <li class="mb15">
+                          <i class="far fa-map-marker-alt text-thm3 fs-18 mt-1"></i>
+                          <div class="detail-list-info-text">
+                            <span class="fw-bold">Address : </span> <span>{{ $listing->address }}</span>
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+                    <div class="d-grid">
+                      <a href="javascript:void(0)" data-btn-type="email" data-value="{{ $listing->email }}" data-click="false" class="ud-btn btn-thm mb-3 action-buttons"><i class="fal fa-envelope me-2"></i><span class="action-btn-text">Show email</span></a>
+                      <a href="javascript:void(0)" data-btn-type="phone" data-value="{{ $listing->phone }}" data-click="false" class="ud-btn btn-thm action-buttons"><i class="fal fa-phone me-2"></i><span class="action-btn-text">Show phone #</span></a>
+                    </div>
+                  </div>             
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-8 col-12">
+          <div class="column">
+            <div class="ms-lg-auto">
+              <div class="price-widget">
+                <div class="price-content">
+                    <div class="list-style1">
+                      <ul class="business-detail-list">
                         <li class="mb15">
                           <i class="far fa-graduation-cap text-thm3 fs-18 mt-1"></i>
                           <div class="detail-list-info-text">
@@ -64,31 +105,16 @@
                         <li class="mb15">
                           <i class="far fa-map-marker text-thm3 fs-18 mt-1"></i>
                           <div class="detail-list-info-text">
-                            <span class="fw-bold">Location : </span> <a href="{{ route('web.list_business').'?country='.\Str::slug($listing->get_country->name).'&state='.\Str::slug($listing->get_state->name).'&city='.\Str::slug($listing->get_city->name) }}"><span>{{ $listing->get_country->name.', '.$listing->get_state->name.', '.$listing->get_city->name }}</span></a>
-                          </div>
-                        </li>
-                        <li class="mb15">
-                          <i class="far fa-link text-thm3 fs-18 mt-1"></i>
-                          <div class="detail-list-info-text">
-                            <span class="fw-bold">Website : </span> <a href="{{ $listing->website }}">{{ $listing->website }}</a>
-                          </div>
-                        </li>
-                        <li class="mb15">
-                          <i class="far fa-map-marker-alt text-thm3 fs-18 mt-1"></i>
-                          <div class="detail-list-info-text">
-                            <span class="fw-bold">Address : </span> <span>{{ $listing->address }}</span>
-                          </div>
-                        </li>
-                        <li class="mb15">
-                          <i class="far fa-envelope text-thm3 fs-18 mt-1"></i>
-                          <div class="detail-list-info-text">
-                            <span class="fw-bold">{{ $listing->email }}</span>
+                            <span class="fw-bold">Location : </span> <a href="{{ route('web.list_business').'?country='.\Str::slug($listing->get_country->name).'&state='.\Str::slug($listing->get_state->name).'&city='.\Str::slug($listing->get_city->name) }}"><span>{{ $listing->get_city->name.', '.$listing->get_state->name.', '.$listing->get_country->name }}</span></a>
                           </div>
                         </li>
                       </ul>
                     </div>
+                    <h2 class="profile-name">Description</h2>
+                    <hr class="opacity-100">
+                    <p>{{ $listing->description }}</p>
                     <div class="d-grid">
-                      <a href="tel:{{ $listing->phone }}" class="ud-btn btn-thm"><i class="fal fa-phone me-2"></i><span>{{ $listing->phone }}</span></a>
+                      <a href="{{ route('web.edit_business_request') }}" class="text-danger"><i class="fal fa-warning me-2"></i><span>Report an Error</span></a>
                     </div>
                   </div>             
               </div>
@@ -114,9 +140,13 @@
                       <a href="{{ route('web.list_business').'?type='.$listing->type }}"><p class="list-text body-color text-theme fz14 mb-1">{{ ucwords($listing->type) }}</p></a>
                       <h5 class="list-title mb-2"><a href="{{ route('web.business_detail',[$listing->type, $listing->slug]) }}">{{ $listing->fullname }}</a></h5>
                       <p class="text-muted list-desc-min-height">{{ \Str::limit($listing->bio, 70) }}</p>
-                      <div class="review-meta d-flex align-items-center">
-                          <i class="fas fa-star fz10 review-color me-2"></i>
-                          <p class="mb-0 body-color fz14"><span class="dark-color me-2">{{ $listing->qualification }}</span><span class="me-2"> | </span><span>{{ $listing->total_experience }} Years</span></p>
+                      <div class="review-meta">
+                          <p class="mb-0 body-color fz14"><span class="dark-color"><strong>Qualification: </strong>{{ $listing->qualification }}</span></p>
+                          <p class="mb-0 body-color fz-14"><span class="dark-color"><strong>Experience: </strong>{{ $listing->total_experience }} Years</span></p>
+                      </div>
+                      <hr class="my-2">
+                      <div class="list-meta d-flex justify-content-center align-items-center mt15">
+                          <a href="{{ route('web.business_detail',[$listing->type, $listing->slug]) }}" class="btn btn-success btn-theme w-100">View Profile</a>
                       </div>
                   </div>
               </div>
@@ -137,10 +167,14 @@
                   <a href="{{ route('web.list_business').'?type='.$listing->type }}"><p class="list-text body-color text-theme fz14 mb-1">{{ ucwords($listing->type) }}</p></a>
                   <h5 class="list-title mb-2"><a href="{{ route('web.business_detail',[$listing->type, $listing->slug]) }}">{{ $listing->fullname }}</a></h5>
                   <p class="text-muted list-desc-min-height">{{ \Str::limit($listing->bio, 70) }}</p>
-                  <div class="review-meta d-flex align-items-center">
-                      <i class="fas fa-star fz10 review-color me-2"></i>
-                      <p class="mb-0 body-color fz14"><span class="dark-color me-2">{{ $listing->qualification }}</span><span class="me-2"> | </span><span>{{ $listing->total_experience }} Years</span></p>
+                  <div class="review-meta">
+                      <p class="mb-0 body-color fz14"><span class="dark-color"><strong>Qualification: </strong>{{ $listing->qualification }}</span></p>
+                      <p class="mb-0 body-color fz-14"><span class="dark-color"><strong>Experience: </strong>{{ $listing->total_experience }} Years</span></p>
                   </div>
+                  <hr class="my-2">
+                    <div class="list-meta d-flex justify-content-center align-items-center mt15">
+                        <a href="{{ route('web.business_detail',[$listing->type, $listing->slug]) }}" class="btn btn-success btn-theme w-100">View Profile</a>
+                    </div>
               </div>
           </div>
         </div>
@@ -150,4 +184,30 @@
       @endif
     </div>
   </section>
+@endsection
+
+@section('custom-script')
+<script>
+  $('.action-buttons').on('click',function(e){
+    e.preventDefault();
+    if($(this).attr('data-btn-type') == 'email'){
+      if($(this).attr('data-click') == 'false'){
+        $(this).attr('href','mailto:'+$(this).attr('data-value'));
+        $(this).find('.action-btn-text').text($(this).attr('data-value'));
+        $(this).attr('data-click','true');
+      }else{
+        window.location.href = $(this).attr('href');
+      }     
+    }else if($(this).attr('data-btn-type') == 'phone'){
+      if($(this).attr('data-click') == 'false'){
+        $(this).attr('href','tel:'+$(this).attr('data-value'));
+        $(this).find('.action-btn-text').text($(this).attr('data-value'));
+        $(this).attr('data-click','true');
+      }else{
+        window.location.href = $(this).attr('href');
+      } 
+    }
+  });
+
+</script>
 @endsection
