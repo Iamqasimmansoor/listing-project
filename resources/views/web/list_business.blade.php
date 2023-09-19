@@ -2,6 +2,20 @@
 
 @section('title', 'List Business')
 
+@section('meta-tags')
+    @if(!empty($seo_fields->meta_title))
+      <meta name="title" content="{{ $seo_fields->meta_title }}">
+    @endif
+
+    @if(!empty($seo_fields->meta_description))
+      <meta name="description" content="{{ $seo_fields->meta_description }}">
+    @endif
+
+    @if(!empty($seo_fields->meta_keywords))
+      <meta name="keywords" content="{{ $seo_fields->meta_keywords }}">
+    @endif
+@endsection
+
 @section('content')
     <!-- Listings All Lists -->
     <section class="pt30 pb90">

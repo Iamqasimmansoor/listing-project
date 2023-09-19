@@ -9,11 +9,14 @@ use App\Models\Country;
 use App\Models\State;
 use App\Models\City;
 use Illuminate\Support\Facades\View;
+use App\Models\Seo_field;
+
 
 class BusinessController extends Controller
 {
     public function list_business(Request $request){
         $pagination = false;
+        $seo_fields = Seo_field::where('page_title', 'home')->first();
         $countries = Country::get();
         $type = $request->query('type');
         $country = $request->query('country');
@@ -30,7 +33,7 @@ class BusinessController extends Controller
                 $getCountry = Country::where('name', 'like', '%' . $country_name . '%')->first();
                 if(!$getCountry){
                     $listings = [];
-                    return view('web.list_business',compact('listings','countries','pagination'));
+                    return view('web.list_business',compact('listings','countries','pagination','seo_fields'));
                 }
                 $query->where('country_id', $getCountry->id);
 
@@ -40,7 +43,7 @@ class BusinessController extends Controller
                     $getState = State::where('name', 'like', '%' . $state_name . '%')->where('country_id',$getCountry->id)->first();
                     if(!$getState){
                         $listings = [];
-                        return view('web.list_business',compact('listings','countries','pagination'));
+                        return view('web.list_business',compact('listings','countries','pagination','seo_fields'));
                     }
                     $query->where('state_id', $getState->id);
 
@@ -49,7 +52,7 @@ class BusinessController extends Controller
                         $getCity = City::where('name', 'like', '%' . $city_name . '%')->where('state_id',$getState->id)->first();
                         if(!$getCity){
                             $listings = [];
-                            return view('web.list_business',compact('listings','countries','pagination'));
+                            return view('web.list_business',compact('listings','countries','pagination','seo_fields'));
                         }
                         $query->where('city_id', $getCity->id);
                     }
@@ -63,7 +66,7 @@ class BusinessController extends Controller
             $pagination = true;
         }
     
-        return view('web.list_business',compact('listings','countries','pagination'));
+        return view('web.list_business',compact('listings','countries','pagination','seo_fields'));
     }
 
     public function business_detail($type, $slug){

@@ -5,6 +5,7 @@ use App\Http\Controllers\admin\AuthenticationController;
 use App\Http\Controllers\admin\ListingController as AdminListingController;
 use App\Http\Controllers\admin\BlogController as AdminBlogController;
 use App\Http\Controllers\admin\RequestController as AdminRequestController;
+use App\Http\Controllers\admin\SeoController;
 use App\Http\Controllers\web\RequestController as WebRequestController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\admin\ImagesUploadController;
@@ -117,6 +118,11 @@ Route::prefix('admin')->group(function(){
         Route::post('/delete-message', [AdminRequestController::class, 'delete_message'])->name('admin.delete_message');
         Route::post('/single-message-view', [AdminRequestController::class, 'single_message_view'])->name('admin.single_message_view');
 
+        // Seo Fields
+        Route::get('/seo-fields',[SeoController::class, 'seo_fields_view'])->name('admin.seo_fields');
+        Route::get('/edit-seo-fields/{id}',[SeoController::class, 'edit_seo_fields_view'])->name('admin.edit_seo_fields');
+        Route::post('/edit-seo-field-action',[SeoController::class, 'edit_seo_field_action'])->name('admin.edit_seo_field_action');
+
     });
 
 });
@@ -153,13 +159,13 @@ Route::post('/edit-business-action',[WebRequestController::class, 'edit_business
 Route::view('/faq','web.faq')->name('web.faq');
 
 // About
-Route::view('/about','web.about')->name('web.about');
+Route::get('/about',[WebRequestController::class, 'about'])->name('web.about');
 
 // Privacy & Policy
 Route::view('/privacy-policy','web.privacy_policy')->name('web.privacy_policy');
 
 // Contact
-Route::view('/contact','web.contact')->name('web.contact');
+Route::get('/contact',[WebRequestController::class, 'contact'])->name('web.contact');
 Route::post('/send-message',[WebRequestController::class, 'send_message'])->name('web.send_message');
 
 

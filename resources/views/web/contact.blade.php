@@ -2,6 +2,20 @@
 
 @section('title','Contact')
 
+@section('meta-tags')
+    @if(!empty($seo_fields->meta_title))
+      <meta name="title" content="{{ $seo_fields->meta_title }}">
+    @endif
+
+    @if(!empty($seo_fields->meta_description))
+      <meta name="description" content="{{ $seo_fields->meta_description }}">
+    @endif
+
+    @if(!empty($seo_fields->meta_keywords))
+      <meta name="keywords" content="{{ $seo_fields->meta_keywords }}">
+    @endif
+@endsection
+
 @section('content')
 <section class="breadcumb-section wow fadeInUp mt40">
     <div class="cta-commmon-v1 cta-banner bgc-thm2 mx-auto maxw1700 pt120 pb120 bdrs16 position-relative overflow-hidden d-flex align-items-center mx20-lg">

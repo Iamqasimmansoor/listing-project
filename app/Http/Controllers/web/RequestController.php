@@ -14,6 +14,7 @@ use App\Models\Approve_listing_request;
 use App\Models\Delete_listing_request;
 use App\Models\Edit_listing_request;
 use App\Models\Message;
+use App\Models\Seo_field;
 
 class RequestController extends Controller
 {
@@ -294,5 +295,15 @@ class RequestController extends Controller
                 'message' => "Error: please try again"
             ]);
         }
+    }
+
+    public function about(){
+        $seo_fields = Seo_field::where('page_title', 'about')->first();
+        return view('web.about', compact('seo_fields'));
+    }
+
+    public function contact(){
+        $seo_fields = Seo_field::where('page_title', 'contact')->first();
+        return view('web.contact', compact('seo_fields'));
     }
 }

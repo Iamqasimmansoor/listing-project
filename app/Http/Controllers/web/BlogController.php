@@ -5,6 +5,7 @@ namespace App\Http\Controllers\web;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Blog;
+use App\Models\Seo_field;
 
 class BlogController extends Controller
 {
@@ -27,7 +28,8 @@ class BlogController extends Controller
         }else{
             $blogs = Blog::where('status',1)->orderBy('id','DESC')->paginate(8);
         }
-        return view('web.blogs',compact('blogs','pagination'));
+        $seo_fields = Seo_field::where('page_title', 'blogs')->first();
+        return view('web.blogs',compact('blogs','pagination','seo_fields'));
     }
 
     public function blog_info($slug){

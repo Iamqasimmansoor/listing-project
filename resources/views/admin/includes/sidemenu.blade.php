@@ -55,6 +55,13 @@
                     </a>
                 </li>
 
+                <li>
+                    <a href="{{ route('admin.seo_fields') }}" class="waves-effect">
+                        <i class="bx bx-search-alt"></i>
+                        <span key="t-chat">Seo Fields</span>
+                    </a>
+                </li>
+
             </ul>
         </div>
         <!-- Sidebar -->
