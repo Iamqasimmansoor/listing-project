@@ -15,6 +15,7 @@ use App\Models\Delete_listing_request;
 use App\Models\Edit_listing_request;
 use App\Models\Message;
 use App\Models\Seo_field;
+use Illuminate\Validation\Rule;
 
 class RequestController extends Controller
 {
@@ -26,12 +27,12 @@ class RequestController extends Controller
     public function add_business_action(Request $request){
         $validate = \Validator::make($request->all(), [
             'firstname' => 'required|min:3',
-            'middlename' => 'required|min:3',
+            'middlename' => 'nullable|min:3',
             'lastname' => 'required|min:3',
             'qualification' => 'required',
             'experience' => 'required',
-            'email' => 'required|email',
-            'phone' => 'required|numeric',
+            'email' => 'nullable|email',
+            'phone' => 'nullable|numeric',
             'address' => 'required',
             'bio' => 'required',
             'type' => 'required',
@@ -39,7 +40,7 @@ class RequestController extends Controller
             'state_id' => 'required',
             'city_id' => 'required',
             'description' => 'required',
-            'website' => 'required|url',
+            'website' => 'nullable|url',
             'photo' => 'required|image|mimes:jpeg,png,jpg,webp',
         ],[
             'country_id.required' => 'Please select the country',
@@ -104,7 +105,12 @@ class RequestController extends Controller
                 $photo = FileHandler::upload_files($request->photo, 'public/listings');
                 $photo_path = 'storage/listings/'.$photo;
             }
-            $fullname =  $request->firstname.$request->middlename.$request->lastname;
+            if(!empty($request->middlename)){
+                $fullname = str_replace(' ','',$request->firstname).' '.str_replace(' ','',$request->middlename).' '.str_replace(' ','',$request->lastname);
+            }else{
+                $fullname = str_replace(' ','',$request->firstname).' '.str_replace(' ','',$request->lastname);
+            }
+            
             $save_approve_listing = Approve_listing_request::create([
                 'firstname' => $request->firstname,
                 'middlename' => $request->middlename,
@@ -271,18 +277,30 @@ class RequestController extends Controller
         $validate = \Validator::make($request->all(), [
             'name' => 'required|min:3',
             'email' => 'required|email',
-            'message' => 'required'
+            'message' => 'required',
+            'listing_url' => 'nullable|url',
+            'phone' => 'nullable|numeric',
+            'reason' => ['nullable',Rule::in(['Listing Enquiry', 'Sponsored Enquiry'])]
         ]);
         if ($validate->fails()) {
             return response()->json(["success" => false, 'message' => $validate->errors()->first()]);
         }
         try {
+            $data = [];
             DB::beginTransaction();
-            $sendMessage = Message::create([
-                'name' => $request->name,
-                'email' => $request->email,
-                'message' => $request->message
-            ]);
+            $data['name'] = $request->name;
+            $data['email'] = $request->email;
+            $data['message'] = $request->message;
+            if(!empty($request->listing_url)){
+                $data['listing_url'] = $request->listing_url;
+            }
+            if(!empty($request->phone)){
+                $data['phone'] = $request->phone;
+            }
+            if(!empty($request->reason)){
+                $data['reason'] = $request->reason;
+            }
+            $sendMessage = Message::create($data);
             DB::commit();
             return json_encode([
                 'success' => true,
@@ -305,5 +323,10 @@ class RequestController extends Controller
     public function contact(){
         $seo_fields = Seo_field::where('page_title', 'contact')->first();
         return view('web.contact', compact('seo_fields'));
+    }
+
+    public function faq(){
+        $seo_fields = Seo_field::where('page_title', 'faq')->first();
+        return view('web.faq', compact('seo_fields'));
     }
 }

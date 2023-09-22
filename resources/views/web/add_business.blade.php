@@ -33,8 +33,8 @@
                     </div>
                     <div class="col-lg-6 col-12">
                         <div class="mb25">
-                            <label class="form-label fw500 dark-color">Middlename <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" name="middlename" placeholder="Enter middlename" required>
+                            <label class="form-label fw500 dark-color">Middlename</label>
+                            <input type="text" class="form-control" name="middlename" placeholder="Enter middlename">
                         </div>
                     </div>
                     <div class="col-lg-6 col-12">
@@ -63,20 +63,21 @@
                     </div>
                     <div class="col-lg-6 col-12">
                         <div class="mb25">
-                            <label class="form-label fw500 dark-color">Email Address <span class="text-danger">*</span></label>
-                            <input type="email" class="form-control" name="email" placeholder="Enter email address" required>
+                            <label class="form-label fw500 dark-color">Email Address</label>
+                            <input type="email" class="form-control" name="email" placeholder="Enter email address">
+                            <p class="small mb-2">(Enter the email address you want to show on your profile)</span>
                         </div>
                     </div>
                     <div class="col-lg-6 col-12">
                         <div class="mb25">
-                            <label class="form-label fw500 dark-color">Phone <span class="text-danger">*</span></label>
-                            <input type="number" class="form-control" name="phone" placeholder="Enter phone" required>
+                            <label class="form-label fw500 dark-color">Phone</label>
+                            <input type="number" class="form-control" name="phone" placeholder="Enter phone">
                         </div>
                     </div>
                     <div class="col-lg-6 col-12">
                         <div class="mb25">
-                            <label class="form-label fw500 dark-color">Website <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" name="website" placeholder="Enter website url" required>
+                            <label class="form-label fw500 dark-color">Website</label>
+                            <input type="text" class="form-control" name="website" placeholder="Enter website url">
                             <span class="small d-block">Please enter full url e.g (https://kidneystonestretment.com)</span>
                         </div>
                     </div>
@@ -133,7 +134,7 @@
                     <div class="col-12">
                         <div class="mb25">
                             <label class="form-label fw500 dark-color">Description <span class="text-danger">*</span></label>
-                            <textarea name="description" id="description" class="form-control text-height-100" required placeholder="Enter descriptio of the business"></textarea>
+                            <textarea name="description" id="description" class="form-control text-height-100" required></textarea>
                         </div>
                     </div>
                 </div>
@@ -149,6 +150,7 @@
 @endsection
 
 @section('custom-script')
+<script src="https://cdn.ckeditor.com/ckeditor5/39.0.2/classic/ckeditor.js"></script>
 <script>
     $('#country').select2();
     var getStateRoute = "{{ route('get_states') }}";
@@ -156,8 +158,14 @@
     $('#addRequestForm').validate({
         submitHandler: function () {
             'use strict';
+            $('#description').val($('.ck-content').html());
             ajaxCall($('#addRequestForm'), "{{ route('web.add_business_action') }}", $('#addRequestBtn'), "{{ route('web.add_business_request') }}", onRequestSuccess);
         }
     });
+    ClassicEditor
+        .create( document.querySelector( '#description' ) )
+        .catch( error => {
+            console.error( error );
+        } );
 </script>
 @endsection

@@ -51,7 +51,15 @@
                         <div class="col-lg-6 col-md-6 col-12">
                             <div class="form-group mb-3">
                                 <label for="category">Category <span class="text-danger">*</span></label>
-                                <input type="text" id="category" class="form-control" name="category" placeholder="Enter category" required>
+                                <select name="category" id="category" class="form-control" required>
+                                    <option value="">Select Category</option>
+                                    <option value="Symptoms">Symptoms</option>
+                                    <option value="Diagnosis">Diagnosis</option>
+                                    <option value="Prevention">Prevention</option>
+                                    <option value="Treatment">Treatment</option>
+                                    <option value="Diet">Diet</option>
+                                    <option value="Remedies">Remedies</option>
+                                </select>
                             </div>
                         </div>
                         <div class="col-lg-6 col-md-6 col-12">
@@ -63,13 +71,18 @@
                         <div class="col-lg-6 col-md-6 col-12">
                             <div class="form-group mb-3">
                                 <label for="author">Author <span class="text-danger">*</span></label>
-                                <input type="text" id="author" class="form-control" name="author" placeholder="Enter author name" required>
+                                <select name="author" id="author" class="form-control" required>
+                                    <option value="">Select Author</option>
+                                    <option value="John Doe">John Doe</option>
+                                    <option value="Neal Mathews">Neal Mathews</option>
+                                    <option value="Andrew Tait">Andrew Tait</option>
+                                </select>
                             </div>
                         </div>
                         <div class="col-12">
                             <div class="form-group mb-3">
                                 <label for="content">Content <span class="text-danger">*</span></label>
-                                <textarea id="content" name="content" rows="5" placeholder="Enter blog content" class="form-control"></textarea>
+                                <textarea id="content" name="content" rows="5" class="form-control"></textarea>
                             </div>
                         </div>
                         <div class="col-12">
@@ -106,20 +119,19 @@
 @endsection
 
 @section('custom-script')
-<script src="https://cdn.tiny.cloud/1/YOUR_API_KEY/tinymce/5/tinymce.min.js"></script>
+<script src="https://cdn.ckeditor.com/ckeditor5/39.0.2/classic/ckeditor.js"></script>
 <script>
     $('#addBlogForm').validate({
         submitHandler: function () {
             'use strict';
+            $('#content').val($('.ck-content').html());
             ajaxCall($('#addBlogForm'), "{{ route('admin.add_blog_action') }}", $('#addBlogBtn'), "{{ route('admin.blogs') }}", onRequestSuccess);
         }
     });
-    tinymce.init({
-        selector: 'textarea#content', // Replace with your textarea's ID or class
-        plugins: 'link image code lists', // Add more plugins as needed
-        toolbar: 'undo redo | bold italic | forecolor backcolor | alignleft aligncenter alignright | bullist numlist outdent indent',
-        fontsize_formats: '8pt 10pt 12pt 14pt 18pt 24pt 36pt', // Customize font size options
-        // Customize other options as desired
-    });
+    ClassicEditor
+        .create( document.querySelector( '#content' ) )
+        .catch( error => {
+            console.error( error );
+        } );
 </script>
 @endsection

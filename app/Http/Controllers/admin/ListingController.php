@@ -24,12 +24,12 @@ class ListingController extends Controller
     public function create_listing_action(Request $request){
         $validate = \Validator::make($request->all(), [
             'firstname' => 'required|min:3',
-            'middlename' => 'required|min:3',
+            'middlename' => 'nullable|min:3',
             'lastname' => 'required|min:3',
             'qualification' => 'required',
             'experience' => 'required',
-            'email' => 'required|email',
-            'phone' => 'required|numeric',
+            'email' => 'nullable|email',
+            'phone' => 'nullable|numeric',
             'address' => 'required',
             'bio' => 'required',
             'type' => 'required',
@@ -37,7 +37,7 @@ class ListingController extends Controller
             'state_id' => 'required',
             'city_id' => 'required',
             'description' => 'required',
-            'website' => 'required|url',
+            'website' => 'nullable|url',
             'photo' => 'required|image|mimes:jpeg,png,jpg,webp',
         ],[
             'country_id.required' => 'Please select the country',
@@ -55,7 +55,12 @@ class ListingController extends Controller
                 $photo = FileHandler::upload_files($request->photo, 'public/listings');
                 $photo_path = 'storage/listings/'.$photo;
             }
-            $fullname = $request->firstname.$request->middlename.$request->lastname;
+            if(!empty($request->middlename)){
+                $fullname = str_replace(' ','',$request->firstname).' '.str_replace(' ','',$request->middlename).' '.str_replace(' ','',$request->lastname);
+            }else{
+                $fullname = str_replace(' ','',$request->firstname).' '.str_replace(' ','',$request->lastname);
+            }
+            
             $save_listing = Listing::create([
                 'firstname' => $request->firstname,
                 'middlename' => $request->middlename,
@@ -102,6 +107,18 @@ class ListingController extends Controller
         $data->country_name = $country->name;
         $data->state_name = $state->name;
         $data->city_name = $city->name;
+        if(empty($data->email)){
+            $data->email = 'N/A';
+        }
+        if(empty($data->phone)){
+            $data->phone = 'N/A';
+        }
+        if(empty($data->website)){
+            $data->website = 'N/A';
+        }
+        if(empty($data->middlename)){
+            $data->middlename = 'N/A';
+        }
         return json_encode([
             'success' => true,
             'data' => $data
@@ -121,12 +138,12 @@ class ListingController extends Controller
     public function edit_listing_action(Request $request){
         $validate = \Validator::make($request->all(), [
             'firstname' => 'required|min:3',
-            'middlename' => 'required|min:3',
+            'middlename' => 'nullable|min:3',
             'lastname' => 'required|min:3',
             'qualification' => 'required',
             'experience' => 'required',
-            'email' => 'required|email',
-            'phone' => 'required|numeric',
+            'email' => 'nullable|email',
+            'phone' => 'nullable|numeric',
             'address' => 'required',
             'bio' => 'required',
             'type' => 'required',
@@ -134,7 +151,7 @@ class ListingController extends Controller
             'state_id' => 'required',
             'city_id' => 'required',
             'description' => 'required',
-            'website' => 'required|url',
+            'website' => 'nullable|url',
             'photo' => 'image|mimes:jpeg,png,jpg,webp',
             'status' => 'required'
         ],[
@@ -163,7 +180,11 @@ class ListingController extends Controller
                     'status' => 1
                 ]);
             }
-            $fullname = $request->firstname.$request->middlename.$request->lastname;
+            if(!empty($request->middlename)){
+                $fullname = str_replace(' ','',$request->firstname).' '.str_replace(' ','',$request->middlename).' '.str_replace(' ','',$request->lastname);
+            }else{
+                $fullname = str_replace(' ','',$request->firstname).' '.str_replace(' ','',$request->lastname);
+            }
             $save_listing = Listing::where('id', $request->id)->update([
                 'firstname' => $request->firstname,
                 'middlename' => $request->middlename,
@@ -241,26 +262,30 @@ class ListingController extends Controller
             foreach ($csv as $row){
                 $validator = \Validator::make($row, [
                     'firstname' => 'required|min:3',
-                    'middlename' => 'required|min:3',
+                    'middlename' => 'nullable|min:3',
                     'lastname' => 'required|min:3',
                     'qualification' => 'required',
                     'total_experience' => 'required',
-                    'email' => 'required|email',
-                    'phone' => 'required|numeric',
+                    'email' => 'nullable|email',
+                    'phone' => 'nullable|numeric',
                     'address' => 'required',
                     'bio' => 'required',
-                    'type' => 'required',
+                    'type' => 'required|in:doctor,clinic,hospital',
                     'country' => 'required',
                     'state' => 'required',
                     'city' => 'required',
                     'description' => 'required',
-                    'website' => 'required|url',
+                    'website' => 'nullable|url',
                     'photo' => 'required'
                 ]);
                 if ($validator->fails()) {
                     continue;
                 }
-                $fullname = $row['firstname'].$row['middlename'].$row['lastname'];
+                if(!empty($row['middlename'])){
+                    $fullname = str_replace(' ','',$row['firstname']).' '.str_replace(' ','',$row['middlename']).' '.str_replace(' ','',$row['lastname']);
+                }else{
+                    $fullname = str_replace(' ','',$row['firstname']).' '.str_replace(' ','',$row['lastname']);
+                }
                 $firstname = $row['firstname'];
                 $middlename = $row['middlename'];
                 $lastname = $row['lastname'];
@@ -292,6 +317,9 @@ class ListingController extends Controller
                     continue;
                 }
                 Listing::create([
+                    'firstname' => $firstname,
+                    'lastname' => $lastname,
+                    'middlename' => $middlename,
                     'fullname' => $fullname,
                     'email' => $email,
                     'phone' => $phone,

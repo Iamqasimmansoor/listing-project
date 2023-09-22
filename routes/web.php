@@ -156,7 +156,7 @@ Route::get('/edit-business',[WebRequestController::class, 'edit_business_view'])
 Route::post('/edit-business-action',[WebRequestController::class, 'edit_business_action'])->name('web.edit_business_action');
 
 // Faq
-Route::view('/faq','web.faq')->name('web.faq');
+Route::get('/faq',[WebRequestController::class, 'faq'])->name('web.faq');
 
 // About
 Route::get('/about',[WebRequestController::class, 'about'])->name('web.about');

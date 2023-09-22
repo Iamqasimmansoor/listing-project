@@ -52,7 +52,15 @@
                         <div class="col-lg-6 col-md-6 col-12">
                             <div class="form-group mb-3">
                                 <label for="category">Category <span class="text-danger">*</span></label>
-                                <input type="text" id="category" class="form-control" name="category" placeholder="Enter category" value="{{ $blog->category }}" required>
+                                <select name="category" id="category" class="form-control" required>
+                                    <option value="">Select Category</option>
+                                    <option value="Symptoms" {{ ($blog->category == 'Symptoms') ? 'selected' : '' }}>Symptoms</option>
+                                    <option value="Diagnosis" {{ ($blog->category == 'Diagnosis') ? 'selected' : '' }}>Diagnosis</option>
+                                    <option value="Prevention" {{ ($blog->category == 'Prevention') ? 'selected' : '' }} >Prevention</option>
+                                    <option value="Treatment" {{ ($blog->category == 'Treatment') ? 'selected' : '' }} >Treatment</option>
+                                    <option value="Diet" {{ ($blog->category == 'Diet') ? 'selected' : '' }} >Diet</option>
+                                    <option value="Remedies" {{ ($blog->category == 'Remedies') ? 'selected' : '' }} >Remedies</option>
+                                </select>
                             </div>
                         </div>
                         <div class="col-lg-6 col-md-6 col-12">
@@ -75,13 +83,18 @@
                         <div class="col-lg-6 col-md-6 col-12">
                             <div class="form-group mb-3">
                                 <label for="author">Author <span class="text-danger">*</span></label>
-                                <input type="text" id="author" class="form-control" name="author" placeholder="Enter author name" value="{{ $blog->author }}" required>
+                                <select name="author" id="author" class="form-control" required>
+                                    <option value="">Select Author</option>
+                                    <option value="John Doe" {{ ($blog->author == 'John Doe') ? 'selected' : '' }}>John Doe</option>
+                                    <option value="Neal Mathews" {{ ($blog->author == 'Neal Mathews') ? 'selected' : '' }}>Neal Mathews</option>
+                                    <option value="Andrew Tait" {{ ($blog->author == 'Andrew Tait') ? 'selected' : '' }}>Andrew Tait</option>
+                                </select>
                             </div>
                         </div>
                         <div class="col-lg-12 col-md-6 col-12">
                             <div class="form-group mb-3">
                                 <label for="content">Content <span class="text-danger">*</span></label>
-                                <textarea name="content" id="content" name="content" rows="10" placeholder="Enter blog content" class="form-control">{{ $blog->content }}</textarea>
+                                <textarea name="content" id="content" name="content" rows="10" class="form-control">{{ $blog->content }}</textarea>
                             </div>
                         </div>
                         <div class="col-12">
@@ -118,20 +131,19 @@
 @endsection
 
 @section('custom-script')
-<script src="https://cdn.tiny.cloud/1/YOUR_API_KEY/tinymce/5/tinymce.min.js"></script>
+<script src="https://cdn.ckeditor.com/ckeditor5/39.0.2/classic/ckeditor.js"></script>
 <script>
     $('#editBlogForm').validate({
         submitHandler: function () {
             'use strict';
+            $('#content').val($('.ck-content').html());
             ajaxCall($('#editBlogForm'), "{{ route('admin.edit_blog_action') }}", $('#editBlogBtn'), "{{ route('admin.blogs') }}", onRequestSuccess);
         }
     });
-    tinymce.init({
-        selector: 'textarea#content', // Replace with your textarea's ID or class
-        plugins: 'link image code lists', // Add more plugins as needed
-        toolbar: 'undo redo | bold italic | forecolor backcolor | alignleft aligncenter alignright | bullist numlist outdent indent',
-        fontsize_formats: '8pt 10pt 12pt 14pt 18pt 24pt 36pt', // Customize font size options
-        // Customize other options as desired
-    });
+    ClassicEditor
+        .create( document.querySelector( '#content' ) )
+        .catch( error => {
+            console.error( error );
+        } );
 </script>
 @endsection

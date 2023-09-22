@@ -26,6 +26,17 @@ Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.',
   @endif
 @endsection
 
+@section('custom-style')
+<style>
+  li{
+    list-style-type: disc;
+  }
+  li::marker{
+    color: #5BBB7B;
+  }
+</style>
+@endsection
+
 @section('content')
   <section class="pt10 pb90 pb30-md">
     <div class="container">
@@ -47,7 +58,7 @@ Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.',
               <div class="price-widget">
                 <div class="price-content">
                   <div class="mb-4">
-                      <img src="{{ asset($listing->photo) }}" alt="img" class="img-fluid">
+                      <img src="{{ asset($listing->photo) }}" alt="img" class="img-fluid business-detail-img">
                   </div>
                     <h1 class="profile-name">{{ $listing->fullname }}</h1>
                     <p class="text fz14">{{ $listing->bio }}</p>
@@ -63,7 +74,7 @@ Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.',
                         <li class="mb15">
                           <i class="far fa-link text-thm3 fs-18 mt-1"></i>
                           <div class="detail-list-info-text">
-                            <span class="fw-bold">Website : </span> <a href="{{ $listing->website }}">{{ $listing->website }}</a>
+                            <span class="fw-bold">Website : </span> <a href="{{ (!empty($listing->website)) ? $listing->website : 'javascript:void(0)' }}">{{ (!empty($listing->website)) ? $listing->website : 'N/A' }}</a>
                           </div>
                         </li>
                         <li class="mb15">
@@ -75,8 +86,8 @@ Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.',
                       </ul>
                     </div>
                     <div class="d-grid">
-                      <a href="javascript:void(0)" data-btn-type="email" data-value="{{ $listing->email }}" data-click="false" class="ud-btn btn-thm mb-3 action-buttons"><i class="fal fa-envelope me-2"></i><span class="action-btn-text">Show email</span></a>
-                      <a href="javascript:void(0)" data-btn-type="phone" data-value="{{ $listing->phone }}" data-click="false" class="ud-btn btn-thm action-buttons"><i class="fal fa-phone me-2"></i><span class="action-btn-text">Show phone #</span></a>
+                      <a href="javascript:void(0)" data-btn-type="email" data-value="{{ $listing->email }}" data-click="false" class="ud-btn btn-thm mb-3 {{ (!empty($listing->email)) ? 'action-buttons' : '' }}"><i class="fal fa-envelope me-2"></i><span class="action-btn-text">{{ (!empty($listing->email)) ? 'Show email' : 'N/A' }}</span></a>
+                      <a href="javascript:void(0)" data-btn-type="phone" data-value="{{ $listing->phone }}" data-click="false" class="ud-btn btn-thm {{ (!empty($listing->phone)) ? 'action-buttons' : '' }}"><i class="fal fa-phone me-2"></i><span class="action-btn-text">{{ (!empty($listing->phone)) ? 'Show phone #' : 'N/A' }}</span></a>
                     </div>
                   </div>             
               </div>
@@ -110,9 +121,9 @@ Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.',
                         </li>
                       </ul>
                     </div>
-                    <h2 class="profile-name">Description</h2>
+                    <h3>Description</h3>
                     <hr class="opacity-100">
-                    <p>{{ $listing->description }}</p>
+                    <div class="mb-3">{!! $listing->description !!}</div>
                     <div class="d-grid">
                       <a href="{{ route('web.edit_business_request') }}" class="text-danger"><i class="fal fa-warning me-2"></i><span>Report an Error</span></a>
                     </div>

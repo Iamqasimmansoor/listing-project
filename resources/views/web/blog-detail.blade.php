@@ -1,6 +1,6 @@
 @extends('web.layout.master')
 
-@section('title','Blog Detail')
+@section('title', $blog->meta_title)
 
 @section('meta-tags')
     @if(!empty($blog->meta_title))
@@ -41,7 +41,7 @@
     <div class="mx-auto maxw1600 mt60 wow fadeInUp" data-wow-delay="300ms">
       <div class="row justify-content-center">
         <div class="col-lg-8">
-          <div class="large-thumb"><img class="w-100 bdrs16" src="{{ asset($blog->image) }}" alt="img"></div>
+          <div class="large-thumb"><img class="w-100 bdrs16 blog-detail-img" src="{{ asset($blog->image) }}" alt="img"></div>
         </div>
       </div>
     </div>

@@ -192,15 +192,11 @@ class BusinessController extends Controller
             ->orWhere('firstname', 'like', '%'.$query.'%')
             ->orWhere('middlename', 'like', '%'.$query.'%')
             ->orWhere('lastname', 'like', '%'.$query.'%')
-            ->orWhere('qualification', 'like', '%'.$query.'%')
-            ->orWhere('bio', 'like', '%'.$query.'%')
-            ->orWhere('description', 'like', '%'.$query.'%')
-            ->orWhere('total_experience', 'like', '%'.$query.'%')
-            ->orWhere('address', 'like', '%'.$query.'%')
-            ->orWhere('type', 'like', '%'.$query.'%')
             ->take(10)
-            ->get(['id', 'fullname']);
-        
+            ->get(['id', 'fullname', 'slug', 'type']);
+        for ($i=0; $i < $suggestions->count(); $i++) { 
+            $suggestions[$i]['redirect_link'] = route('web.business_detail',[$suggestions[$i]['type'],$suggestions[$i]['slug']]);
+        }
         return response()->json($suggestions);
     }
 }

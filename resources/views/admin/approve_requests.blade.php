@@ -58,10 +58,10 @@
                                     <td><span class="text-body fw-bold">{{ $loop->index + 1 }}</span></td>
                                     <td>{{ $listing->fullname }}</td>
                                     <td>
-                                        {{ $listing->email }}
+                                        {{ (!empty($listing->email)) ? $listing->email : 'N/A' }}
                                     </td>
                                     <td>
-                                        {{ $listing->phone }}
+                                        {{ (!empty($listing->phone)) ? $listing->phone : 'N/A' }}
                                     </td>
                                     <td>
                                         <a href="{{ asset($listing->photo) }}" target="_blank" class="text-decoration-underline">{{ $listing->photo_name }}</a>
@@ -248,7 +248,7 @@
                         $('#address').text(res.data.address);
                         $('#bio').text(res.data.bio);
                         $('#website').text(res.data.website);
-                        $('#description').text(res.data.description);
+                        $('#description').html(res.data.description);
                         setTimeout(() => {
                             $('.loading-bar').css('transition', 'none');
                             $('.loading-bar').css('width', 0);

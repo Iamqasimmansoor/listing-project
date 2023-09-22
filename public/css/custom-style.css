@@ -43,7 +43,7 @@
 }
 .listing-img{
     width: 100%;
-    height: 236px;
+    height: 300px;
     object-fit: cover;
     background-color: #222222;
 }
@@ -123,4 +123,19 @@
 .blog-title{
     font-size: 32px;
     font-weight: 700;
+}
+.business-detail-img{
+    height: 340px;
+    object-fit: contain;
+    width: 100%;
+    background-color: #3b3b3b;
+}
+.blog-detail-img{
+    width: 100% !important;
+    height: 469px;
+    object-fit: contain;
+    background-color: #3b3b3b;
+}
+.ck-editor__editable_inline {
+    min-height: 200px;
 }

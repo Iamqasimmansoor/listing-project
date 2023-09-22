@@ -30,6 +30,18 @@ class RequestController extends Controller
         $data->country_name = $country->name;
         $data->state_name = $state->name;
         $data->city_name = $city->name;
+        if(empty($data->middlename)){
+            $data->middlename = 'N/A';
+        }
+        if(empty($data->email)){
+            $data->email = 'N/A';
+        }
+        if(empty($data->phone)){
+            $data->phone = 'N/A';
+        }
+        if(empty($data->website)){
+            $data->website = 'N/A';
+        }
         return json_encode([
             'success' => true,
             'data' => $data
@@ -268,6 +280,15 @@ class RequestController extends Controller
     public function single_message_view(Request $request){
         $data = Message::where('id',$request->id)->first();
         $data['message_created_at'] = \Carbon\Carbon::parse($data->created_at)->format('j F Y - g:ia');
+        if(empty($data['phone'])){
+            $data['phone'] = 'N/A';
+        }
+        if(empty($data['reason'])){
+            $data['reason'] = 'N/A';
+        }
+        if(empty($data['listing_url'])){
+            $data['listing_url'] = 'N/A';
+        }
         return json_encode([
             'success' => true,
             'data' => $data

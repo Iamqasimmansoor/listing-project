@@ -127,8 +127,16 @@
                                     <td id="email"></td>
                                 </tr>
                                 <tr>
+                                    <th>Phone</th>
+                                    <td id="phone"></td>
                                     <th>Time</th>
-                                    <td colspan="3" id="date"></td>
+                                    <td id="date"></td>
+                                </tr>
+                                <tr>
+                                    <th>Reason</th>
+                                    <td id="reason"></td>
+                                    <th>Listing URL</th>
+                                    <td id="listing_url"></td>
                                 </tr>
                                 <tr>
                                     <th>Message</th>
@@ -174,6 +182,9 @@
                         $('#email').text(res.data.email);
                         $('#message').text(res.data.message);
                         $('#date').text(res.data.message_created_at);
+                        $('#phone').text(res.data.phone);
+                        $('#reason').text(res.data.reason);
+                        $('#listing_url').text(res.data.listing_url);
                         setTimeout(() => {
                             $('.loading-bar').css('transition', 'none');
                             $('.loading-bar').css('width', 0);

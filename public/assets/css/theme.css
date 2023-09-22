@@ -28,3 +28,6 @@
 select.form-control{
     color: var(--bs-gray-700) !important;
 }
+.ck-editor__editable_inline {
+    min-height: 200px;
+}

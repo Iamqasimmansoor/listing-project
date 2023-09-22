@@ -90,8 +90,8 @@
                         </div>
                         <div class="col-lg-6 col-md-6 col-12">
                             <div class="form-group mb-3">
-                                <label for="middlename">Middlename <span class="text-danger">*</span></label>
-                                <input type="text" id="middlename" class="form-control" name="middlename" placeholder="Enter middlename" value="{{ $listing->middlename }}" required>
+                                <label for="middlename">Middlename</label>
+                                <input type="text" id="middlename" class="form-control" name="middlename" placeholder="Enter middlename" value="{{ $listing->middlename }}">
                             </div>
                         </div>
                         <div class="col-lg-6 col-md-6 col-12">
@@ -121,14 +121,14 @@
                         </div>
                         <div class="col-lg-6 col-md-6 col-12">
                             <div class="form-group mb-3">
-                                <label for="email">Email Address <span class="text-danger">*</span></label>
-                                <input type="email" id="email" class="form-control" name="email" placeholder="Enter email address" value="{{ $listing->email }}" required>
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" class="form-control" name="email" placeholder="Enter email address" value="{{ $listing->email }}">
                             </div>
                         </div>
                         <div class="col-lg-6 col-md-6 col-12">
                             <div class="form-group mb-3">
-                                <label for="phone">Phone # <span class="text-danger">*</span></label>
-                                <input type="text" id="phone" class="form-control" name="phone" placeholder="Enter phone number" value="{{ $listing->phone }}" required>
+                                <label for="phone">Phone #</label>
+                                <input type="text" id="phone" class="form-control" name="phone" placeholder="Enter phone number" value="{{ $listing->phone }}">
                             </div>
                         </div>
                         <div class="col-12">
@@ -145,8 +145,8 @@
                         </div>
                         <div class="col-lg-4 col-md-6 col-12">
                             <div class="form-group mb-3">
-                                <label for="website">Website <span class="text-danger">*</span></label>
-                                <input type="text" id="website" class="form-control" name="website" placeholder="Enter website" value="{{ $listing->website }}" required>
+                                <label for="website">Website</label>
+                                <input type="text" id="website" class="form-control" name="website" placeholder="Enter website" value="{{ $listing->website }}">
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-6 col-12">
@@ -203,7 +203,7 @@
                         <div class="col-lg-12 col-md-6 col-12">
                             <div class="form-group mb-3">
                                 <label for="description">Description <span class="text-danger">*</span></label>
-                                <textarea name="description" id="description" name="description" rows="5" placeholder="Enter a brief description" class="form-control">{{ $listing->description }}</textarea>
+                                <textarea name="description" id="description" name="description" rows="5" class="form-control">{{ $listing->description }}</textarea>
                             </div>
                         </div>
                     </div>
@@ -223,6 +223,7 @@
 
 @section('custom-script')
 <script src="{{ asset('assets/libs/select2/js/select2.min.js') }}"></script>
+<script src="https://cdn.ckeditor.com/ckeditor5/39.0.2/classic/ckeditor.js"></script>
 <script>
     $('#country').select2();
     var getStateRoute = "{{ route('get_states') }}";
@@ -230,8 +231,14 @@
     $('#editListingForm').validate({
         submitHandler: function () {
             'use strict';
+            $('#description').val($('.ck-content').html());
             ajaxCall($('#editListingForm'), "{{ route('admin.edit_listing_action') }}", $('#editListingBtn'), "{{ route('admin.listings') }}", onRequestSuccess);
         }
     });
+    ClassicEditor
+        .create( document.querySelector( '#description' ) )
+        .catch( error => {
+            console.error( error );
+        } );
 </script>
 @endsection

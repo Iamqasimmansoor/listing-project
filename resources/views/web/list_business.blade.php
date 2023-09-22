@@ -191,6 +191,7 @@
         });
 
         $('#searchBoxBtn').on('click',function(){
+            $('#suggestionList').html('');
             if($('#searchQuery').val() == ''){
                 alert('Please enter any text to search');
                 return false;
@@ -226,21 +227,22 @@
                 error: function(e) {},
             });
         });
+        let lastXHR = null;
         $('#searchQuery').on('input',function(){
             const query = $(this).val();
             const suggestionList = $('#suggestionList');
             suggestionList.empty();
-            if(query.length >= 3){
-                $.get("{{ route('web.get_search_suggestions') }}", { query: query }, function (suggestions) {
+            if(query.length > 0){
+                if (lastXHR !== null) {
+                    lastXHR.abort();
+                }
+                lastXHR = $.get("{{ route('web.get_search_suggestions') }}", { query: query }, function (suggestions) {
                     $.each(suggestions, function (index, suggestion) {
+                        console.log(index);
                         const suggestionItem = $('<li>').text(suggestion.fullname);
                         suggestionItem.on('click', function () {
-                            $('#searchQuery').val(suggestion.fullname);
-                            suggestionList.empty();
-                            $('#searchBoxBtn').click();
-                            // Now you can fetch and display the matching records based on the suggestion's ID
+                            window.location.href = suggestion.redirect_link;
                         });
-
                         suggestionList.append(suggestionItem);
                     });
                 });

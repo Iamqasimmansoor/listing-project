@@ -61,7 +61,7 @@
               <div class="icon flex-shrink-0"><span class="flaticon-mail"></span></div>
               <div class="details">
                 <h5 class="title">Email</h5>
-                <p class="mb-0 text">hello@freeio.com</p>
+                <p class="mb-0 text">hello@gmail.com</p>
               </div>
             </div>
           </div>
@@ -78,20 +78,42 @@
                 </div>
                 <div class="col-md-6">
                   <div class="mb20">
-                    <label class="heading-color ff-heading fw500 mb10" for="">Name</label>
+                    <label class="heading-color ff-heading fw500 mb10" for="">Name <span class="text-danger">*</span></label>
                     <input type="text" name="name" class="form-control" placeholder="Enter your name" required>
                   </div>
                 </div>
                 <div class="col-md-6">
                   <div class="mb20">
-                    <label class="heading-color ff-heading fw500 mb10">Email</label>
+                    <label class="heading-color ff-heading fw500 mb10">Email <span class="text-danger">*</span></label>
                     <input type="email" class="form-control" name="email" placeholder="Enter your email address" required>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="mb20">
+                    <label class="heading-color ff-heading fw500 mb10">Phone</label>
+                    <input type="number" class="form-control" name="phone" placeholder="Enter phone number">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="mb20">
+                    <label class="heading-color ff-heading fw500 mb10">Reason</label>
+                    <select name="reason" id="reason" class="form-control">
+                      <option value="">Select Reason</option>
+                      <option value="Listing Enquiry">Listing Enquiry</option>
+                      <option value="Sponsored Enquiry">Sponsored Enquiry</option>
+                    </select>
                   </div>
                 </div>
                 <div class="col-md-12">
                   <div class="mb20">
-                    <label class="heading-color ff-heading fw500 mb10" for="">Message</label>
-                    <textarea name="message" id="" cols="30" rows="6" placeholder="Enter your message" required></textarea>
+                    <label class="heading-color ff-heading fw500 mb10">Listing Url</label>
+                    <input type="text" class="form-control" name="listing_url" placeholder="Please enter your listing url">
+                  </div>
+                </div>
+                <div class="col-md-12">
+                  <div class="mb20">
+                    <label class="heading-color ff-heading fw500 mb10" for="">Message <span class="text-danger">*</span></label>
+                    <textarea name="message" id="message" cols="30" rows="6" placeholder="Enter your message" required></textarea>
                   </div>
                 </div>
                 <div class="col-md-12">
