@@ -91,7 +91,7 @@
                 <div class="col-md-6">
                   <div class="mb20">
                     <label class="heading-color ff-heading fw500 mb10">Phone</label>
-                    <input type="number" class="form-control" name="phone" placeholder="Enter phone number">
+                    <input type="text" class="form-control" name="phone" placeholder="Enter phone number">
                   </div>
                 </div>
                 <div class="col-md-6">

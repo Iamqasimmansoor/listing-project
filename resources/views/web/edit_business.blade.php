@@ -40,7 +40,7 @@
                     <div class="col-lg-6 col-12">
                         <div class="mb25">
                             <label class="form-label fw500 dark-color">Phone <span class="text-danger">*</span></label>
-                            <input type="number" class="form-control" name="phone" placeholder="Enter phone" required>
+                            <input type="text" class="form-control" name="phone" placeholder="Enter phone" required>
                         </div>
                     </div>
                     <div class="col-lg-6 col-12">

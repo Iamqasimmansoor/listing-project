@@ -25,11 +25,11 @@ class ListingController extends Controller
         $validate = \Validator::make($request->all(), [
             'firstname' => 'required|min:3',
             'middlename' => 'nullable|min:3',
-            'lastname' => 'required|min:3',
+            'lastname' => 'nullable|min:3',
             'qualification' => 'required',
             'experience' => 'required',
             'email' => 'nullable|email',
-            'phone' => 'nullable|numeric',
+            'phone' => 'nullable|regex:/^\+?[0-9 ()-]+$/',
             'address' => 'required',
             'bio' => 'required',
             'type' => 'required',
@@ -55,10 +55,14 @@ class ListingController extends Controller
                 $photo = FileHandler::upload_files($request->photo, 'public/listings');
                 $photo_path = 'storage/listings/'.$photo;
             }
-            if(!empty($request->middlename)){
+            if(empty($request->middlename) && !empty($request->lastname)){
+                $fullname = str_replace(' ','',$request->firstname).' '.str_replace(' ','',$request->lastname);
+            }elseif(empty($request->lastname) && !empty($request->middlename)){
+                $fullname = str_replace(' ','',$request->firstname).' '.str_replace(' ','',$request->middlename);
+            }elseif(!empty($request->lastname) && !empty($request->middlename)){
                 $fullname = str_replace(' ','',$request->firstname).' '.str_replace(' ','',$request->middlename).' '.str_replace(' ','',$request->lastname);
             }else{
-                $fullname = str_replace(' ','',$request->firstname).' '.str_replace(' ','',$request->lastname);
+                $fullname = $request->firstname;
             }
             
             $save_listing = Listing::create([
@@ -139,11 +143,11 @@ class ListingController extends Controller
         $validate = \Validator::make($request->all(), [
             'firstname' => 'required|min:3',
             'middlename' => 'nullable|min:3',
-            'lastname' => 'required|min:3',
+            'lastname' => 'nullable|min:3',
             'qualification' => 'required',
             'experience' => 'required',
             'email' => 'nullable|email',
-            'phone' => 'nullable|numeric',
+            'phone' => 'nullable|regex:/^\+?[0-9 ()-]+$/',
             'address' => 'required',
             'bio' => 'required',
             'type' => 'required',
@@ -180,10 +184,14 @@ class ListingController extends Controller
                     'status' => 1
                 ]);
             }
-            if(!empty($request->middlename)){
+            if(empty($request->middlename) && !empty($request->lastname)){
+                $fullname = str_replace(' ','',$request->firstname).' '.str_replace(' ','',$request->lastname);
+            }elseif(empty($request->lastname) && !empty($request->middlename)){
+                $fullname = str_replace(' ','',$request->firstname).' '.str_replace(' ','',$request->middlename);
+            }elseif(!empty($request->lastname) && !empty($request->middlename)){
                 $fullname = str_replace(' ','',$request->firstname).' '.str_replace(' ','',$request->middlename).' '.str_replace(' ','',$request->lastname);
             }else{
-                $fullname = str_replace(' ','',$request->firstname).' '.str_replace(' ','',$request->lastname);
+                $fullname = $request->firstname;
             }
             $save_listing = Listing::where('id', $request->id)->update([
                 'firstname' => $request->firstname,
@@ -263,11 +271,11 @@ class ListingController extends Controller
                 $validator = \Validator::make($row, [
                     'firstname' => 'required|min:3',
                     'middlename' => 'nullable|min:3',
-                    'lastname' => 'required|min:3',
+                    'lastname' => 'nullable|min:3',
                     'qualification' => 'required',
                     'total_experience' => 'required',
                     'email' => 'nullable|email',
-                    'phone' => 'nullable|numeric',
+                    'phone' => 'nullable|regex:/^\+?[0-9 ()-]+$/',
                     'address' => 'required',
                     'bio' => 'required',
                     'type' => 'required|in:doctor,clinic,hospital',
@@ -281,10 +289,14 @@ class ListingController extends Controller
                 if ($validator->fails()) {
                     continue;
                 }
-                if(!empty($row['middlename'])){
+                if(empty($row['middlename']) && !empty($row['lastname'])){
+                    $fullname = str_replace(' ','',$row['firstname']).' '.str_replace(' ','',$row['lastname']);
+                }elseif(empty($row['lastname']) && !empty($row['middlename'])){
+                    $fullname = str_replace(' ','',$row['firstname']).' '.str_replace(' ','',$row['middlename']);
+                }elseif(!empty($row['lastname']) && !empty($row['middlename'])){
                     $fullname = str_replace(' ','',$row['firstname']).' '.str_replace(' ','',$row['middlename']).' '.str_replace(' ','',$row['lastname']);
                 }else{
-                    $fullname = str_replace(' ','',$row['firstname']).' '.str_replace(' ','',$row['lastname']);
+                    $fullname = $row['firstname'];
                 }
                 $firstname = $row['firstname'];
                 $middlename = $row['middlename'];
@@ -343,7 +355,7 @@ class ListingController extends Controller
         } catch (\Throwable $th) {
             return json_encode([
                 'success' => false,
-                'message' => $th->getMessage()
+                'message' => "Error: please try again later"
             ]);
         }
     }

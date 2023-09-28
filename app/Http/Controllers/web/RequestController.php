@@ -32,7 +32,7 @@ class RequestController extends Controller
             'qualification' => 'required',
             'experience' => 'required',
             'email' => 'nullable|email',
-            'phone' => 'nullable|numeric',
+            'phone' => 'nullable|regex:/^\+?[0-9 ()-]+$/',
             'address' => 'required',
             'bio' => 'required',
             'type' => 'required',
@@ -152,7 +152,7 @@ class RequestController extends Controller
         $validate = \Validator::make($request->all(), [
             'name' => 'required|min:3',
             'email' => 'required|email',
-            'phone' => 'required|numeric',
+            'phone' => 'required|regex:/^\+?[0-9 ()-]+$/',
             'role' => 'required|in:self,assistant',
             'reason' => 'required',
             'url' => 'required|url'
@@ -212,7 +212,7 @@ class RequestController extends Controller
         $validate = \Validator::make($request->all(), [
             'name' => 'required|min:3',
             'email' => 'required|email',
-            'phone' => 'required|numeric',
+            'phone' => 'required|regex:/^\+?[0-9 ()-]+$/',
             'role' => 'required|in:self,assistant',
             'url' => 'required|url',
             'fields.*' => 'required',
@@ -279,7 +279,7 @@ class RequestController extends Controller
             'email' => 'required|email',
             'message' => 'required',
             'listing_url' => 'nullable|url',
-            'phone' => 'nullable|numeric',
+            'phone' => 'nullable|regex:/^\+?[0-9 ()-]+$/',
             'reason' => ['nullable',Rule::in(['Listing Enquiry', 'Sponsored Enquiry'])]
         ]);
         if ($validate->fails()) {

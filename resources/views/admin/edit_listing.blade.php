@@ -96,8 +96,8 @@
                         </div>
                         <div class="col-lg-6 col-md-6 col-12">
                             <div class="form-group mb-3">
-                                <label for="lastname">Lastname <span class="text-danger">*</span></label>
-                                <input type="text" id="lastname" class="form-control" name="lastname" placeholder="Enter lastname" value="{{ $listing->lastname }}" required>
+                                <label for="lastname">Lastname</label>
+                                <input type="text" id="lastname" class="form-control" name="lastname" placeholder="Enter lastname" value="{{ $listing->lastname }}">
                             </div>
                         </div>
                         <div class="col-lg-6 col-md-6 col-12">

@@ -71,7 +71,7 @@
                     <div class="col-lg-6 col-12">
                         <div class="mb25">
                             <label class="form-label fw500 dark-color">Phone</label>
-                            <input type="number" class="form-control" name="phone" placeholder="Enter phone">
+                            <input type="text" class="form-control" name="phone" placeholder="Enter phone">
                         </div>
                     </div>
                     <div class="col-lg-6 col-12">
