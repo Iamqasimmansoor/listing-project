@@ -34,6 +34,9 @@ Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.',
   li::marker{
     color: #5BBB7B;
   }
+  .description-heading{
+    font-size: 24px !important;
+  }
 </style>
 @endsection
 
@@ -121,7 +124,7 @@ Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.',
                         </li>
                       </ul>
                     </div>
-                    <h3>Description</h3>
+                    <h2 class="description-heading">Description</h2>
                     <hr class="opacity-100">
                     <div class="mb-3">{!! $listing->description !!}</div>
                     <div class="d-grid">

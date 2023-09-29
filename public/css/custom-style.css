@@ -126,7 +126,7 @@
 }
 .business-detail-img{
     height: 340px;
-    object-fit: contain;
+    object-fit: cover;
     width: 100%;
     background-color: #3b3b3b;
 }
