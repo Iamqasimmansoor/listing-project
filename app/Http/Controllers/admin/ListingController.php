@@ -258,12 +258,18 @@ class ListingController extends Controller
 
     public function import_listing(Request $request){
         $validate = \Validator::make($request->all(), [
-            'file' => 'required|mimes:csv'
+            'file' => 'required|mimes:csv,txt,plain'
+        ],[
+            'file.mimes' => 'The file must be of type (.csv)'
         ]);
         if ($validate->fails()) {
             return response()->json(["success" => false, 'message' => $validate->errors()->first()]);
         }
+        if($request->file->getClientOriginalExtension() != 'csv'){
+            return response()->json(["success" => false, 'message' => 'The file must be of type (.csv)']);
+        }
         try {
+            DB::beginTransaction();
             $path = $request->file('file')->getRealPath();
             $csv = Reader::createFromPath($path, 'r');
             $csv->setHeaderOffset(0);
@@ -348,11 +354,13 @@ class ListingController extends Controller
                     'photo' => $photo
                 ]);
             }
+            DB::commit();
             return json_encode([
                 'success' => true,
                 'message' => 'File imported successfully'
             ]);
         } catch (\Throwable $th) {
+            DB::rollback();
             return json_encode([
                 'success' => false,
                 'message' => "Error: please try again later"
