@@ -9,6 +9,8 @@ use App\Service\FileHandler;
 use App\Models\Listing;
 use App\Models\Upload;
 use League\Csv\Writer;
+use League\Csv\Reader;
+use Illuminate\Support\Facades\Storage;
 
 class ImagesUploadController extends Controller
 {
@@ -100,5 +102,56 @@ class ImagesUploadController extends Controller
 
         echo $csvFile->toString();
         exit;
+    }
+
+    public function delete_images_action(Request $request){
+        $validate = \Validator::make($request->all(), [
+            'file' => 'required|mimes:csv,txt,plain'
+        ],[
+            'file.mimes' => 'The file must be of type (.csv)'
+        ]);
+        if ($validate->fails()) {
+            return response()->json(["success" => false, 'message' => $validate->errors()->first()]);
+        }
+        if($request->file->getClientOriginalExtension() != 'csv'){
+            return response()->json(["success" => false, 'message' => 'The file must be of type (.csv)']);
+        }
+        try {
+            DB::beginTransaction();
+            $path = $request->file('file')->getRealPath();
+            $csv = Reader::createFromPath($path, 'r');
+            $csv->setHeaderOffset(0);
+            $headers = $csv->getHeader();
+            if(count($headers) != 1 || $headers[0] != 'image_path'){
+                return response()->json(["success" => false, 'message' => 'The CSV can only have one column with header "image_path"']);
+            }
+            foreach ($csv as $row){
+                $validator = \Validator::make($row, [
+                    'image_path' => 'required',
+                ]);
+                if ($validator->fails()) {
+                    continue;
+                }
+                $row['image_path'] = str_replace("\r", '', $row['image_path']);
+                $image = explode('/',$row['image_path']);
+                if($image[0] != 'storage' || $image[1] != 'listings' || count($image) != 3){
+                    continue;
+                }
+                if (Storage::disk('public')->exists('listings/' . $image[2])) {
+                    Storage::disk('public')->delete('listings/' . $image[2]);
+                }
+            }
+            DB::commit();
+            return json_encode([
+                'success' => true,
+                'message' => 'File processed successfully'
+            ]);
+        } catch (\Throwable $th) {
+            DB::rollback();
+            return json_encode([
+                'success' => false,
+                'message' => $th->getMessage()
+            ]);
+        }
     }
 }

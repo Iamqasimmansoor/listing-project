@@ -41,6 +41,9 @@
                             <a href="{{ route('admin.upload_bulk_images') }}"
                                 class="btn btn-primary btn-rounded waves-effect waves-light mb-2"><i
                                     class="mdi mdi-plus me-1"></i> Upload Images</a>
+                            <button type="button"
+                                class="btn btn-danger btn-rounded waves-effect waves-light mb-2" data-bs-toggle="modal" data-bs-target="#deleteListingsModal"><i
+                                    class="mdi mdi-delete me-1"></i> Delete Images</a>
                         </div>
                     </div>
 
@@ -78,6 +81,32 @@
     </div> <!-- end row -->
 @endsection
 
+@section('modals')
+<div id="deleteListingsModal" class="modal fade" tabindex="-1" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="myModalLabel">Delete Images (.csv)</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="delImagesForm">
+                @csrf
+                <div class="modal-body">
+                    <div class="prompt"></div>
+                    <div class="mt-0">
+                        <input class="form-control" type="file" id="formFile" name="file" accept=".csv" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary waves-effect" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" id="delImagesFormBtn" class="btn btn-danger">Save changes</button>
+                </div>
+            </form>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div>
+@endsection
+
 @section('custom-script')
 <!-- Required datatable js -->
 <script src="{{ asset('assets/libs/datatables.net/js/jquery.dataTables.min.js') }}"></script>
@@ -87,6 +116,14 @@
 <script src="{{ asset('assets/libs/datatables.net-responsive-bs4/js/responsive.bootstrap4.min.js') }}"></script>
 <!-- Datatable init js -->
 <script src="{{ asset('assets/js/pages/datatables.init.js') }}"></script>
+<script>
+    $('#delImagesForm').validate({
+        submitHandler: function () {
+            'use strict';
+            ajaxCall($('#delImagesForm'), "{{ route('admin.delete_images_action') }}", $('#delImagesFormBtn'), "{{ route('admin.upload_images') }}", onRequestSuccess);
+        }
+    });
+</script>
 @endsection
 
 

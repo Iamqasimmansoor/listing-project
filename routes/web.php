@@ -110,6 +110,9 @@ Route::prefix('admin')->group(function(){
         Route::post('/upload-images-action', [ImagesUploadController::class, 'upload_images_action'])->name('admin.upload_images_action');
         Route::get('/download-images-csv/{id}',[ImagesUploadController::class, 'download_images_csv'])->name('admin.download_images_csv');
 
+        // Images Delete
+        Route::post('/delete-images-action', [ImagesUploadController::class, 'delete_images_action'])->name('admin.delete_images_action');
+
         // Import Listings
         Route::post('/import-listing',[AdminListingController::class, 'import_listing'])->name('admin.import_listing');
 
