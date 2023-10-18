@@ -71,7 +71,7 @@
                                         {{ (!empty($listing->phone)) ? $listing->phone : 'N/A' }}
                                     </td>
                                     <td>
-                                        <a href="{{ asset($listing->photo) }}" target="_blank" class="text-decoration-underline">{{ $listing->photo_name }}</a>
+                                        <a href="{{ asset($listing->photo) }}" target="_blank" class="text-decoration-underline">{{ Str::limit($listing->photo_name, 15) }}</a>
                                     </td>
                                     <td>
                                         @if($listing->status == 1)

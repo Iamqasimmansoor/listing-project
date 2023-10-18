@@ -37,6 +37,12 @@ Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.',
   .description-heading{
     font-size: 24px !important;
   }
+  .business-detail-img{
+    height: 340px;
+    object-fit: cover;
+    width: 100%;
+    background-color: #3b3b3b;
+  }
 </style>
 @endsection
 

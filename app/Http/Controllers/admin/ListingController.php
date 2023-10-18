@@ -274,10 +274,14 @@ class ListingController extends Controller
             $csv = Reader::createFromPath($path, 'r');
             $csv->setHeaderOffset(0);
             foreach ($csv as $row){
+                $row['description'] = mb_convert_encoding($row['description'], 'UTF-8');
+                $row['address'] = mb_convert_encoding($row['address'], 'UTF-8');
+                $row['bio'] = mb_convert_encoding($row['bio'], 'UTF-8');
+                $row['phone'] = str_replace("\n","",$row['phone']);
                 $validator = \Validator::make($row, [
-                    'firstname' => 'required|min:3',
-                    'middlename' => 'nullable|min:3',
-                    'lastname' => 'nullable|min:3',
+                    'firstname' => 'required',
+                    'middlename' => 'nullable',
+                    'lastname' => 'nullable',
                     'qualification' => 'required',
                     'total_experience' => 'required',
                     'email' => 'nullable|email',
@@ -363,7 +367,7 @@ class ListingController extends Controller
             DB::rollback();
             return json_encode([
                 'success' => false,
-                'message' => "Error: please try again later"
+                'message' => 'Error: please try again'
             ]);
         }
     }

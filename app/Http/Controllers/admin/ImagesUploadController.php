@@ -52,10 +52,11 @@ class ImagesUploadController extends Controller
             return response()->json(["success" => false, 'message' => $validate->errors()->first()]);
         }
         $images = $request->file('images');
-        $images_name = [];
         $get_listing_images = Listing::pluck("photo");
         try {
             DB::beginTransaction();
+            $uploads = Upload::first();
+            $images_name = json_decode($uploads->images, true);
             foreach ($images as $image) {
                 $originalFileName = $image->getClientOriginalName();
                 $imageName = $this->generateUniqueFileName($originalFileName);
@@ -63,7 +64,7 @@ class ImagesUploadController extends Controller
                 array_push($images_name, 'storage/listings/'.$imageName);
             }
             $imagesNameEncoded = json_encode($images_name);
-            $add_upload_entry = Upload::create([
+            $add_upload_entry = $uploads->update([
                 'images' => $imagesNameEncoded
             ]);
             DB::commit();
@@ -118,6 +119,8 @@ class ImagesUploadController extends Controller
         }
         try {
             DB::beginTransaction();
+            $uploads = Upload::first();
+            $uploaded_images = json_decode($uploads->images, true);
             $path = $request->file('file')->getRealPath();
             $csv = Reader::createFromPath($path, 'r');
             $csv->setHeaderOffset(0);
@@ -137,10 +140,15 @@ class ImagesUploadController extends Controller
                 if($image[0] != 'storage' || $image[1] != 'listings' || count($image) != 3){
                     continue;
                 }
-                if (Storage::disk('public')->exists('listings/' . $image[2])) {
+                if (Storage::disk('public')->exists('listings/' . $image[2]) && in_array($row['image_path'], $uploaded_images)) {
                     Storage::disk('public')->delete('listings/' . $image[2]);
+                    $uploaded_images = array_diff($uploaded_images, [$row['image_path']]);
                 }
             }
+            $imagesNameEncoded = json_encode($uploaded_images);
+            $uploads->update([
+                'images' => $imagesNameEncoded
+            ]);
             DB::commit();
             return json_encode([
                 'success' => true,

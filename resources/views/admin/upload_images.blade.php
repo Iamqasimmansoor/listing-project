@@ -61,10 +61,10 @@
                                 <tr>
                                     <td>{{ $loop->index + 1 }}</td>
                                     @php
-                                        $files = json_decode($upload->images);
+                                        $files = json_decode($upload->images, true);
                                     @endphp
                                     <td>{{ count($files).' files' }}</td>
-                                    <td>{{ \Carbon\Carbon::parse($upload->created_at)->format('d-F-Y h:ia'); }}</td>
+                                    <td>{{ \Carbon\Carbon::parse($upload->updated_at)->format('d-F-Y h:ia'); }}</td>
                                     <td>
                                         <a href="{{ route('admin.download_images_csv', $upload->id) }}" target="_blank" title="Download CSV" class="text-success font-size-20">
                                             <i class="mdi mdi-cloud-download-outline"></i>
