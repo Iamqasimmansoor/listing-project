@@ -13,15 +13,15 @@ Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.',
 @section('meta-tags')
   @if($listing->type == 'doctor')
     <meta name="title" content="Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.', '.$listing->get_state->name.', '.$listing->get_country->name }}">
-    <meta name="description" content="Dr {{ $listing->fullname }} renowned Urologist from {{ $listing->get_city->name.', '.$listing->get_state->name.', '.$listing->get_country->name }} with an experience of {{ $listing->total_experience }} years.{{ $listing->bio }}">
+    <meta name="description" content="Dr {{ $listing->fullname }} renowned Urologist from {{ $listing->get_city->name.', '.$listing->get_state->name.', '.$listing->get_country->name }} with an experience of {!! $listing->total_experience !!} years.{!! $listing->bio !!}">
     <meta name="keywords" content="{{ $listing->fullname }} , kidney specialist, kidney doctor, nephrologist, urologist specialist, kidney stone specialist, urology specialist, nephrology specialist">
   @elseif($listing->type == 'clinic')
     <meta name="title" content="{{$listing->fullname}} -  Urology and Kidney Clinic in {{ $listing->get_city->name.', '.$listing->get_state->name.', '.$listing->get_country->name }}">
-    <meta name="description" content="Get the best in class kidney stone treatment under the expert guidance of {{$listing->fullname}}. {{ $listing->bio }}">
+    <meta name="description" content="Get the best in class kidney stone treatment under the expert guidance of {{$listing->fullname}}. {!! $listing->bio !!}">
     <meta name="keywords" content="kidney stone treatment clinic, kidney stone clinic, urology clinic, nephrology clinic, kidney treatment clinic">
   @elseif($listing->type == 'hospital')
     <meta name="title" content="{{$listing->fullname}} -  Urology and Kidney Hospital in {{ $listing->get_city->name.', '.$listing->get_state->name.', '.$listing->get_country->name }}">
-    <meta name="description" content="{{$listing->fullname}} is one the best kidney treatment hospitals in {{ $listing->get_city->name.', '.$listing->get_state->name.', '.$listing->get_country->name }}. {{ $listing->total_experience }} years of experience in nephrology, world class staff and amenities.">
+    <meta name="description" content="{{$listing->fullname}} is one the best kidney treatment hospitals in {{ $listing->get_city->name.', '.$listing->get_state->name.', '.$listing->get_country->name }}. {!! $listing->total_experience !!} years of experience in nephrology, world class staff and amenities.">
     <meta name="keywords" content="kidney stone treatment hospital, kidney stone hospital, urology hospital, nephrology hospital, kidney treatment hospital">
   @endif
 @endsection
@@ -70,7 +70,7 @@ Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.',
                       <img src="{{ asset($listing->photo) }}" alt="img" class="img-fluid business-detail-img">
                   </div>
                     <h1 class="profile-name">{{ $listing->fullname }}</h1>
-                    <p class="text fz14">{{ $listing->bio }}</p>
+                    <p class="text fz14">{!! $listing->bio !!}</p>
                     <hr class="opacity-100 mb20">
                     <div class="list-style1">
                       <ul class="business-detail-list">
@@ -113,13 +113,13 @@ Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.',
                         <li class="mb15">
                           <i class="far fa-graduation-cap text-thm3 fs-18 mt-1"></i>
                           <div class="detail-list-info-text">
-                            <span class="fw-bold">Qualification : </span> <span>{{ $listing->qualification }}</span>
+                            <span class="fw-bold">Education : </span> <span>{!! $listing->qualification !!}</span>
                           </div>
                         </li>
                         <li class="mb15">
                           <i class="far fa-star text-thm3 fs-18 mt-1"></i>
                           <div class="detail-list-info-text">
-                            <span class="fw-bold">Experience : </span> <span>{{ $listing->total_experience }} Years</span>
+                            <span class="fw-bold">Hospital Affiliations : </span> <span>{!! $listing->total_experience !!} Years</span>
                           </div>
                         </li>
                         <li class="mb15">
@@ -159,10 +159,10 @@ Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.',
                   <div class="list-content">
                       <a href="{{ route('web.list_business').'?type='.$listing->type }}"><p class="list-text body-color text-theme fz14 mb-1">{{ ucwords($listing->type) }}</p></a>
                       <h5 class="list-title mb-2"><a href="{{ route('web.business_detail',[$listing->type, $listing->slug]) }}">{{ $listing->fullname }}</a></h5>
-                      <p class="text-muted list-desc-min-height">{{ \Str::limit($listing->bio, 70) }}</p>
+                      <p class="text-muted list-desc-min-height">{!! \Str::limit($listing->bio, 70) !!}</p>
                       <div class="review-meta">
-                          <p class="mb-0 body-color fz14"><span class="dark-color"><strong>Qualification: </strong>{{ $listing->qualification }}</span></p>
-                          <p class="mb-0 body-color fz-14"><span class="dark-color"><strong>Experience: </strong>{{ $listing->total_experience }} Years</span></p>
+                          <p class="mb-0 body-color fz14"><span class="dark-color"><strong>Education: </strong>{!! $listing->qualification !!}</span></p>
+                          <p class="mb-0 body-color fz-14"><span class="dark-color"><strong>Hospital Affiliations: </strong>{!! $listing->total_experience !!} Years</span></p>
                       </div>
                       <hr class="my-2">
                       <div class="list-meta d-flex justify-content-center align-items-center mt15">
@@ -186,10 +186,10 @@ Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.',
               <div class="list-content">
                   <a href="{{ route('web.list_business').'?type='.$listing->type }}"><p class="list-text body-color text-theme fz14 mb-1">{{ ucwords($listing->type) }}</p></a>
                   <h5 class="list-title mb-2"><a href="{{ route('web.business_detail',[$listing->type, $listing->slug]) }}">{{ $listing->fullname }}</a></h5>
-                  <p class="text-muted list-desc-min-height">{{ \Str::limit($listing->bio, 70) }}</p>
+                  <p class="text-muted list-desc-min-height">{!! \Str::limit($listing->bio, 70) !!}</p>
                   <div class="review-meta">
-                      <p class="mb-0 body-color fz14"><span class="dark-color"><strong>Qualification: </strong>{{ $listing->qualification }}</span></p>
-                      <p class="mb-0 body-color fz-14"><span class="dark-color"><strong>Experience: </strong>{{ $listing->total_experience }} Years</span></p>
+                      <p class="mb-0 body-color fz14"><span class="dark-color"><strong>Education: </strong>{!! $listing->qualification !!}</span></p>
+                      <p class="mb-0 body-color fz-14"><span class="dark-color"><strong>Hospital Affiliations: </strong>{!! $listing->total_experience !!} Years</span></p>
                   </div>
                   <hr class="my-2">
                     <div class="list-meta d-flex justify-content-center align-items-center mt15">

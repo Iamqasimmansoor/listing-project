@@ -13,8 +13,8 @@
                     <h5 class="list-title mb-2"><a href="{{ route('web.business_detail',[$listing->type, $listing->slug]) }}">{{ $listing->fullname }}</a></h5>
                     <p class="text-muted list-desc-min-height">{{ \Str::limit($listing->bio, 70) }}</p>
                     <div class="review-meta">
-                        <p class="mb-0 body-color fz14"><span class="dark-color"><strong>Qualification: </strong>{{ $listing->qualification }}</span></p>
-                            <p class="mb-0 body-color fz-14"><span class="dark-color"><strong>Experience: </strong>{{ $listing->total_experience }} Years</span></p>
+                        <p class="mb-0 body-color fz14"><span class="dark-color"><strong>Education: </strong>{!! $listing->qualification !!}</span></p>
+                            <p class="mb-0 body-color fz-14"><span class="dark-color"><strong>Hospital Affiliations: </strong>{!! $listing->total_experience !!} Years</span></p>
                     </div>
                     <hr class="my-2">
                     <div class="list-meta d-flex justify-content-center align-items-center mt15">
