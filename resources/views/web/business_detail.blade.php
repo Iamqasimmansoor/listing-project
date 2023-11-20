@@ -34,7 +34,7 @@ Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.',
   li::marker{
     color: #5BBB7B;
   }
-  .description-heading{
+  h2{
     font-size: 24px !important;
   }
   .business-detail-img{
@@ -42,6 +42,11 @@ Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.',
     object-fit: cover;
     width: 100%;
     background-color: #3b3b3b;
+  }
+  .list-style1 ul ul li{
+    list-style-type: disc;
+    display: list-item;
+    margin-bottom: 10px;
   }
 </style>
 @endsection
@@ -108,24 +113,27 @@ Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.',
             <div class="ms-lg-auto">
               <div class="price-widget">
                 <div class="price-content">
-                    <div class="list-style1">
+                    <div class="list-style1 mb-4">
                       <ul class="business-detail-list">
                         <li class="mb15">
                           <i class="far fa-graduation-cap text-thm3 fs-18 mt-1"></i>
                           <div class="detail-list-info-text">
-                            <span class="fw-bold">Education : </span> <span>{!! $listing->qualification !!}</span>
+                            <h2>Education</h2> 
+                            <div class="mb-0">{!! $listing->qualification !!}</div>
                           </div>
                         </li>
                         <li class="mb15">
                           <i class="far fa-star text-thm3 fs-18 mt-1"></i>
                           <div class="detail-list-info-text">
-                            <span class="fw-bold">Hospital Affiliations : </span> <span>{!! $listing->total_experience !!} Years</span>
+                            <h2>Hospital Affiliations</h2> 
+                            <div class="mb-0">{!! $listing->total_experience !!}</div>
                           </div>
                         </li>
                         <li class="mb15">
                           <i class="far fa-map-marker text-thm3 fs-18 mt-1"></i>
                           <div class="detail-list-info-text">
-                            <span class="fw-bold">Location : </span> <a href="{{ route('web.list_business').'?country='.\Str::slug($listing->get_country->name).'&state='.\Str::slug($listing->get_state->name).'&city='.\Str::slug($listing->get_city->name) }}"><span>{{ $listing->get_city->name.', '.$listing->get_state->name.', '.$listing->get_country->name }}</span></a>
+                            <h2>Location</h2> 
+                            <a href="{{ route('web.list_business').'?country='.\Str::slug($listing->get_country->name).'&state='.\Str::slug($listing->get_state->name).'&city='.\Str::slug($listing->get_city->name) }}"><span>{{ $listing->get_city->name.', '.$listing->get_state->name.', '.$listing->get_country->name }}</span></a>
                           </div>
                         </li>
                       </ul>
@@ -161,8 +169,7 @@ Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.',
                       <h5 class="list-title mb-2"><a href="{{ route('web.business_detail',[$listing->type, $listing->slug]) }}">{{ $listing->fullname }}</a></h5>
                       <p class="text-muted list-desc-min-height">{!! \Str::limit($listing->bio, 70) !!}</p>
                       <div class="review-meta">
-                          <p class="mb-0 body-color fz14"><span class="dark-color"><strong>Education: </strong>{!! $listing->qualification !!}</span></p>
-                          <p class="mb-0 body-color fz-14"><span class="dark-color"><strong>Hospital Affiliations: </strong>{!! $listing->total_experience !!} Years</span></p>
+                        <p class="mb-0 body-color fz14"><span class="dark-color"><strong>Location: </strong></span><a href="{{ route('web.list_business').'?country='.\Str::slug($listing->get_country->name).'&state='.\Str::slug($listing->get_state->name).'&city='.\Str::slug($listing->get_city->name) }}"><span>{{ $listing->get_city->name.', '.$listing->get_state->name.', '.$listing->get_country->name }}</span></a></p>
                       </div>
                       <hr class="my-2">
                       <div class="list-meta d-flex justify-content-center align-items-center mt15">
@@ -188,8 +195,7 @@ Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.',
                   <h5 class="list-title mb-2"><a href="{{ route('web.business_detail',[$listing->type, $listing->slug]) }}">{{ $listing->fullname }}</a></h5>
                   <p class="text-muted list-desc-min-height">{!! \Str::limit($listing->bio, 70) !!}</p>
                   <div class="review-meta">
-                      <p class="mb-0 body-color fz14"><span class="dark-color"><strong>Education: </strong>{!! $listing->qualification !!}</span></p>
-                      <p class="mb-0 body-color fz-14"><span class="dark-color"><strong>Hospital Affiliations: </strong>{!! $listing->total_experience !!} Years</span></p>
+                    <p class="mb-0 body-color fz14"><span class="dark-color"><strong>Location: </strong></span><a href="{{ route('web.list_business').'?country='.\Str::slug($listing->get_country->name).'&state='.\Str::slug($listing->get_state->name).'&city='.\Str::slug($listing->get_city->name) }}"><span>{{ $listing->get_city->name.', '.$listing->get_state->name.', '.$listing->get_country->name }}</span></a></p>
                   </div>
                   <hr class="my-2">
                     <div class="list-meta d-flex justify-content-center align-items-center mt15">
@@ -228,6 +234,25 @@ Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.',
       } 
     }
   });
+  var maxReviewContentHeight = 0;
 
+$('.list-content .review-meta').each(function(){
+    if($(this).height() > maxReviewContentHeight){
+        maxReviewContentHeight = $(this).height();
+    }
+});
+
+$('.list-content .review-meta').height(maxReviewContentHeight);
+
+
+var maxListTitleHeight = 0;
+
+$('.list-content .list-title').each(function(){
+    if($(this).height() > maxListTitleHeight){
+        maxListTitleHeight = $(this).height();
+    }
+});
+
+$('.list-content .list-title').height(maxListTitleHeight);
 </script>
 @endsection

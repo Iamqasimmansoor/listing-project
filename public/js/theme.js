@@ -134,3 +134,25 @@ function getCities(state_id){
         error: function(e) {},
     });
 }
+
+var maxReviewContentHeight = 0;
+
+$('.list-content .review-meta').each(function(){
+    if($(this).height() > maxReviewContentHeight){
+        maxReviewContentHeight = $(this).height();
+    }
+});
+
+$('.list-content .review-meta').height(maxReviewContentHeight);
+
+
+var maxListTitleHeight = 0;
+
+$('.list-content .list-title').each(function(){
+    if($(this).height() > maxListTitleHeight){
+        maxListTitleHeight = $(this).height();
+    }
+});
+
+$('.list-content .list-title').height(maxListTitleHeight);
+

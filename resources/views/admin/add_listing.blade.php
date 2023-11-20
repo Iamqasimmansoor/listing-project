@@ -99,7 +99,7 @@
                         <div class="col-12">
                             <div class="form-group mb-3">
                                 <label for="bio">Bio <span class="text-danger">*</span></label>
-                                <input type="text" id="bio" class="form-control" name="bio" placeholder="Enter bio information" required>
+                                <input type="text" id="bio" class="form-control" name="bio" placeholder="Enter bio information">
                             </div>
                         </div>
                         <div class="col-lg-6 col-md-6 col-12">
