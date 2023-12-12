@@ -1,6 +1,6 @@
 @extends('web.layout.master')
 
-@section('title', 'List Business')
+@section('title', (!empty($seo_fields->meta_title) ? $seo_fields->meta_title : 'Kidney Stones Treatment'))
 
 @section('meta-tags')
     @if(!empty($seo_fields->meta_title))
@@ -86,7 +86,7 @@
             @if ($pagination)
                 <div class="row pagination-container">
                     <div class="col-12">
-                        {{ $listings->links('vendor.pagination.bootstrap-5') }}
+                        {{ $listings->appends(request()->except('page'))->links('vendor.pagination.bootstrap-5') }}
                     </div>
                 </div>
             @endif

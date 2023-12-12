@@ -7,7 +7,11 @@
           </div>
         </div>
         <div class="col-md-6 col-12 text-end">
-          <a href="{{ route('web.privacy_policy') }}" class="text-light text-decoration-underline">Privacy & Policy</a>
+          <div class="d-flex align-items-center justify-content-end gap-2">
+            <a href="{{ route('web.privacy_policy') }}" class="text-light text-decoration-underline">Privacy & Policy</a>
+          <span> | </span>
+          <a href="{{ route('web.terms_conditions') }}" class="text-light text-decoration-underline">Terms & Conditions</a>
+          </div>
         </div>
       </div>
     </div>

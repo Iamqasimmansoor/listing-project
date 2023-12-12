@@ -329,4 +329,14 @@ class RequestController extends Controller
         $seo_fields = Seo_field::where('page_title', 'faq')->first();
         return view('web.faq', compact('seo_fields'));
     }
+
+    public function privacy_policy(){
+        $seo_fields = Seo_field::where('page_title', 'privacy-policy')->first();
+        return view('web.privacy_policy', compact('seo_fields'));
+    }
+
+    public function terms_conditions(){
+        $seo_fields = Seo_field::where('page_title', 'terms-conditions')->first();
+        return view('web.terms_conditions', compact('seo_fields'));
+    }
 }

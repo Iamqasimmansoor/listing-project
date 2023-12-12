@@ -75,7 +75,19 @@ Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.',
                       <img src="{{ asset($listing->photo) }}" alt="img" class="img-fluid business-detail-img">
                   </div>
                     <h1 class="profile-name">{{ $listing->fullname }}</h1>
+                    @if(!empty($listing->bio) && ($listing->bio != 'N/A') && ($listing->bio != 'NA'))
                     <p class="text fz14">{!! $listing->bio !!}</p>
+                    @else
+                    <p class="mb-2 fz-14">- Dedicated kidney stone specialist with a passion for patient well-being. Combining expertise and empathy for pain-free living.</p>
+                    <p class="mb-2 fz-14">- Renowned kidney stone doctor, committed to personalized care. Striving to eliminate kidney stone troubles with advanced treatments and compassionate support.</p>
+                    <p class="mb-2 fz-14">- Leading the fight against kidney stones, one patient at a time. Pioneering innovative solutions for a stone-free future.</p>
+                    <p class="mb-2 fz-14">- Devoted to preventing and treating kidney stones. Bringing hope, expertise, and relief to patients for a healthier, stone-free life.</p>
+                    <p class="mb-2 fz-14">- Kidney stone expert, dedicated to your comfort and well-being. Transforming lives by eliminating the pain and challenges of kidney stones.</p>
+                    <p class="mb-2 fz-14">- Your partner in kidney stone care. Passionate about delivering comprehensive treatment and a life without stone-related pain.</p>
+                    <p class="mb-2 fz-14">- Kidney stone specialist with a heart for healing. Committed to transforming patients' lives by defeating kidney stones with compassion and expertise.</p>
+                    <p class="mb-2 fz-14">- Innovative kidney stone doctor, dedicated to delivering cutting-edge treatments and a pain-free future for all patients.</p>
+                    <p class="mb-0 fz-14">- Combining experience and empathy in kidney stone care. Committed to helping patients conquer kidney stones and embrace a stone-free life.</p>
+                    @endif
                     <hr class="opacity-100 mb20">
                     <div class="list-style1">
                       <ul class="business-detail-list">
@@ -85,12 +97,21 @@ Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.',
                             <span class="fw-bold">Type : </span> <a href="{{ route('web.list_business').'?type='.$listing->type }}"><span>{{ ucwords($listing->type) }}</span></a>
                           </div>
                         </li>
+                        @if((!empty($listing->website)) && ($listing->website != 'NA') && ($listing->website != 'N/A'))
                         <li class="mb15">
                           <i class="far fa-link text-thm3 fs-18 mt-1"></i>
                           <div class="detail-list-info-text">
-                            <span class="fw-bold">Website : </span> <a href="{{ (!empty($listing->website)) ? $listing->website : 'javascript:void(0)' }}">{{ (!empty($listing->website)) ? $listing->website : 'N/A' }}</a>
+                            <span class="fw-bold">Website : </span> <a href="{{ $listing->website }}">{{ $listing->website }}</a>
                           </div>
                         </li>
+                        @else
+                        <li class="mb15">
+                          <i class="far fa-link text-thm3 fs-18 mt-1"></i>
+                          <div class="detail-list-info-text">
+                            <span class="fw-bold">Website : </span> <a href="javascript:void(0)">No Website Found</a>
+                          </div>
+                        </li>
+                        @endif
                         <li class="mb15">
                           <i class="far fa-map-marker-alt text-thm3 fs-18 mt-1"></i>
                           <div class="detail-list-info-text">
@@ -100,7 +121,11 @@ Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.',
                       </ul>
                     </div>
                     <div class="d-grid">
+                      @if((!empty($listing->email)) && ($listing->email != 'NA') && ($listing->email != 'N/A'))
                       <a href="javascript:void(0)" data-btn-type="email" data-value="{{ $listing->email }}" data-click="false" class="ud-btn btn-thm mb-3 {{ (!empty($listing->email)) ? 'action-buttons' : '' }}"><i class="fal fa-envelope me-2"></i><span class="action-btn-text">{{ (!empty($listing->email)) ? 'Show email' : 'N/A' }}</span></a>
+                      @else
+                      <a href="javascript:void(0)" class="ud-btn btn-thm mb-3"><i class="fal fa-envelope me-2"></i><span class="action-btn-text">No Email ID Found</span></a>
+                      @endif
                       <a href="javascript:void(0)" data-btn-type="phone" data-value="{{ $listing->phone }}" data-click="false" class="ud-btn btn-thm {{ (!empty($listing->phone)) ? 'action-buttons' : '' }}"><i class="fal fa-phone me-2"></i><span class="action-btn-text">{{ (!empty($listing->phone)) ? 'Show phone #' : 'N/A' }}</span></a>
                     </div>
                   </div>             
@@ -115,6 +140,7 @@ Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.',
                 <div class="price-content">
                     <div class="list-style1 mb-4">
                       <ul class="business-detail-list">
+                        @if(!empty($listing->qualification) && ($listing->qualification != 'N/A') && ($listing->qualification != 'NA'))
                         <li class="mb15">
                           <i class="far fa-graduation-cap text-thm3 fs-18 mt-1"></i>
                           <div class="detail-list-info-text">
@@ -122,6 +148,8 @@ Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.',
                             <div class="mb-0">{!! $listing->qualification !!}</div>
                           </div>
                         </li>
+                        @endif
+                        @if(!empty($listing->total_experience) && ($listing->total_experience != 'N/A') && ($listing->total_experience != 'NA'))
                         <li class="mb15">
                           <i class="far fa-star text-thm3 fs-18 mt-1"></i>
                           <div class="detail-list-info-text">
@@ -129,6 +157,7 @@ Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.',
                             <div class="mb-0">{!! $listing->total_experience !!}</div>
                           </div>
                         </li>
+                        @endif
                         <li class="mb15">
                           <i class="far fa-map-marker text-thm3 fs-18 mt-1"></i>
                           <div class="detail-list-info-text">
@@ -138,9 +167,11 @@ Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.',
                         </li>
                       </ul>
                     </div>
+                    @if(!empty($listing->description) && ($listing->description != 'N/A') && ($listing->description != 'NA'))
                     <h2 class="description-heading">Description</h2>
                     <hr class="opacity-100">
                     <div class="mb-3">{!! $listing->description !!}</div>
+                    @endif
                     <div class="d-grid">
                       <a href="{{ route('web.edit_business_request') }}" class="text-danger"><i class="fal fa-warning me-2"></i><span>Report an Error</span></a>
                     </div>
@@ -193,7 +224,9 @@ Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.',
               <div class="list-content">
                   <a href="{{ route('web.list_business').'?type='.$listing->type }}"><p class="list-text body-color text-theme fz14 mb-1">{{ ucwords($listing->type) }}</p></a>
                   <h5 class="list-title mb-2"><a href="{{ route('web.business_detail',[$listing->type, $listing->slug]) }}">{{ $listing->fullname }}</a></h5>
-                  <p class="text-muted list-desc-min-height">{!! \Str::limit($listing->bio, 70) !!}</p>
+                  <p class="text-muted list-desc-min-height">
+                      {!! \Str::limit($listing->bio, 70) !!}
+                  </p>
                   <div class="review-meta">
                     <p class="mb-0 body-color fz14"><span class="dark-color"><strong>Location: </strong></span><a href="{{ route('web.list_business').'?country='.\Str::slug($listing->get_country->name).'&state='.\Str::slug($listing->get_state->name).'&city='.\Str::slug($listing->get_city->name) }}"><span>{{ $listing->get_city->name.', '.$listing->get_state->name.', '.$listing->get_country->name }}</span></a></p>
                   </div>

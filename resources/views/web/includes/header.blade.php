@@ -13,7 +13,7 @@
             <div class="d-flex align-items-center">
               <!-- Responsive Menu Structure-->
               <ul id="respMenu" class="ace-responsive-menu" data-menu-style="horizontal">
-                <li><a class="list-item" href="{{ route('web.list_business') }}">List Business</a></li>
+                <li><a class="list-item" href="{{ route('web.list_business') }}">Listings</a></li>
                 <li class="visible_list"> <a class="list-item" href="javascript:void(0)"><span class="title">Requests</span></a>
                   <ul>
                     <li><a href="{{ route('web.add_business_request') }}">Add Business</a></li>
@@ -269,7 +269,7 @@
     <nav id="menu" class="">
       <ul>
         <li>
-            <a href="{{ route('web.list_business') }}">List Business</a>
+            <a href="{{ route('web.list_business') }}">Listings</a>
         </li>
         <li><span>Requests</span>
           <ul>

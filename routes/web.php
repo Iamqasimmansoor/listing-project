@@ -165,7 +165,10 @@ Route::get('/faq',[WebRequestController::class, 'faq'])->name('web.faq');
 Route::get('/about',[WebRequestController::class, 'about'])->name('web.about');
 
 // Privacy & Policy
-Route::view('/privacy-policy','web.privacy_policy')->name('web.privacy_policy');
+Route::get('/privacy-policy',[WebRequestController::class, 'privacy_policy'])->name('web.privacy_policy');
+
+// Terms & Conditions
+Route::get('/terms-conditions',[WebRequestController::class, 'terms_conditions'])->name('web.terms_conditions');
 
 // Contact
 Route::get('/contact',[WebRequestController::class, 'contact'])->name('web.contact');

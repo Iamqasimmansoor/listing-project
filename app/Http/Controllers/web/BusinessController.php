@@ -26,6 +26,8 @@ class BusinessController extends Controller
         if ($type || $country || $state || $city) {
             if ($type){
                 $query->where('type', $type);
+                $seo_fields->meta_title = 'Find the best in class kidney stones '.$type.'.';
+                $seo_fields->meta_description = 'Get the best medical help for kidneys. Helping people find the right '.$type.' for kidney stone treatment.';
             }
 
             if ($country) {
@@ -37,6 +39,14 @@ class BusinessController extends Controller
                 }
                 $query->where('country_id', $getCountry->id);
 
+                if(!empty($type)){
+                    $seo_fields->meta_title = 'Find the best in class kidney stones '.$type.' in '.$country;
+                    $seo_fields->meta_description = 'Get the best medical help for the kidney in '.$country.'. Helping people find the right '.$type.' for kidney stone treatment in '.$country;
+                }else{
+                    $seo_fields->meta_title = 'Find the best in class kidney stones treatment in '.$country;
+                    $seo_fields->meta_description = 'Get the best medical help for the kidney in '.$country.'. Helping people find the right kidney stone treatment in '.$country;
+                }
+
                 
                 if ($state) {
                     $state_name = str_replace('-',' ',$state);
@@ -47,6 +57,14 @@ class BusinessController extends Controller
                     }
                     $query->where('state_id', $getState->id);
 
+                    if(!empty($type)){
+                        $seo_fields->meta_title = 'Find the best in class kidney stones '.$type.' in '.$country.' and '.$state;
+                        $seo_fields->meta_description = 'Get the best medical help for the kidney in '.$country.' and '.$state.'. Helping people find the right '.$type.' for kidney stone treatment in '.$country.' and '.$state;
+                    }else{
+                        $seo_fields->meta_title = 'Find the best in class kidney stones treatment in '.$country.' and '.$state;
+                        $seo_fields->meta_description = 'Get the best medical help for the kidney in '.$country.' and '.$state.'. Helping people find the right kidney stone treatment in '.$country.' and '.$state;
+                    }
+
                     if ($city) {
                         $city_name = str_replace('-',' ',$city);
                         $getCity = City::where('name', 'like', '%' . $city_name . '%')->where('state_id',$getState->id)->first();
@@ -55,14 +73,23 @@ class BusinessController extends Controller
                             return view('web.list_business',compact('listings','countries','pagination','seo_fields'));
                         }
                         $query->where('city_id', $getCity->id);
+
+                        if(!empty($type)){
+                            $seo_fields->meta_title = 'Find the best in class kidney stones '.$type.' in '.$country.', '.$state.' and '.$city;
+                            $seo_fields->meta_description = 'Get the best medical help for the kidney in '.$country.', '.$state.' and '.$city.'. Helping people find the right '.$type.' for kidney stone treatment in '.$country.', '.$state.' and '.$city;
+                        }else{
+                            $seo_fields->meta_title = 'Find the best in class kidney stones treatment in '.$country.', '.$state.' and '.$city;
+                            $seo_fields->meta_description = 'Get the best medical help for the kidney in '.$country.', '.$state.' and '.$city.'. Helping people find the right kidney stone treatment in '.$country.', '.$state.' and '.$city;
+                        }
                     }
 
                 }
             }
             
-            $listings = $query->where('status', 1)->get();
+            $listings = $query->where('status', 1)->paginate(16);
+            $pagination = true;
         }else{
-            $listings = Listing::where('status', 1)->paginate(8);
+            $listings = Listing::where('status', 1)->paginate(16);
             $pagination = true;
         }
     

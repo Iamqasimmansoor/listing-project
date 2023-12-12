@@ -85,7 +85,8 @@ class BlogController extends Controller
             'author' => 'required',
             'content' => 'required',
             'image' => 'image|mimes:jpeg,png,jpg,webp',
-            'status' => 'required'
+            'status' => 'required',
+            'slug' => 'required|unique:blogs'
         ],[
             'image.mimes' => 'Only "jpeg / png / jpg / webp" photo is supported',
             'image.image' => 'Only "jpeg / png / jpg / webp" photo is supported'
@@ -112,6 +113,7 @@ class BlogController extends Controller
                 'content' => $request->content,
                 'image' => $request->image,
                 'status' => $request->status,
+                'slug' => $request->slug,
                 'meta_title' => $request->meta_title,
                 'meta_description' => $request->meta_description,
                 'meta_keywords' => $request->meta_keywords

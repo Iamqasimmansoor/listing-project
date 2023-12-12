@@ -43,10 +43,16 @@
                         <div class="col-12">
                             <div class="prompt"></div>
                         </div>
-                        <div class="col-12">
+                        <div class="col-lg-6 col-md-6 col-12">
                             <div class="form-group mb-3">
                                 <label for="title">Title <span class="text-danger">*</span></label>
                                 <input type="text" id="title" class="form-control" name="title" placeholder="Enter title" value="{{ $blog->title }}" required>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-12">
+                            <div class="form-group mb-3">
+                                <label for="title">Slug / permalink <span class="text-danger">*</span></label>
+                                <input type="text" id="slug" class="form-control" name="slug" placeholder="Enter blog slug" value="{{ $blog->slug }}" required>
                             </div>
                         </div>
                         <div class="col-lg-6 col-md-6 col-12">
