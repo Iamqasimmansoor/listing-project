@@ -10,10 +10,6 @@
     @if(!empty($seo_fields->meta_description))
       <meta name="description" content="{{ $seo_fields->meta_description }}">
     @endif
-
-    @if(!empty($seo_fields->meta_keywords))
-      <meta name="keywords" content="{{ $seo_fields->meta_keywords }}">
-    @endif
 @endsection
 
 @section('content')

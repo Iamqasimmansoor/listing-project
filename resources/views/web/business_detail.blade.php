@@ -78,15 +78,7 @@ Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.',
                     @if(!empty($listing->bio) && ($listing->bio != 'N/A') && ($listing->bio != 'NA'))
                     <p class="text fz14">{!! $listing->bio !!}</p>
                     @else
-                    <p class="mb-2 fz-14">- Dedicated kidney stone specialist with a passion for patient well-being. Combining expertise and empathy for pain-free living.</p>
-                    <p class="mb-2 fz-14">- Renowned kidney stone doctor, committed to personalized care. Striving to eliminate kidney stone troubles with advanced treatments and compassionate support.</p>
-                    <p class="mb-2 fz-14">- Leading the fight against kidney stones, one patient at a time. Pioneering innovative solutions for a stone-free future.</p>
-                    <p class="mb-2 fz-14">- Devoted to preventing and treating kidney stones. Bringing hope, expertise, and relief to patients for a healthier, stone-free life.</p>
-                    <p class="mb-2 fz-14">- Kidney stone expert, dedicated to your comfort and well-being. Transforming lives by eliminating the pain and challenges of kidney stones.</p>
-                    <p class="mb-2 fz-14">- Your partner in kidney stone care. Passionate about delivering comprehensive treatment and a life without stone-related pain.</p>
-                    <p class="mb-2 fz-14">- Kidney stone specialist with a heart for healing. Committed to transforming patients' lives by defeating kidney stones with compassion and expertise.</p>
-                    <p class="mb-2 fz-14">- Innovative kidney stone doctor, dedicated to delivering cutting-edge treatments and a pain-free future for all patients.</p>
-                    <p class="mb-0 fz-14">- Combining experience and empathy in kidney stone care. Committed to helping patients conquer kidney stones and embrace a stone-free life.</p>
+                    {{ \App\Service\FileHandler::generate_random_bio() }}
                     @endif
                     <hr class="opacity-100 mb20">
                     <div class="list-style1">
@@ -198,7 +190,13 @@ Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.',
                   <div class="list-content">
                       <a href="{{ route('web.list_business').'?type='.$listing->type }}"><p class="list-text body-color text-theme fz14 mb-1">{{ ucwords($listing->type) }}</p></a>
                       <h5 class="list-title mb-2"><a href="{{ route('web.business_detail',[$listing->type, $listing->slug]) }}">{{ $listing->fullname }}</a></h5>
-                      <p class="text-muted list-desc-min-height">{!! \Str::limit($listing->bio, 70) !!}</p>
+                      <p class="text-muted list-desc-min-height">
+                        @if(!empty($listing->bio) && ($listing->bio != 'N/A') && ($listing->bio != 'NA'))
+                        {!! \Str::limit($listing->bio, 70) !!}
+                        @else
+                        {{ Str::limit(\App\Service\FileHandler::generate_random_bio(), 70) }}
+                        @endif
+                      </p>
                       <div class="review-meta">
                         <p class="mb-0 body-color fz14"><span class="dark-color"><strong>Location: </strong></span><a href="{{ route('web.list_business').'?country='.\Str::slug($listing->get_country->name).'&state='.\Str::slug($listing->get_state->name).'&city='.\Str::slug($listing->get_city->name) }}"><span>{{ $listing->get_city->name.', '.$listing->get_state->name.', '.$listing->get_country->name }}</span></a></p>
                       </div>

@@ -20,4 +20,24 @@ class FileHandler
         }
         return $fileName;
     }
+
+    public static function generate_random_bio(){
+        $strings = [
+            "Dedicated kidney stone specialist with a passion for patient well-being. Combining expertise and empathy for pain-free living.",
+            "Renowned kidney stone doctor, committed to personalized care. Striving to eliminate kidney stone troubles with advanced treatments and compassionate support.",
+            "Leading the fight against kidney stones, one patient at a time. Pioneering innovative solutions for a stone-free future.",
+            "Devoted to preventing and treating kidney stones. Bringing hope, expertise, and relief to patients for a healthier, stone-free life.",
+            "Kidney stone expert, dedicated to your comfort and well-being. Transforming lives by eliminating the pain and challenges of kidney stones.",
+            "Your partner in kidney stone care. Passionate about delivering comprehensive treatment and a life without stone-related pain.",
+            "Kidney stone specialist with a heart for healing. Committed to transforming patients' lives by defeating kidney stones with compassion and expertise.",
+            "Innovative kidney stone doctor, dedicated to delivering cutting-edge treatments and a pain-free future for all patients.",
+            "Combining experience and empathy in kidney stone care. Committed to helping patients conquer kidney stones and embrace a stone-free life."
+        ];
+    
+        // Use array_rand to get a random index from the array
+        $randomIndex = array_rand($strings);
+    
+        // Return the randomly selected string
+        return $strings[$randomIndex];
+    }
 }

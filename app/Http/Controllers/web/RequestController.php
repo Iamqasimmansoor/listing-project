@@ -21,7 +21,8 @@ class RequestController extends Controller
 {
     public function add_business_view(){
         $countries = Country::get();
-        return view('web.add_business', compact('countries'));
+        $seo_fields = Seo_field::where('page_title', 'add-business')->first();
+        return view('web.add_business', compact('countries','seo_fields'));
     }
 
     public function add_business_action(Request $request){
@@ -145,7 +146,8 @@ class RequestController extends Controller
     }
 
     public function del_business_view(){
-        return view('web.del_business');
+        $seo_fields = Seo_field::where('page_title', 'delete-business')->first();
+        return view('web.del_business', compact('seo_fields'));
     }
 
     public function del_business_action(Request $request){
@@ -205,7 +207,8 @@ class RequestController extends Controller
     }
 
     public function edit_business_view(){
-        return view('web.edit_business');
+        $seo_fields = Seo_field::where('page_title', 'edit-business')->first();
+        return view('web.edit_business', compact('seo_fields'));
     }
 
     public function edit_business_action(Request $request){
@@ -280,12 +283,23 @@ class RequestController extends Controller
             'message' => 'required',
             'listing_url' => 'nullable|url',
             'phone' => 'nullable|regex:/^\+?[0-9 ()-]+$/',
-            'reason' => ['nullable',Rule::in(['Listing Enquiry', 'Sponsored Enquiry'])]
+            'reason' => ['nullable',Rule::in(['Listing Enquiry', 'Sponsored Enquiry'])],
+            'captcha_enter' => 'required',
+            'captcha' => 'required'
+        ],[
+            'captcha.required' => 'Something went wrong, please try again',
+            'captcha_enter.required' => 'Captcha field is required'
         ]);
         if ($validate->fails()) {
             return response()->json(["success" => false, 'message' => $validate->errors()->first()]);
         }
         try {
+            if($request->captcha_enter != $request->captcha){
+                return json_encode([
+                    'success' => false,
+                    'message' => "Invalid Captcha Code, Please try again"
+                ]);
+            }
             $data = [];
             DB::beginTransaction();
             $data['name'] = $request->name;

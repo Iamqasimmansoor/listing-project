@@ -40,11 +40,11 @@ class BusinessController extends Controller
                 $query->where('country_id', $getCountry->id);
 
                 if(!empty($type)){
-                    $seo_fields->meta_title = 'Find the best in class kidney stones '.$type.' in '.$country;
-                    $seo_fields->meta_description = 'Get the best medical help for the kidney in '.$country.'. Helping people find the right '.$type.' for kidney stone treatment in '.$country;
+                    $seo_fields->meta_title = 'Find the best in class kidney stones '.$type.' in '.ucwords(str_replace('-',' ',$country));
+                    $seo_fields->meta_description = 'Get the best medical help for the kidney in '.ucwords(str_replace('-',' ',$country)).'. Helping people find the right '.$type.' for kidney stone treatment in '.ucwords(str_replace('-',' ',$country));
                 }else{
-                    $seo_fields->meta_title = 'Find the best in class kidney stones treatment in '.$country;
-                    $seo_fields->meta_description = 'Get the best medical help for the kidney in '.$country.'. Helping people find the right kidney stone treatment in '.$country;
+                    $seo_fields->meta_title = 'Find the best in class kidney stones treatment in '.ucwords(str_replace('-',' ',$country));
+                    $seo_fields->meta_description = 'Get the best medical help for the kidney in '.ucwords(str_replace('-',' ',$country)).'. Helping people find the right kidney stone treatment in '.ucwords(str_replace('-',' ',$country));
                 }
 
                 
@@ -58,11 +58,11 @@ class BusinessController extends Controller
                     $query->where('state_id', $getState->id);
 
                     if(!empty($type)){
-                        $seo_fields->meta_title = 'Find the best in class kidney stones '.$type.' in '.$country.' and '.$state;
-                        $seo_fields->meta_description = 'Get the best medical help for the kidney in '.$country.' and '.$state.'. Helping people find the right '.$type.' for kidney stone treatment in '.$country.' and '.$state;
+                        $seo_fields->meta_title = 'Find the best in class kidney stones '.$type.' in '.ucwords(str_replace('-',' ',$state)).' , '.ucwords(str_replace('-',' ',$country));
+                        $seo_fields->meta_description = 'Get the best medical help for the kidney in '.ucwords(str_replace('-',' ',$state)).' , '.ucwords(str_replace('-',' ',$country)).'. Helping people find the right '.$type.' for kidney stone treatment in '.ucwords(str_replace('-',' ',$state)).' , '.ucwords(str_replace('-',' ',$country));
                     }else{
-                        $seo_fields->meta_title = 'Find the best in class kidney stones treatment in '.$country.' and '.$state;
-                        $seo_fields->meta_description = 'Get the best medical help for the kidney in '.$country.' and '.$state.'. Helping people find the right kidney stone treatment in '.$country.' and '.$state;
+                        $seo_fields->meta_title = 'Find the best in class kidney stones treatment in '.ucwords(str_replace('-',' ',$state)).' , '.ucwords(str_replace('-',' ',$country));
+                        $seo_fields->meta_description = 'Get the best medical help for the kidney in '.ucwords(str_replace('-',' ',$state)).' , '.ucwords(str_replace('-',' ',$country)).'. Helping people find the right kidney stone treatment in '.ucwords(str_replace('-',' ',$state)).' , '.ucwords(str_replace('-',' ',$country));
                     }
 
                     if ($city) {
@@ -75,11 +75,11 @@ class BusinessController extends Controller
                         $query->where('city_id', $getCity->id);
 
                         if(!empty($type)){
-                            $seo_fields->meta_title = 'Find the best in class kidney stones '.$type.' in '.$country.', '.$state.' and '.$city;
-                            $seo_fields->meta_description = 'Get the best medical help for the kidney in '.$country.', '.$state.' and '.$city.'. Helping people find the right '.$type.' for kidney stone treatment in '.$country.', '.$state.' and '.$city;
+                            $seo_fields->meta_title = 'Find the best in class kidney stones '.$type.' in '.ucwords(str_replace('-',' ',$city)).' , '.ucwords(str_replace('-',' ',$state)).' , '.ucwords(str_replace('-',' ',$country));
+                            $seo_fields->meta_description = 'Get the best medical help for the kidney in '.ucwords(str_replace('-',' ',$city)).' , '.ucwords(str_replace('-',' ',$state)).' , '.ucwords(str_replace('-',' ',$country)).'. Helping people find the right '.$type.' for kidney stone treatment in '.ucwords(str_replace('-',' ',$city)).' , '.ucwords(str_replace('-',' ',$state)).' , '.ucwords(str_replace('-',' ',$country));
                         }else{
-                            $seo_fields->meta_title = 'Find the best in class kidney stones treatment in '.$country.', '.$state.' and '.$city;
-                            $seo_fields->meta_description = 'Get the best medical help for the kidney in '.$country.', '.$state.' and '.$city.'. Helping people find the right kidney stone treatment in '.$country.', '.$state.' and '.$city;
+                            $seo_fields->meta_title = 'Find the best in class kidney stones treatment in '.ucwords(str_replace('-',' ',$city)).' , '.ucwords(str_replace('-',' ',$state)).' , '.ucwords(str_replace('-',' ',$country));
+                            $seo_fields->meta_description = 'Get the best medical help for the kidney in '.ucwords(str_replace('-',' ',$city)).' , '.ucwords(str_replace('-',' ',$state)).' , '.ucwords(str_replace('-',' ',$country)).'. Helping people find the right kidney stone treatment in '.ucwords(str_replace('-',' ',$city)).' , '.ucwords(str_replace('-',' ',$state)).' , '.ucwords(str_replace('-',' ',$country));
                         }
                     }
 

@@ -1,6 +1,6 @@
 @extends('web.layout.master')
 
-@section('title','Contact')
+@section('title', (!empty($seo_fields->meta_title) ? $seo_fields->meta_title : 'Kidney Stones Treatment - Contact'))
 
 @section('meta-tags')
     @if(!empty($seo_fields->meta_title))
@@ -116,6 +116,29 @@
                     <textarea name="message" id="message" cols="30" rows="6" placeholder="Enter your message" required></textarea>
                   </div>
                 </div>
+                <div class="col-md-12">
+                  <div class="form-group position-relative mb-4">
+                      @php
+                          $random = rand(1000,9999);
+                      @endphp
+                      <span style="-webkit-user-select: none;
+-khtml-user-select: none;
+-moz-user-select: none;
+-ms-user-select: none;
+-o-user-select: none;
+user-select: none;
+background: #fff;
+border: 1px solid #d1d1d1;
+padding-left: 10px;
+padding-right: 10px;
+padding-top: 3px;
+padding-bottom: 3px;
+" class="captha text-theme-dark">{{$random}}</span>
+                      <input type="hidden" name="captcha" value="{{$random}}">
+                      <input type="text" name="captcha_enter" class="form-control custom_input"
+                             placeholder="Input the code" required>
+                  </div>
+              </div>
                 <div class="col-md-12">
                   <div class="">
                     <button id="contactBtn" class="ud-btn btn-thm" type="submit">Send Message<i class="fal fa-arrow-right-long"></i></button>
