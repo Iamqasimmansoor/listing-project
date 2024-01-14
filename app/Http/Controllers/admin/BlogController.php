@@ -86,7 +86,7 @@ class BlogController extends Controller
             'content' => 'required',
             'image' => 'image|mimes:jpeg,png,jpg,webp',
             'status' => 'required',
-            'slug' => 'required|unique:blogs'
+            'slug' => 'required|unique:blogs,slug,'.$request->id
         ],[
             'image.mimes' => 'Only "jpeg / png / jpg / webp" photo is supported',
             'image.image' => 'Only "jpeg / png / jpg / webp" photo is supported'
