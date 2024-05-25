@@ -174,6 +174,8 @@ Route::get('/terms-conditions',[WebRequestController::class, 'terms_conditions']
 Route::get('/contact',[WebRequestController::class, 'contact'])->name('web.contact');
 Route::post('/send-message',[WebRequestController::class, 'send_message'])->name('web.send_message');
 
+Route::get('/sitemap.xml',[WebRequestController::class, 'sitemap'])->name('web.sitemap');
+
 
 Auth::routes();
 

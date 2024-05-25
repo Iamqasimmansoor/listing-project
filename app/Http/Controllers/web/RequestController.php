@@ -8,6 +8,7 @@ use App\Models\Country;
 use App\Models\State;
 use App\Models\City;
 use App\Models\Listing;
+use App\Models\Blog;
 use Illuminate\Support\Facades\DB;
 use App\Service\FileHandler;
 use App\Models\Approve_listing_request;
@@ -352,5 +353,36 @@ class RequestController extends Controller
     public function terms_conditions(){
         $seo_fields = Seo_field::where('page_title', 'terms-conditions')->first();
         return view('web.terms_conditions', compact('seo_fields'));
+    }
+
+    public function sitemap(){
+        $url = [];
+        array_push($url, route('web.list_business'));
+
+        $listings = Listing::where('status', 1)->get();
+        if(!empty($listings)){
+            foreach ($listings as $value) {
+                array_push($url, route('web.business_detail',[$value->type, $value->slug]));
+            }
+        }
+
+        array_push($url, route('web.add_business_request'));
+        array_push($url, route('web.del_business_request'));
+        array_push($url, route('web.edit_business_request'));
+        array_push($url, route('web.faq'));
+        array_push($url, route('web.about'));
+        array_push($url, route('web.privacy_policy'));
+        array_push($url, route('web.terms_conditions'));
+        array_push($url, route('web.contact'));
+        array_push($url, route('web.blogs'));
+
+        $blogs = Blog::where('status', 1)->get();
+        if(!empty($blogs)){
+            foreach ($blogs as $blog) {
+                array_push($url, route('web.blog_info',$blog->slug));
+            }
+        }
+
+        return response()->view('web.sitemap', compact('url'))->header('Content-Type', 'application/xml');
     }
 }
