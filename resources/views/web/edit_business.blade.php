@@ -93,6 +93,11 @@
                                             <option value="address">Address</option>
                                             <option value="bio">Bio</option>
                                             <option value="website">Website</option>
+                                            <option value="facebook">Facebook</option>
+                                            <option value="instagram">Instagram</option>
+                                            <option value="twitter">Twitter</option>
+                                            <option value="linkedIn">LinkedIn</option>
+                                            <option value="maps_location_link">Maps location link</option>
                                             <option value="type">Type</option>
                                             <option value="description">Description</option>
                                         </select>
@@ -138,6 +143,11 @@
                                         <option value="address">Address</option>
                                         <option value="bio">Bio</option>
                                         <option value="website">Website</option>
+                                        <option value="facebook">Facebook</option>
+                                        <option value="instagram">Instagram</option>
+                                        <option value="twitter">Twitter</option>
+                                        <option value="linkedIn">LinkedIn</option>
+                                        <option value="maps_location_link">Maps location link</option>
                                         <option value="type">Type</option>
                                         <option value="description">Description</option>
                                     </select>

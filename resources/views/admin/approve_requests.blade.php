@@ -188,12 +188,28 @@
                                     <td colspan="5" id="address"></td>
                                 </tr>
                                 <tr>
-                                    <th>Bio</th>
-                                    <td colspan="5" id="bio"></td>
+                                    <th>Website</th>
+                                    <td colspan="5" id="website"></td>
                                 </tr>
                                 <tr>
-                                    <th>Website</th>
-                                    <td colspan="5"><a href="javascript:void(0)" id="website" class="text-decoration-underline"></a></td>
+                                    <th>Facebook URL</th>
+                                    <td id="facebook" colspan="5"></td>
+                                </tr>
+                                <tr>
+                                    <th>Instagram URL</th>
+                                    <td id="instagram" colspan="5"></td>
+                                </tr>
+                                <tr>
+                                    <th>Twitter URL</th>
+                                    <td id="twitter" colspan="5"></td>
+                                </tr>
+                                <tr>
+                                    <th>LinkedIn URL</th>
+                                    <td id="linkedIn" colspan="5"></td>
+                                </tr>
+                                <tr>
+                                    <th>Bio</th>
+                                    <td colspan="5" id="bio"></td>
                                 </tr>
                                 <tr>
                                     <th>Description</th>
@@ -248,6 +264,37 @@
                         $('#address').text(res.data.address);
                         $('#bio').text(res.data.bio);
                         $('#website').text(res.data.website);
+
+                        if(res.data.website == 'N/A'){
+                            $('#website').text(res.data.website);
+                        }else{
+                            $('#website').html(`<a href="${res.data.website}" target="_blank" class="text-decoration-underline">${res.data.website}</a>`);
+                        }
+
+                        if(res.data.facebook == 'N/A'){
+                            $('#facebook').text(res.data.facebook);
+                        }else{
+                            $('#facebook').html(`<a href="${res.data.facebook}" target="_blank" class="text-decoration-underline facebook-link">${res.data.facebook}</a>`);
+                        }
+
+                        if(res.data.instagram == 'N/A'){
+                            $('#instagram').text(res.data.instagram);
+                        }else{
+                            $('#instagram').html(`<a href="${res.data.instagram}" target="_blank" class="text-decoration-underline instagram-link">${res.data.instagram}</a>`);
+                        }
+
+                        if(res.data.twitter == 'N/A'){
+                            $('#twitter').text(res.data.twitter);
+                        }else{
+                            $('#twitter').html(`<a href="${res.data.twitter}" target="_blank" class="text-decoration-underline twitter-link">${res.data.twitter}</a>`);
+                        }
+
+                        if(res.data.linkedIn == 'N/A'){
+                            $('#linkedIn').text(res.data.linkedIn);
+                        }else{
+                            $('#linkedIn').html(`<a href="${res.data.linkedIn}" target="_blank" class="text-decoration-underline linkedIn-link">${res.data.linkedIn}</a>`);
+                        }
+
                         $('#description').html(res.data.description);
                         setTimeout(() => {
                             $('.loading-bar').css('transition', 'none');

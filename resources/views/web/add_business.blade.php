@@ -106,6 +106,30 @@
                             </select>
                         </div>
                     </div>
+                    <div class="col-lg-6 col-12">
+                        <div class="mb25">
+                            <label class="form-label fw500 dark-color">Facebook</label>
+                            <input type="text" class="form-control" name="facebook" placeholder="Enter facebook url">
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-12">
+                        <div class="mb25">
+                            <label class="form-label fw500 dark-color">Instagram</label>
+                            <input type="text" class="form-control" name="instagram" placeholder="Enter instagram url">
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-12">
+                        <div class="mb25">
+                            <label class="form-label fw500 dark-color">Twitter</label>
+                            <input type="text" class="form-control" name="twitter" placeholder="Enter twitter url">
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-12">
+                        <div class="mb25">
+                            <label class="form-label fw500 dark-color">LinkedIn</label>
+                            <input type="text" class="form-control" name="linkedIn" placeholder="Enter linkedIn url">
+                        </div>
+                    </div>
                     <div class="col-lg-4 col-12">
                         <div class="mb25">
                             <label class="form-label fw500 dark-color">Country <span class="text-danger">*</span></label>
@@ -131,6 +155,12 @@
                             <select id="city" name="city_id" class="form-control" required>
                                 <option value="">Select City</option>
                             </select>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="mb25">
+                            <label class="form-label fw500 dark-color">Maps location link</label>
+                            <input type="text" class="form-control" name="maps_location_link" placeholder="Enter maps location link">
                         </div>
                     </div>
                     <div class="col-12">

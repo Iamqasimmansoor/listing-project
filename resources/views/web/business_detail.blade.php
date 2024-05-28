@@ -24,6 +24,9 @@ Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.',
     <meta name="description" content="{{$listing->fullname}} is one the best kidney treatment hospitals in {{ $listing->get_city->name.', '.$listing->get_state->name.', '.$listing->get_country->name }}. {!! $listing->total_experience !!} years of experience in nephrology, world class staff and amenities.">
     <meta name="keywords" content="kidney stone treatment hospital, kidney stone hospital, urology hospital, nephrology hospital, kidney treatment hospital">
   @endif
+  @if(!empty($listing->google_schema) && $listing->google_schema != 'NA' && $listing->google_schema != 'N/A')
+    {!! $listing->google_schema !!}
+  @endif
 @endsection
 
 @section('custom-style')
@@ -110,8 +113,45 @@ Dr {{$listing->fullname}} - Urology Specialist in {{ $listing->get_city->name.',
                             <span class="fw-bold">Address : </span> <span>{{ $listing->address }}</span>
                           </div>
                         </li>
+                        @if((!empty($listing->facebook)) && ($listing->facebook != 'NA') && ($listing->facebook != 'N/A'))
+                        <li class="mb15">
+                          <i class="fab fa-facebook facebook-link fs-18 mt-1"></i>
+                          <div class="detail-list-info-text">
+                            <span class="fw-bold">Facebook : </span> <a href="{{ $listing->facebook }}" class="text-decoration-underline">{{ Str::limit($listing->facebook, 20) }}</a>
+                          </div>
+                        </li>
+                        @endif
+                        @if((!empty($listing->instagram)) && ($listing->instagram != 'NA') && ($listing->instagram != 'N/A'))
+                        <li class="mb15">
+                          <i class="fab fa-instagram instagram-link fs-18 mt-1"></i>
+                          <div class="detail-list-info-text">
+                            <span class="fw-bold">Instagram : </span> <a href="{{ $listing->instagram }}" class="text-decoration-underline">{{ Str::limit($listing->instagram, 20) }}</a>
+                          </div>
+                        </li>
+                        @endif
+                        @if((!empty($listing->twitter)) && ($listing->twitter != 'NA') && ($listing->twitter != 'N/A'))
+                        <li class="mb15">
+                          <i class="fab fa-twitter twitter-link fs-18 mt-1"></i>
+                          <div class="detail-list-info-text">
+                            <span class="fw-bold">Twitter : </span> <a href="{{ $listing->twitter }}" class="text-decoration-underline">{{ Str::limit($listing->twitter, 20) }}</a>
+                          </div>
+                        </li>
+                        @endif
+                        @if((!empty($listing->linkedIn)) && ($listing->linkedIn != 'NA') && ($listing->linkedIn != 'N/A'))
+                        <li class="mb15">
+                          <i class="fab fa-linkedin linkedIn-link fs-18 mt-1"></i>
+                          <div class="detail-list-info-text">
+                            <span class="fw-bold">LinkedIn : </span> <a href="{{ $listing->linkedIn }}" class="text-decoration-underline">{{ Str::limit($listing->linkedIn, 20) }}</a>
+                          </div>
+                        </li>
+                        @endif
                       </ul>
                     </div>
+                    @if(!empty($listing->maps_location_link) && ($listing->maps_location_link != 'N/A') && ($listing->maps_location_link != 'NA'))
+                    <div class="mb-3">
+                      <iframe src="{{ $listing->maps_location_link }}" style="width: 100%;" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                    @endif
                     <div class="d-grid">
                       @if((!empty($listing->email)) && ($listing->email != 'NA') && ($listing->email != 'N/A'))
                       <a href="javascript:void(0)" data-btn-type="email" data-value="{{ $listing->email }}" data-click="false" class="ud-btn btn-thm mb-3 {{ (!empty($listing->email)) ? 'action-buttons' : '' }}"><i class="fal fa-envelope me-2"></i><span class="action-btn-text">{{ (!empty($listing->email)) ? 'Show email' : 'N/A' }}</span></a>

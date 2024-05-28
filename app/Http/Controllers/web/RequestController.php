@@ -43,6 +43,10 @@ class RequestController extends Controller
             'city_id' => 'required',
             'description' => 'required',
             'website' => 'nullable|url',
+            'facebook' => 'nullable|url',
+            'instagram' => 'nullable|url',
+            'twitter' => 'nullable|url',
+            'linkedIn' => 'nullable|url',
             'photo' => 'required|image|mimes:jpeg,png,jpg,webp',
         ],[
             'country_id.required' => 'Please select the country',
@@ -112,6 +116,36 @@ class RequestController extends Controller
             }else{
                 $fullname = str_replace(' ','',$request->firstname).' '.str_replace(' ','',$request->lastname);
             }
+
+            if($request->has('facebook') && !empty($request->facebook)){
+                $facebook_url = $request->facebook;
+            }else{
+                $facebook_url = null;
+            }
+
+            if($request->has('instagram') && !empty($request->instagram)){
+                $instagram_url = $request->instagram;
+            }else{
+                $instagram_url = null;
+            }
+
+            if($request->has('twitter') && !empty($request->twitter)){
+                $twitter_url = $request->twitter;
+            }else{
+                $twitter_url = null;
+            }
+
+            if($request->has('linkedIn') && !empty($request->linkedIn)){
+                $linkedIn_url = $request->linkedIn;
+            }else{
+                $linkedIn_url = null;
+            }
+
+            if($request->has('maps_location_link') && !empty($request->maps_location_link)){
+                $maps_location_link = $request->maps_location_link;
+            }else{
+                $maps_location_link = null;
+            }
             
             $save_approve_listing = Approve_listing_request::create([
                 'firstname' => $request->firstname,
@@ -130,7 +164,12 @@ class RequestController extends Controller
                 'city_id' => $request->city_id,
                 'description' => $request->description,
                 'photo' => $photo_path,
-                'website' => $request->website
+                'website' => $request->website,
+                'facebook' => $facebook_url,
+                'instagram' => $instagram_url,
+                'twitter' => $twitter_url,
+                'linkedIn' => $linkedIn_url,
+                'maps_location_link' => $maps_location_link
             ]);
             DB::commit();
             return json_encode([

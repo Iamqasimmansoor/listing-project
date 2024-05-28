@@ -38,6 +38,10 @@ class ListingController extends Controller
             'city_id' => 'required',
             'description' => 'required',
             'website' => 'nullable|url',
+            'facebook' => 'nullable|url',
+            'instagram' => 'nullable|url',
+            'twitter' => 'nullable|url',
+            'linkedIn' => 'nullable|url',
             'photo' => 'required|image|mimes:jpeg,png,jpg,webp',
         ],[
             'country_id.required' => 'Please select the country',
@@ -64,6 +68,42 @@ class ListingController extends Controller
             }else{
                 $fullname = $request->firstname;
             }
+
+            if($request->has('facebook') && !empty($request->facebook)){
+                $facebook_url = $request->facebook;
+            }else{
+                $facebook_url = null;
+            }
+
+            if($request->has('instagram') && !empty($request->instagram)){
+                $instagram_url = $request->instagram;
+            }else{
+                $instagram_url = null;
+            }
+
+            if($request->has('twitter') && !empty($request->twitter)){
+                $twitter_url = $request->twitter;
+            }else{
+                $twitter_url = null;
+            }
+
+            if($request->has('linkedIn') && !empty($request->linkedIn)){
+                $linkedIn_url = $request->linkedIn;
+            }else{
+                $linkedIn_url = null;
+            }
+
+            if($request->has('maps_location_link') && !empty($request->maps_location_link)){
+                $maps_location_link = $request->maps_location_link;
+            }else{
+                $maps_location_link = null;
+            }
+
+            if($request->has('google_schema') && !empty($request->google_schema)){
+                $google_schema = $request->google_schema;
+            }else{
+                $google_schema = null;
+            }
             
             $save_listing = Listing::create([
                 'firstname' => $request->firstname,
@@ -82,7 +122,13 @@ class ListingController extends Controller
                 'city_id' => $request->city_id,
                 'description' => $request->description,
                 'photo' => $photo_path,
-                'website' => $request->website
+                'website' => $request->website,
+                'facebook' => $facebook_url,
+                'instagram' => $instagram_url,
+                'twitter' => $twitter_url,
+                'linkedIn' => $linkedIn_url,
+                'maps_location_link' => $maps_location_link,
+                'google_schema' => $google_schema
             ]);
             DB::commit();
             return json_encode([
@@ -123,6 +169,18 @@ class ListingController extends Controller
         if(empty($data->middlename)){
             $data->middlename = 'N/A';
         }
+        if(empty($data->facebook)){
+            $data->facebook = 'N/A';
+        }
+        if(empty($data->instagram)){
+            $data->instagram = 'N/A';
+        }
+        if(empty($data->twitter)){
+            $data->twitter = 'N/A';
+        }
+        if(empty($data->linkedIn)){
+            $data->linkedIn = 'N/A';
+        }
         return json_encode([
             'success' => true,
             'data' => $data
@@ -156,6 +214,10 @@ class ListingController extends Controller
             'city_id' => 'required',
             'description' => 'required',
             'website' => 'nullable|url',
+            'facebook' => 'nullable|url',
+            'instagram' => 'nullable|url',
+            'twitter' => 'nullable|url',
+            'linkedIn' => 'nullable|url',
             'photo' => 'image|mimes:jpeg,png,jpg,webp',
             'status' => 'required'
         ],[
@@ -193,6 +255,43 @@ class ListingController extends Controller
             }else{
                 $fullname = $request->firstname;
             }
+
+            if($request->has('facebook') && !empty($request->facebook)){
+                $facebook_url = $request->facebook;
+            }else{
+                $facebook_url = null;
+            }
+
+            if($request->has('instagram') && !empty($request->instagram)){
+                $instagram_url = $request->instagram;
+            }else{
+                $instagram_url = null;
+            }
+
+            if($request->has('twitter') && !empty($request->twitter)){
+                $twitter_url = $request->twitter;
+            }else{
+                $twitter_url = null;
+            }
+
+            if($request->has('linkedIn') && !empty($request->linkedIn)){
+                $linkedIn_url = $request->linkedIn;
+            }else{
+                $linkedIn_url = null;
+            }
+
+            if($request->has('maps_location_link') && !empty($request->maps_location_link)){
+                $maps_location_link = $request->maps_location_link;
+            }else{
+                $maps_location_link = null;
+            }
+
+            if($request->has('google_schema') && !empty($request->google_schema)){
+                $google_schema = $request->google_schema;
+            }else{
+                $google_schema = null;
+            }
+
             $save_listing = Listing::where('id', $request->id)->update([
                 'firstname' => $request->firstname,
                 'middlename' => $request->middlename,
@@ -211,7 +310,13 @@ class ListingController extends Controller
                 'description' => $request->description,
                 'photo' => $request->photo,
                 'website' => $request->website,
-                'status' => $request->status
+                'status' => $request->status,
+                'facebook' => $facebook_url,
+                'instagram' => $instagram_url,
+                'twitter' => $twitter_url,
+                'linkedIn' => $linkedIn_url,
+                'maps_location_link' => $maps_location_link,
+                'google_schema' => $google_schema
             ]);
             DB::commit();
             return json_encode([
@@ -294,6 +399,10 @@ class ListingController extends Controller
                     'city' => 'required',
                     'description' => 'required',
                     'website' => 'nullable|url',
+                    'facebook' => 'url',
+                    'instagram' => 'url',
+                    'twitter' => 'url',
+                    'linkedIn' => 'url',
                     'photo' => 'required'
                 ]);
                 if ($validator->fails()) {
@@ -324,6 +433,42 @@ class ListingController extends Controller
                 $stateName =  $row['state'];
                 $cityName =  $row['city'];
                 $photo =  $row['photo'];
+
+                if(isset($row['facebook']) && !empty($row['facebook'])){
+                    $facebook_url = $row['facebook'];
+                }else{
+                    $facebook_url = null;
+                }
+    
+                if(isset($row['instagram']) && !empty($row['instagram'])){
+                    $instagram_url = $request->instagram;
+                }else{
+                    $instagram_url = null;
+                }
+    
+                if(isset($row['twitter']) && !empty($row['twitter'])){
+                    $twitter_url = $request->twitter;
+                }else{
+                    $twitter_url = null;
+                }
+    
+                if(isset($row['linkedIn']) && !empty($row['linkedIn'])){
+                    $linkedIn_url = $request->linkedIn;
+                }else{
+                    $linkedIn_url = null;
+                }
+    
+                if(isset($row['maps_location_link']) && !empty($row['maps_location_link'])){
+                    $maps_location_link = $request->maps_location_link;
+                }else{
+                    $maps_location_link = null;
+                }
+    
+                if(isset($row['google_schema']) && !empty($row['google_schema'])){
+                    $google_schema = $request->google_schema;
+                }else{
+                    $google_schema = null;
+                }
                 
                 // Searching values and assigning to variables
                 $country = Country::where('name', $countryName)->first();
@@ -355,7 +500,13 @@ class ListingController extends Controller
                     'country_id' => $country->id,
                     'state_id' => $state->id,
                     'city_id' => $city->id,
-                    'photo' => $photo
+                    'photo' => $photo,
+                    'facebook' => $facebook_url,
+                    'instagram' => $instagram_url,
+                    'twitter' => $twitter_url,
+                    'linkedIn' => $linkedIn_url,
+                    'maps_location_link' => $maps_location_link,
+                    'google_schema' => $google_schema
                 ]);
             }
             DB::commit();

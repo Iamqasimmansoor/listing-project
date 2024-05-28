@@ -147,6 +147,42 @@
                                 </select>
                             </div>
                         </div>
+                        <div class="col-lg-6 col-md-6 col-12">
+                            <div class="form-group mb-3">
+                                <label for="facebook">Facebook</label>
+                                <input type="text" id="facebook" class="form-control" name="facebook" placeholder="Enter facebook URL">
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-12">
+                            <div class="form-group mb-3">
+                                <label for="instagram">Instagram</label>
+                                <input type="text" id="instagram" class="form-control" name="instagram" placeholder="Enter instagram URL">
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-12">
+                            <div class="form-group mb-3">
+                                <label for="twitter">Twitter</label>
+                                <input type="text" id="twitter" class="form-control" name="twitter" placeholder="Enter twitter URL">
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-12">
+                            <div class="form-group mb-3">
+                                <label for="linkedIn">LinkedIn</label>
+                                <input type="text" id="linkedIn" class="form-control" name="linkedIn" placeholder="Enter linkedIn URL">
+                            </div>
+                        </div>
+                        <div class="col-lg-12 col-md-12 col-12">
+                            <div class="form-group mb-3">
+                                <label for="maps_location_link">Maps Location Link</label>
+                                <input type="text" id="maps_location_link" class="form-control" name="maps_location_link" placeholder="Enter maps location link">
+                            </div>
+                        </div>
+                        <div class="col-lg-12 col-md-12 col-12">
+                            <div class="form-group mb-3">
+                                <label for="google_schema">Google Schema</label>
+                                <textarea name="google_schema" id="google_schema" class="form-control" rows="4" placeholder="HTML/XML/JSON"></textarea>
+                            </div>
+                        </div>
                         <div class="col-lg-12 col-md-6 col-12">
                             <div class="form-group mb-3">
                                 <label for="description">Description <span class="text-danger">*</span></label>

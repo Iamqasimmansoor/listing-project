@@ -49,7 +49,7 @@
                                         <tbody>
                                             @foreach ($edit_data as $key => $value)
                                             <tr>
-                                                <th>{{ ucwords($key) }}</th>
+                                                <th>{{ str_replace('_',' ',ucwords($key)) }}</th>
                                                 <td>
                                                     @if($key == 'photo')
                                                     <a href="{{ $value }}">{{ $value }}</a>
@@ -198,6 +198,42 @@
                                     <option value="">California</option>
                                     <option value="{{ $listing->city_id }}" selected>{{ $listing->get_city->name }}</option>
                                 </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-12">
+                            <div class="form-group mb-3">
+                                <label for="facebook">Facebook</label>
+                                <input type="text" id="facebook" class="form-control" name="facebook" value="{{ $listing->facebook }}" placeholder="Enter facebook URL">
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-12">
+                            <div class="form-group mb-3">
+                                <label for="instagram">Instagram</label>
+                                <input type="text" id="instagram" class="form-control" name="instagram" value="{{ $listing->instagram }}" placeholder="Enter instagram URL">
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-12">
+                            <div class="form-group mb-3">
+                                <label for="twitter">Twitter</label>
+                                <input type="text" id="twitter" class="form-control" name="twitter" value="{{ $listing->twitter }}" placeholder="Enter twitter URL">
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-12">
+                            <div class="form-group mb-3">
+                                <label for="linkedIn">LinkedIn</label>
+                                <input type="text" id="linkedIn" class="form-control" name="linkedIn" value="{{ $listing->linkedIn }}" placeholder="Enter linkedIn URL">
+                            </div>
+                        </div>
+                        <div class="col-lg-12 col-md-12 col-12">
+                            <div class="form-group mb-3">
+                                <label for="maps_location_link">Maps Location Link</label>
+                                <input type="text" id="maps_location_link" class="form-control" name="maps_location_link" value="{{ $listing->maps_location_link }}" placeholder="Enter maps location link">
+                            </div>
+                        </div>
+                        <div class="col-lg-12 col-md-12 col-12">
+                            <div class="form-group mb-3">
+                                <label for="google_schema">Google Schema</label>
+                                <textarea name="google_schema" id="google_schema" class="form-control" rows="4" placeholder="HTML/XML/JSON">{{ $listing->google_schema }}</textarea>
                             </div>
                         </div>
                         <div class="col-lg-12 col-md-6 col-12">

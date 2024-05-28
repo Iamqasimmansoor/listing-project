@@ -106,7 +106,12 @@ class RequestController extends Controller
                 'city_id' => $approve_listing->city_id,
                 'description' => $approve_listing->description,
                 'photo' => $approve_listing->photo,
-                'website' => $approve_listing->website
+                'website' => $approve_listing->website,
+                'facebook' => $approve_listing->facebook,
+                'instagram' => $approve_listing->instagram,
+                'twitter' => $approve_listing->twitter,
+                'linkedIn' => $approve_listing->linkedIn,
+                'maps_location_link' => $approve_listing->maps_location_link,
             ]);
             $set_status = Approve_listing_request::where('id', $request->listing_id)->update([
                 'status' => true
