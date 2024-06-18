@@ -10,4 +10,22 @@ class Queue_listing extends Model
     use HasFactory;
 
     protected $guarded = [];
+
+    public function getPhotoNameAttribute()
+    {
+        $fullPath = $this->attributes['photo'];
+        return basename($fullPath);
+    }
+
+    public function get_country(){
+        return $this->hasOne(Country::class, 'id', 'country_id');
+    }
+
+    public function get_state(){
+        return $this->hasOne(State::class, 'id', 'state_id');
+    }
+
+    public function get_city(){
+        return $this->hasOne(City::class, 'id', 'city_id');
+    }
 }

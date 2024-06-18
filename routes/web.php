@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\admin\AuthenticationController;
 use App\Http\Controllers\admin\ListingController as AdminListingController;
+use App\Http\Controllers\admin\SceduleListingController;
 use App\Http\Controllers\admin\BlogController as AdminBlogController;
 use App\Http\Controllers\admin\RequestController as AdminRequestController;
 use App\Http\Controllers\admin\SeoController;
@@ -71,6 +72,20 @@ Route::prefix('admin')->group(function(){
 
         Route::post('/delete-listing-action',[AdminListingController::class, 'delete_listing_action'])->name('admin.delete_listing_action');
 
+        // Admin schedule lisiting routes
+        Route::get('/schedule-listings',[SceduleListingController::class, 'listings'])->name('admin.schedule.listings');
+        Route::post('/schedule-single-listing-view',[SceduleListingController::class, 'single_listing_view'])->name('admin.schedule.single_listing_view');
+
+        Route::get('/add-schedule-listing',[SceduleListingController::class, 'create_listing_view'])->name('admin.schedule.add_listing');
+        Route::post('/add-schedule-listing-action',[SceduleListingController::class, 'create_listing_action'])->name('admin.schedule.add_listing_action');
+
+        Route::get('/edit-schedule-listing/{id}/{request_id?}',[SceduleListingController::class, 'edit_listing_view'])->name('admin.schedule.edit_listing');
+        Route::post('/edit-schedule-listing-action',[SceduleListingController::class, 'edit_listing_action'])->name('admin.schedule.edit_listing_action');
+
+        Route::post('/delete-schedule-listing-action',[SceduleListingController::class, 'delete_listing_action'])->name('admin.schedule.delete_listing_action');
+
+        Route::post('/change-exec-record-settings',[SceduleListingController::class, 'change_settings'])->name('admin.schedule.change_settings');
+
         // Admin blog routes
         Route::get('/blogs',[AdminBlogController::class, 'blogs'])->name('admin.blogs');
         Route::post('/single-blog-view',[AdminBlogController::class, 'single_blog_view'])->name('admin.single_blog_view');
@@ -115,6 +130,8 @@ Route::prefix('admin')->group(function(){
 
         // Import Listings
         Route::post('/import-listing',[AdminListingController::class, 'import_listing'])->name('admin.import_listing');
+
+        Route::post('/import-schedule-listing',[SceduleListingController::class, 'import_listing'])->name('admin.schedule.import_listing');
 
         // Messages
         Route::get('/messages', [AdminRequestController::class, 'messages'])->name('admin.messages');

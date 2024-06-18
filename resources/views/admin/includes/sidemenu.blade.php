@@ -23,6 +23,13 @@
                 </li>
 
                 <li>
+                    <a href="{{ route('admin.schedule.listings') }}" class="waves-effect">
+                        <i class="bx bx-add-to-queue"></i>
+                        <span key="t-chat">Schedule Listings</span>
+                    </a>
+                </li>
+
+                <li>
                     <a href="javascript: void(0)" class="has-arrow waves-effect">
                         <i class="bx bxs-user-detail"></i>
                         <span key="t-dashboards">Requests</span>
