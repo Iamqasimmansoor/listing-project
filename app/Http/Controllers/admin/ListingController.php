@@ -8,6 +8,7 @@ use App\Models\Country;
 use App\Models\State;
 use App\Models\City;
 use App\Models\Listing;
+use App\Models\Delete_listing_request;
 use Illuminate\Support\Facades\DB;
 use App\Service\FileHandler;
 use App\Models\Edit_listing_request;
@@ -337,12 +338,28 @@ class ListingController extends Controller
         if(!$listing){
             abort(404);
         }
+        $check_edit_listing = Edit_listing_request::where('listing_slug',$listing->slug)->get();
+        $check_del_listing = Delete_listing_request::where('listing_slug',$listing->slug)->get();
         try {
             if (Storage::disk('public')->exists('listings/' . $listing->photo_name)) {
                 Storage::disk('public')->delete('listings/' . $listing->photo_name);
             }
             $del_listing = $listing->delete();
             if($del_listing){
+                if(!empty($check_edit_listing) && $check_edit_listing->count() > 0){
+                    foreach ($check_edit_listing as $value) {
+                        $value->update([
+                            'is_deleted' => 1
+                        ]);
+                    }
+                }
+                if(!empty($check_del_listing) && $check_del_listing->count() > 0){
+                    foreach ($check_del_listing as $v) {
+                        $v->update([
+                            'status' => 1
+                        ]);
+                    }
+                }
                 return json_encode([
                     'success' => true,
                     'message' => 'Listing deleted successfully'

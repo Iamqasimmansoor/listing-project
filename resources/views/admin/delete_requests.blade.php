@@ -67,6 +67,8 @@
                                     <td>
                                         @if($request->status == 1)
                                             <span class="badge badge-pill badge-soft-success font-size-11">Approved</span>
+                                        @elseif(empty($request->get_listing))
+                                            <span class="badge badge-pill badge-soft-info font-size-11">Deleted</span>
                                         @else
                                             <span class="badge badge-pill badge-soft-danger font-size-11">Pending</span>
                                         @endif
@@ -76,8 +78,10 @@
                                             <a href="javascript:void(0)" data-id="{{ $request->id }}" class="text-success view-listing-btn"><i
                                                     class="mdi mdi-eye font-size-20"></i></a>
                                             @if($request->status == 0)
-                                            <a href="{{ route('admin.delete_request_listing_request',[$request->get_listing->id,$request->id]) }}" title="Perform Delete Request" class="text-primary"><i
-                                                        class="mdi mdi-cog font-size-20"></i></a>
+                                                @if(!empty($request->get_listing))
+                                                <a href="{{ route('admin.delete_request_listing_request',[$request->get_listing->id,$request->id]) }}" title="Perform Delete Request" class="text-primary"><i
+                                                            class="mdi mdi-cog font-size-20"></i></a>
+                                                @endif
                                             @endif
                                             <a href="javascript:void(0)" class="text-danger deleteListingBtn" data-id="{{ $request->id }}"><i
                                                     class="mdi mdi-delete font-size-20"></i></a>

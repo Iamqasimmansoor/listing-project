@@ -14,6 +14,19 @@
 @endsection
 
 @section('content')
+    @php
+        $scedule_listings_upload_time = 'N/A';
+        if($listings->count() > 0){
+            $scedule_listings_chunks = $listings->count() / 10;
+            $current_date_time = \Carbon\Carbon::now();
+            if($scedule_listings_chunks > 1){
+                $scedule_listings_chunks = floor($scedule_listings_chunks);
+                $scedule_listings_upload_time = $current_date_time->addDays($scedule_listings_chunks);
+            }else{
+                $scedule_listings_upload_time = $current_date_time;
+            }
+        }
+    @endphp
     <!-- start page title -->
     <div class="row">
         <div class="col-12">
@@ -36,7 +49,10 @@
                 <div class="card-body">
 
                     <div class="d-flex align-items-center justify-content-between mb-3">
-                        <h4 class="card-title">Schedule Listings</h4>
+                        <div>
+                            <h4 class="card-title">Schedule Listings</h4>
+                            <p class="mb-0">Listings will be live till : <strong>{{ ($scedule_listings_upload_time != 'N/A') ? $scedule_listings_upload_time->format('d M, Y').' - 11:59 PM' : $scedule_listings_upload_time }}</strong></p>
+                        </div>
                         <div class="d-flex align-items-center gap-2">
                             <a href="{{ route('admin.schedule.add_listing') }}"
                                 class="btn btn-primary btn-rounded waves-effect waves-light mb-2"><i

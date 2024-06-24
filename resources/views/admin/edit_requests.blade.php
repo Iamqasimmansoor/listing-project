@@ -68,6 +68,8 @@
                                         @if($request->is_deleted == 0)
                                             @if($request->status == 1)
                                                 <span class="badge badge-pill badge-soft-success font-size-11">Approved</span>
+                                            @elseif(empty($request->get_listing))
+                                                <span class="badge badge-pill badge-soft-secondary font-size-11">Deleted</span>
                                             @else
                                                 <span class="badge badge-pill badge-soft-danger font-size-11">Pending</span>
                                             @endif
@@ -81,8 +83,10 @@
                                                     class="mdi mdi-eye font-size-20"></i></a>
                                             @if($request->is_deleted == 0)        
                                                 @if($request->status == 0)
-                                                <a href="{{ route('admin.edit_listing',[$request->get_listing->id,$request->id]) }}" target="_blank" title="Perform Edit Request" class="text-primary"><i
-                                                            class="mdi mdi-cog font-size-20"></i></a>
+                                                    @if(!empty($request->get_listing))
+                                                    <a href="{{ route('admin.edit_listing',[$request->get_listing->id,$request->id]) }}" target="_blank" title="Perform Edit Request" class="text-primary"><i
+                                                                class="mdi mdi-cog font-size-20"></i></a>
+                                                    @endif
                                                 @endif
                                             @endif
                                             <a href="javascript:void(0)" class="text-danger deleteListingBtn" data-id="{{ $request->id }}"><i

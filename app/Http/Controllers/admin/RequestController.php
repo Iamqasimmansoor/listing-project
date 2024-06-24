@@ -219,7 +219,8 @@ class RequestController extends Controller
 
     public function delete_request_listing_request_action(Request $request){
         $listing = Listing::where('id', $request->listing_id)->first();
-        $check_edit_listing = Edit_listing_request::where('listing_slug',$listing->slug)->first();
+        $check_edit_listing = Edit_listing_request::where('listing_slug',$listing->slug)->get();
+        $check_del_listing = Delete_listing_request::where('listing_slug',$listing->slug)->where('id','!=',$request->request_id)->get();
         if(!$listing){
             abort(404);
         }
@@ -232,10 +233,19 @@ class RequestController extends Controller
                 $approve_request = Delete_listing_request::where('id', $request->request_id)->update([
                     'status' => 1
                 ]);
-                if($check_edit_listing){
-                    Edit_listing_request::where('listing_slug',$listing->slug)->update([
-                        'is_deleted' => 1
-                    ]);
+                if(!empty($check_edit_listing) && $check_edit_listing->count() > 0){
+                    foreach ($check_edit_listing as $value) {
+                        $value->update([
+                            'is_deleted' => 1
+                        ]);
+                    }
+                }
+                if(!empty($check_del_listing) && $check_del_listing->count() > 0){
+                    foreach ($check_del_listing as $v) {
+                        $v->update([
+                            'status' => 1
+                        ]);
+                    }
                 }
                 return json_encode([
                     'success' => true,
