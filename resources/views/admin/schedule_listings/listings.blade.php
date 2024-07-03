@@ -16,8 +16,12 @@
 @section('content')
     @php
         $scedule_listings_upload_time = 'N/A';
+        $execute_records = 10;
+        if(!empty($execute_queue_records)){
+            $execute_records = (integer)$execute_queue_records->value;
+        }
         if($listings->count() > 0){
-            $scedule_listings_chunks = $listings->count() / 10;
+            $scedule_listings_chunks = $listings->count() / $execute_records;
             $current_date_time = \Carbon\Carbon::now();
             if($scedule_listings_chunks > 1){
                 $scedule_listings_chunks = floor($scedule_listings_chunks);
