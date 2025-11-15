@@ -75,7 +75,6 @@
                             <tr>
                                 <th>#</th>
                                 <th>Full Name</th>
-                                <th>Email</th>
                                 <th>Phone</th>
                                 <th>Photo</th>
                                 <th>Status</th>
@@ -87,9 +86,6 @@
                                 <tr>
                                     <td><span class="text-body fw-bold">{{ $loop->index + 1 }}</span></td>
                                     <td>{{ $listing->fullname }}</td>
-                                    <td>
-                                        {{ (!empty($listing->email)) ? $listing->email : 'N/A' }}
-                                    </td>
                                     <td>
                                         {{ (!empty($listing->phone)) ? $listing->phone : 'N/A' }}
                                     </td>

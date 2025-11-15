@@ -376,6 +376,8 @@ class SceduleListingController extends Controller
             return response()->json(["success" => false, 'message' => 'The file must be of type (.csv)']);
         }
         try {
+            ini_set('max_execution_time', 99999); // 5 minutes
+            ini_set('memory_limit', '512M'); // 512MB
             DB::beginTransaction();
             $path = $request->file('file')->getRealPath();
             $csv = Reader::createFromPath($path, 'r');
